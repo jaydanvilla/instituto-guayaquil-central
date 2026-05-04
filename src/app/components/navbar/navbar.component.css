@@ -1,0 +1,24 @@
+/* Mejoras de navbar para modo oscuro */
+.dark .nav-link {
+  color: #e5e7eb;
+}
+
+.dark .nav-link:hover {
+  color: #fbbf24;
+}
+
+.dark .nav-link-active {
+  color: #fbbf24;
+  border-bottom-color: #fbbf24;
+}
+
+/* Menú móvil modo oscuro */
+.dark .mobile-menu {
+  background-color: #1f2937;
+  border-top: 1px solid #374151;
+}
+
+/* Logo en modo oscuro */
+.dark .logo-text {
+  color: #f9fafb;
+}

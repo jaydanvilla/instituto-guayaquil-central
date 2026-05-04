@@ -1,0 +1,10 @@
+<button
+  (click)="toggleDarkMode()"
+  class="bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600 text-gray-800 dark:text-yellow-400 rounded-full shadow-lg transition-all hover:scale-110 flex items-center justify-center"
+  style="width: 48px; height: 48px; cursor: pointer; border: none;"
+  [attr.aria-label]="'Cambiar modo oscuro'"
+>
+  <span class="text-xl">
+    {{ isDarkMode ? '☀️' : '🌙' }}
+  </span>
+</button>

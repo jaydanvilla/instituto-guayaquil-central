@@ -1,0 +1,16 @@
+iframe {
+  transition: opacity 0.3s ease;
+}
+
+.dark iframe {
+  opacity: 0.9;
+}
+
+/* Asegurar que el iframe sea responsivo */
+.w-full {
+  width: 100%;
+}
+
+.object-cover {
+  object-fit: cover;
+}

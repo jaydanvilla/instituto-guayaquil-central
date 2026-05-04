@@ -1,0 +1,216 @@
+<!-- Hero Section -->
+<section class="relative bg-gradient-to-br from-instituto-blue via-blue-800 to-instituto-blue text-white overflow-hidden">
+  <div class="relative max-w-6xl mx-auto px-4 py-20 text-center">
+    <div class="animate-fade-in-up">
+      <div class="flex justify-center mb-6">
+        <div class="w-24 h-24 bg-white bg-opacity-20 rounded-2xl flex items-center justify-center backdrop-blur-sm">
+          <span class="text-4xl font-bold">IGC</span>
+        </div>
+      </div>
+      <h1 class="text-4xl md:text-6xl font-bold mb-2">
+        Instituto Guayaquil Central
+        <span class="text-instituto-gold text-xl md:text-2xl block mt-2">Año Lectivo 2026</span>
+      </h1>
+      <p class="text-xl md:text-2xl mb-2 opacity-95">"Preparando a la próxima generación para la vida eterna"</p>
+      <p class="text-lg mb-8 opacity-80">Conviértete en discípulo de Jesucristo</p>
+      
+      <app-countdown></app-countdown>
+
+      <div class="flex flex-col sm:flex-row gap-4 justify-center mt-8">
+        <a routerLink="/horario" class="bg-white text-instituto-blue px-8 py-3 rounded-full font-semibold hover:bg-gray-100 hover:scale-105 transition-all shadow-lg">
+          📅 Ver Horario de Clases
+        </a>
+        <button (click)="openPurposeModal()" class="border-2 border-white px-8 py-3 rounded-full font-semibold hover:bg-white hover:text-instituto-blue hover:scale-105 transition-all">
+          🎯 Conoce Nuestro Propósito
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Misión Section -->
+<section class="py-20 px-4 bg-white dark:bg-gray-800">
+  <div class="max-w-6xl mx-auto">
+    <div class="text-center mb-12">
+      <h2 class="text-3xl md:text-4xl font-bold text-gray-800 dark:text-white mb-4">
+        Nuestra Misión
+      </h2>
+      <div class="w-20 h-1 bg-instituto-gold mx-auto mb-6"></div>
+      <p class="text-lg text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">
+        Ayudar a los jóvenes a profundizar su conversión a Jesucristo y prepararse para la vida eterna.
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-8">
+      <div class="group bg-gray-50 dark:bg-gray-900 rounded-2xl p-8 text-center hover:shadow-xl transition-all hover:-translate-y-1">
+        <div class="w-20 h-20 bg-instituto-blue rounded-2xl flex items-center justify-center mx-auto mb-5 group-hover:rounded-full transition-all">
+          <span class="text-3xl">🙏</span>
+        </div>
+        <h3 class="text-2xl font-bold text-gray-800 dark:text-white mb-3">Vivir</h3>
+        <p class="text-gray-600 dark:text-gray-300">
+          Vivimos el evangelio de Jesucristo con el ejemplo en el hogar, el aula y la comunidad.
+        </p>
+      </div>
+
+      <div class="group bg-gray-50 dark:bg-gray-900 rounded-2xl p-8 text-center hover:shadow-xl transition-all hover:-translate-y-1">
+        <div class="w-20 h-20 bg-instituto-blue rounded-2xl flex items-center justify-center mx-auto mb-5 group-hover:rounded-full transition-all">
+          <span class="text-3xl">📖</span>
+        </div>
+        <h3 class="text-2xl font-bold text-gray-800 dark:text-white mb-3">Enseñar</h3>
+        <p class="text-gray-600 dark:text-gray-300">
+          Centramos cada experiencia de aprendizaje en Jesucristo y Su evangelio restaurado.
+        </p>
+      </div>
+
+      <div class="group bg-gray-50 dark:bg-gray-900 rounded-2xl p-8 text-center hover:shadow-xl transition-all hover:-translate-y-1">
+        <div class="w-20 h-20 bg-instituto-blue rounded-2xl flex items-center justify-center mx-auto mb-5 group-hover:rounded-full transition-all">
+          <span class="text-3xl">🎯</span>
+        </div>
+        <h3 class="text-2xl font-bold text-gray-800 dark:text-white mb-3">Guiar</h3>
+        <p class="text-gray-600 dark:text-gray-300">
+          Lideramos con el ejemplo de Jesucristo, fortaleciendo a jóvenes y familias.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Beneficios Section -->
+<section class="py-20 px-4 bg-gray-50 dark:bg-gray-900">
+  <div class="max-w-6xl mx-auto">
+    <div class="text-center mb-12">
+      <h2 class="text-3xl font-bold text-gray-800 dark:text-white mb-4">¿Por qué elegirnos?</h2>
+      <div class="w-20 h-1 bg-instituto-gold mx-auto mb-6"></div>
+      <p class="text-gray-600 dark:text-gray-300">
+        Clases presenciales, híbridas y en línea para tu comodidad
+      </p>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div class="text-center p-6 bg-white dark:bg-gray-800 rounded-xl shadow-md hover:shadow-lg transition">
+        <div class="text-5xl mb-3">📅</div>
+        <h3 class="font-bold text-gray-800 dark:text-white">Horarios Flexibles</h3>
+        <p class="text-sm text-gray-500 dark:text-gray-400">Martes a Sábado</p>
+      </div>
+      <div class="text-center p-6 bg-white dark:bg-gray-800 rounded-xl shadow-md hover:shadow-lg transition">
+        <div class="text-5xl mb-3">📍</div>
+        <h3 class="font-bold text-gray-800 dark:text-white">Múltiples Ubicaciones</h3>
+        <p class="text-sm text-gray-500 dark:text-gray-400">Campus y Estacas</p>
+      </div>
+      <div class="text-center p-6 bg-white dark:bg-gray-800 rounded-xl shadow-md hover:shadow-lg transition">
+        <div class="text-5xl mb-3">💻</div>
+        <h3 class="font-bold text-gray-800 dark:text-white">Modalidad Híbrida</h3>
+        <p class="text-sm text-gray-500 dark:text-gray-400">Presencial o Zoom</p>
+      </div>
+      <div class="text-center p-6 bg-white dark:bg-gray-800 rounded-xl shadow-md hover:shadow-lg transition">
+        <div class="text-5xl mb-3">👨‍🏫</div>
+        <h3 class="font-bold text-gray-800 dark:text-white">Instructores Calificados</h3>
+        <p class="text-sm text-gray-500 dark:text-gray-400">Experiencia y testimonio</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Sección de Ubicación -->
+<section class="py-16 px-4 bg-white dark:bg-gray-800">
+  <div class="max-w-3xl mx-auto">
+    <app-location-map></app-location-map>
+  </div>
+</section>
+
+<!-- Sección de Contacto -->
+<section class="py-16 px-4 bg-gradient-to-br from-gray-50 to-white dark:from-gray-800 dark:to-gray-900">
+  <div class="max-w-lg mx-auto text-center">
+    <div class="mb-6">
+      <span class="text-5xl">📩</span>
+    </div>
+    <h2 class="text-2xl font-bold text-gray-800 dark:text-white mb-4">¿Quieres más información?</h2>
+    <p class="text-gray-600 dark:text-gray-400 mb-6">Déjanos tu correo y te contactaremos</p>
+    <div class="flex flex-col sm:flex-row gap-3">
+      <input 
+        type="email" 
+        [(ngModel)]="contactEmail"
+        placeholder="Tu correo electrónico" 
+        class="flex-1 p-3 border rounded-lg dark:bg-gray-700 dark:border-gray-600 focus:ring-2 focus:ring-blue-500"
+      />
+      <button 
+        (click)="submitContact()"
+        class="px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition shadow-md">
+        Enviar →
+      </button>
+    </div>
+    <p class="text-xs text-gray-500 dark:text-gray-500 mt-4">No compartimos tu información con terceros.</p>
+  </div>
+</section>
+
+<!-- Modal de Propósito -->
+<div *ngIf="showPurposeModal" class="fixed inset-0 bg-black bg-opacity-60 z-50 flex items-center justify-center p-4 backdrop-blur-sm">
+  <div class="bg-white dark:bg-gray-800 rounded-2xl max-w-2xl w-full max-h-[80vh] overflow-y-auto shadow-2xl animate-scale-in">
+    <div class="sticky top-0 bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 p-5 flex justify-between items-center rounded-t-2xl">
+      <h3 class="text-2xl font-bold text-gray-800 dark:text-white">Nuestro Propósito</h3>
+      <button (click)="closePurposeModal()" class="text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 text-3xl leading-none">&times;</button>
+    </div>
+    <div class="p-6">
+      <p class="text-gray-700 dark:text-gray-300 mb-4 leading-relaxed font-semibold">
+        El objetivo de Seminarios e Institutos de Religión
+      </p>
+      <p class="text-gray-600 dark:text-gray-300 mb-4 leading-relaxed">
+        Nuestro propósito es ayudar a los hombres y mujeres jóvenes, y a los jóvenes adultos, a profundizar su conversión a Jesucristo y Su evangelio restaurado, a hacerse merecedores de las bendiciones del templo y a prepararse ellos mismos, a sus familias y a los demás para la vida eterna con su Padre Celestial.
+      </p>
+      <p class="text-gray-700 dark:text-gray-300 mb-2 font-semibold">Para lograr nuestro propósito:</p>
+      <ul class="space-y-3">
+        <li class="flex gap-3">
+          <span class="text-instituto-gold font-bold">•</span>
+          <span class="text-gray-600 dark:text-gray-300"><strong>Vivir:</strong> Vivimos el evangelio de Jesucristo y nos esforzamos por tener la compañía del Espíritu Santo.</span>
+        </li>
+        <li class="flex gap-3">
+          <span class="text-instituto-gold font-bold">•</span>
+          <span class="text-gray-600 dark:text-gray-300"><strong>Enseñar:</strong> Centramos cada experiencia de aprendizaje en Jesucristo y en Su ejemplo.</span>
+        </li>
+        <li class="flex gap-3">
+          <span class="text-instituto-gold font-bold">•</span>
+          <span class="text-gray-600 dark:text-gray-300"><strong>Guiar:</strong> Basamos nuestro liderazgo en el ejemplo de Jesucristo.</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+
+<!-- Animaciones CSS -->
+<style>
+  .animate-fade-in-up {
+    animation: fadeInUp 0.8s ease-out;
+  }
+  
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  @keyframes scale-in {
+    from {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+  
+  .animate-scale-in {
+    animation: scale-in 0.2s ease-out;
+  }
+  
+  .delay-100 { animation-delay: 0.1s; }
+  .delay-200 { animation-delay: 0.2s; }
+  .delay-300 { animation-delay: 0.3s; }
+  .delay-400 { animation-delay: 0.4s; }
+</style>

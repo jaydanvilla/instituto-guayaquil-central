@@ -1,0 +1,36 @@
+/* Estilos para tarjetas uniformes */
+:host {
+  display: block;
+  height: 100%;
+}
+
+/* Colores de badges con modo oscuro */
+:host .bg-blue-100 {
+  background-color: #dbeafe;
+  color: #1e40af;
+}
+
+.dark :host .bg-blue-100 {
+  background-color: #1e3a5f;
+  color: #93c5fd;
+}
+
+:host .bg-green-100 {
+  background-color: #dcfce7;
+  color: #166534;
+}
+
+.dark :host .bg-green-100 {
+  background-color: #14532d;
+  color: #86efac;
+}
+
+:host .bg-purple-100 {
+  background-color: #f3e8ff;
+  color: #6b21a5;
+}
+
+.dark :host .bg-purple-100 {
+  background-color: #4c1d95;
+  color: #d8b4fe;
+}

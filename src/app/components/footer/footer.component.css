@@ -1,0 +1,21 @@
+/* Modo oscuro para footer */
+.dark .footer {
+  background-color: #111827;
+  border-top-color: #374151;
+}
+
+.dark .footer-text {
+  color: #9ca3af;
+}
+
+.dark .footer-link:hover {
+  color: #fbbf24;
+}
+
+.social-icon {
+  transition: transform 0.2s, color 0.2s;
+}
+
+.social-icon:hover {
+  transform: translateY(-2px);
+}

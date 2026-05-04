@@ -1,0 +1,87 @@
+<div *ngIf="isOpen && class" class="modal-overlay" (click)="onBackdropClick($event)">
+  <div class="modal-container">
+    <!-- Cabecera -->
+    <div class="modal-header">
+      <h3 class="modal-title">Detalles del Curso</h3>
+      <div class="header-actions">
+        <button (click)="shareClass()" class="share-btn" title="Compartir clase">📤</button>
+        <button (click)="onClose()" class="modal-close-btn">&times;</button>
+      </div>
+    </div>
+
+    <!-- Contenido -->
+    <div class="modal-body">
+      <div
+        class="modal-type-badge"
+        [class.type-fundamental]="class.type === 'Fundamental'"
+        [class.type-complementario]="class.type === 'Complementario'"
+        [class.type-nuevo]="class.type === 'Nuevo'"
+      >
+        {{ class.type }}
+      </div>
+
+      <h4 class="modal-course-name">{{ class.name }}</h4>
+
+      <div class="modal-details-list">
+        <!-- Día y hora -->
+        <div class="modal-detail-item">
+          <span class="modal-detail-icon">📅</span>
+          <div>
+            <p class="modal-detail-label">Día y hora</p>
+            <p class="modal-detail-value">{{ class.day }} a las {{ class.time }}</p>
+            <p class="modal-detail-sub">Duración: 1 hora</p>
+          </div>
+        </div>
+
+        <!-- Instructor -->
+        <div class="modal-detail-item">
+          <span class="modal-detail-icon">👨‍🏫</span>
+          <div>
+            <p class="modal-detail-label">Instructor</p>
+            <p class="modal-detail-value">{{ class.instructor }}</p>
+            <a href="#" class="contact-link" (click)="contactInstructor($event)">
+              📱 Contactar instructor
+            </a>
+          </div>
+        </div>
+
+        <!-- Ubicación con enlace a Maps -->
+        <div class="modal-detail-item">
+          <span class="modal-detail-icon">📍</span>
+          <div>
+            <p class="modal-detail-label">Ubicación</p>
+            <p class="modal-detail-value">{{ class.location }}</p>
+          </div>
+        </div>
+
+        <!-- Modalidad -->
+        <div class="modal-detail-item">
+          <span class="modal-detail-icon">💻</span>
+          <div>
+            <p class="modal-detail-label">Modalidad</p>
+            <p class="modal-detail-value">{{ class.modality }}</p>
+          </div>
+        </div>
+
+        <!-- Descripción -->
+        <div *ngIf="class.description" class="modal-description">
+          <p class="modal-detail-label">Descripción</p>
+          <p class="modal-description-text">{{ class.description }}</p>
+        </div>
+      </div>
+
+      <!-- SECCIÓN DE CALENDARIO MEJORADA -->
+      <div class="calendar-section">
+        <div class="calendar-divider">
+          <span class="calendar-divider-text">📅 AGREGAR A MI CALENDARIO</span>
+        </div>
+
+        <button (click)="openCalendar()" class="calendar-btn">📅 Agregar a mi calendario</button>
+
+        <p class="calendar-tip">
+          Al hacer clic, se abrirá Google Calendar con los datos de esta clase
+        </p>
+      </div>
+    </div>
+  </div>
+</div>

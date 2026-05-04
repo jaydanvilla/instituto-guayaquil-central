@@ -1,0 +1,40 @@
+/* Modo oscuro para instructores */
+.dark .instructor-name {
+  color: #f9fafb;
+}
+
+.dark .instructor-info {
+  color: #d1d5db;
+}
+
+.dark .course-item {
+  border-bottom-color: #374151;
+}
+
+/* Animaciones */
+.expandable-content {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease-out;
+}
+
+.expandable-content.expanded {
+  max-height: 500px;
+  transition: max-height 0.3s ease-in;
+}
+
+/* Estilos específicos para tarjetas de instructor */
+:host {
+  display: block;
+  height: 100%;
+}
+
+/* Transiciones suaves */
+button {
+  transition: all 0.2s ease;
+}
+
+/* Mejoras en modo oscuro */
+.dark .bg-gradient-to-r {
+  background-image: linear-gradient(to right, #1e40af, #1e3a5f);
+}

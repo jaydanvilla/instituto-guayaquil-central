@@ -1,0 +1,32 @@
+<div class="h-full bg-white dark:bg-gray-800 rounded-xl shadow-md hover:shadow-xl transition-all duration-300 overflow-hidden flex flex-col">
+  <!-- Badge de tipo -->
+  <div class="px-4 py-2 border-b dark:border-gray-700" [class]="getTypeBadgeColor()">
+    <span class="text-xs font-semibold uppercase tracking-wide">{{ class.type }}</span>
+  </div>
+  
+  <!-- Cuerpo - flex grow para altura uniforme -->
+  <div class="p-4 flex-1 flex flex-col">
+    <h3 class="font-bold text-lg mb-3 text-gray-800 dark:text-white line-clamp-2">{{ class.name }}</h3>
+    
+    <div class="space-y-2 mb-4 flex-1">
+      <div class="flex items-center gap-2 text-gray-600 dark:text-gray-300">
+        <span class="text-base">📅</span>
+        <span class="text-sm">{{ class.day }} • {{ class.time }}</span>
+      </div>
+      <div class="flex items-center gap-2 text-gray-600 dark:text-gray-300">
+        <span class="text-base">👨‍🏫</span>
+        <span class="text-sm truncate">{{ class.instructor }}</span>
+      </div>
+      <div class="flex items-center gap-2 text-gray-600 dark:text-gray-300">
+        <span class="text-base">{{ getModalityIcon() }}</span>
+        <span class="text-sm truncate">{{ class.location }}</span>
+      </div>
+    </div>
+    
+    <button 
+      (click)="onViewDetails()"
+      class="w-full mt-2 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition-all font-medium text-sm">
+      🔍 Ver detalles
+    </button>
+  </div>
+</div>

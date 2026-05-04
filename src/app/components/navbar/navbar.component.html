@@ -1,0 +1,68 @@
+<!-- Navbar profesional con responsive -->
+<nav class="bg-white shadow-md dark:bg-gray-900 sticky top-0 z-50 transition-colors">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex justify-between items-center h-16">
+      
+      <!-- Logo (CSS puro) y nombre -->
+      <div class="flex items-center space-x-3">
+        <div class="w-10 h-10 bg-instituto-blue rounded-xl flex items-center justify-center shadow-md">
+          <span class="text-white font-bold text-xl">IGC</span>
+        </div>
+        <span class="font-bold text-gray-800 dark:text-white text-lg hidden sm:block">
+          Instituto Guayaquil Central
+        </span>
+        <span class="font-bold text-gray-800 dark:text-white text-lg sm:hidden">
+          IGC
+        </span>
+      </div>
+
+      <!-- Enlaces desktop -->
+      <div class="hidden md:flex space-x-8">
+        <a routerLink="/" routerLinkActive="text-instituto-blue border-b-2 border-instituto-blue" 
+           [routerLinkActiveOptions]="{exact: true}"
+           class="text-gray-700 dark:text-gray-300 hover:text-instituto-blue dark:hover:text-instituto-gold px-3 py-2 transition-colors">
+          Inicio
+        </a>
+        <a routerLink="/horario" routerLinkActive="text-instituto-blue border-b-2 border-instituto-blue"
+           class="text-gray-700 dark:text-gray-300 hover:text-instituto-blue dark:hover:text-instituto-gold px-3 py-2 transition-colors">
+          Horario
+        </a>
+        <a routerLink="/instructores" routerLinkActive="text-instituto-blue border-b-2 border-instituto-blue"
+           class="text-gray-700 dark:text-gray-300 hover:text-instituto-blue dark:hover:text-instituto-gold px-3 py-2 transition-colors">
+          Instructores
+        </a>
+      </div>
+
+      <!-- Botón menú móvil -->
+      <div class="md:hidden">
+        <button (click)="toggleMenu()" class="text-gray-700 dark:text-gray-300 hover:text-instituto-blue focus:outline-none">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Menú móvil desplegable -->
+  <div *ngIf="isMenuOpen" class="md:hidden bg-white dark:bg-gray-900 shadow-lg">
+    <div class="px-2 pt-2 pb-3 space-y-1">
+      <a routerLink="/" routerLinkActive="bg-instituto-blue text-white" 
+         [routerLinkActiveOptions]="{exact: true}" 
+         (click)="closeMenu()"
+         class="block px-3 py-2 rounded-md text-gray-700 dark:text-gray-300 hover:bg-instituto-blue hover:text-white transition-colors">
+        Inicio
+      </a>
+      <a routerLink="/horario" routerLinkActive="bg-instituto-blue text-white" 
+         (click)="closeMenu()"
+         class="block px-3 py-2 rounded-md text-gray-700 dark:text-gray-300 hover:bg-instituto-blue hover:text-white transition-colors">
+        Horario
+      </a>
+      <a routerLink="/instructores" routerLinkActive="bg-instituto-blue text-white" 
+         (click)="closeMenu()"
+         class="block px-3 py-2 rounded-md text-gray-700 dark:text-gray-300 hover:bg-instituto-blue hover:text-white transition-colors">
+        Instructores
+      </a>
+    </div>
+  </div>
+</nav>

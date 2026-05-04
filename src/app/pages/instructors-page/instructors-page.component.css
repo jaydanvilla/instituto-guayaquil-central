@@ -1,0 +1,23 @@
+/* Modo oscuro para página de instructores */
+.dark .page-title {
+  color: #f9fafb;
+}
+
+.dark .page-subtitle {
+  color: #9ca3af;
+}
+
+.dark .search-input {
+  background-color: #374151;
+  border-color: #4b5563;
+  color: #f9fafb;
+}
+
+.dark .search-input:focus {
+  border-color: #fbbf24;
+  ring: 2px solid #fbbf24;
+}
+
+.dark .search-input::placeholder {
+  color: #9ca3af;
+}
