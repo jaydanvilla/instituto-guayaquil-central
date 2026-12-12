@@ -17,9 +17,11 @@ export class ToastNotificationComponent implements OnInit, OnDestroy {
   constructor(private notificationService: NotificationService) {}
 
   ngOnInit() {
+    // Nos suscribimos al servicio para escuchar nuevas notificaciones
     this.subscription = this.notificationService.notifications$.subscribe(notif => {
       if (notif && notif.message) {
         this.notification = notif;
+        // Ocultamos la notificación después de 3 segundos
         setTimeout(() => {
           this.notification = null;
         }, 3000);
@@ -28,24 +30,19 @@ export class ToastNotificationComponent implements OnInit, OnDestroy {
   }
 
   ngOnDestroy() {
+    // Evitamos fugas de memoria al desuscribirnos
     this.subscription.unsubscribe();
   }
 
-  getIcon(): string {
-    switch (this.notification?.type) {
-      case 'success': return '✅';
-      case 'error': return '❌';
-      case 'warning': return '⚠️';
-      default: return 'ℹ️';
-    }
-  }
-
+  /**
+   * Retorna el color de fondo según el tipo de notificación
+   */
   getBgColor(): string {
     switch (this.notification?.type) {
-      case 'success': return 'bg-green-500';
-      case 'error': return 'bg-red-500';
-      case 'warning': return 'bg-yellow-500';
-      default: return 'bg-blue-500';
+      case 'success': return 'bg-green-600';
+      case 'error': return 'bg-red-600';
+      case 'warning': return 'bg-amber-500';
+      default: return 'bg-blue-600';
     }
   }
 }

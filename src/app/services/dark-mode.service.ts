@@ -6,6 +6,7 @@ import { isPlatformBrowser } from '@angular/common';
   providedIn: 'root'
 })
 export class DarkModeService {
+  // BehaviorSubject para mantener el estado del modo oscuro
   private isDarkModeSubject = new BehaviorSubject<boolean>(false);
   isDarkMode$ = this.isDarkModeSubject.asObservable();
 
@@ -17,10 +18,16 @@ export class DarkModeService {
     }
   }
 
+  /**
+   * Alterna entre modo claro y oscuro.
+   */
   toggleDarkMode() {
     this.setDarkMode(!this.isDarkModeSubject.value);
   }
 
+  /**
+   * Aplica el modo oscuro al documento y lo guarda en localStorage.
+   */
   private setDarkMode(isDark: boolean) {
     this.isDarkModeSubject.next(isDark);
     if (isPlatformBrowser(this.platformId)) {

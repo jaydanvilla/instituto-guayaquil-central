@@ -29,28 +29,42 @@ export class SchedulePageComponent implements OnInit {
   constructor(private scheduleService: ScheduleService) {}
 
   ngOnInit() {
-    this.allClasses = this.scheduleService.getAllClasses();
-    this.applyFilters();
+    // Nos suscribimos al servicio para obtener los datos del backend
+    this.scheduleService.getAllClasses().subscribe({
+      next: (data) => {
+        this.allClasses = data;
+        this.applyFilters(); // Aplicamos filtros una vez que los datos llegan
+      },
+      error: (err) => {
+        console.error('Error cargando las clases:', err);
+      }
+    });
   }
 
+  /**
+   * Aplica los filtros de día y búsqueda a la lista de clases.
+   */
   applyFilters() {
     let result = [...this.allClasses];
 
+    // Filtro por día
     if (this.selectedDay !== 'todos') {
-      result = result.filter((c) => c.day === this.selectedDay);
+      result = result.filter((c) => c.dia === this.selectedDay);
     }
 
+    // Filtro por texto (búsqueda)
     if (this.searchText.trim()) {
       const searchLower = this.searchText.toLowerCase();
       result = result.filter(
         (c) =>
-          c.name.toLowerCase().includes(searchLower) ||
+          c.nombre.toLowerCase().includes(searchLower) ||
           c.instructor.toLowerCase().includes(searchLower) ||
-          c.location.toLowerCase().includes(searchLower),
+          c.ubicacion.toLowerCase().includes(searchLower),
       );
     }
 
-    result.sort((a, b) => a.time.localeCompare(b.time));
+    // Ordenamos por hora de inicio
+    result.sort((a, b) => a.horaInicio.localeCompare(b.horaInicio));
     this.filteredClasses = result;
   }
 
@@ -76,12 +90,18 @@ export class SchedulePageComponent implements OnInit {
     this.selectedClassForModal = null;
   }
 
-  getClassesByDayTime(day: string, time: string): Class[] {
-    return this.filteredClasses.filter((c) => c.day === day && c.time === time);
+  /**
+   * Obtiene las clases de un día y hora específicos (para la vista de calendario).
+   */
+  getClassesByDayTime(dia: string, hora: string): Class[] {
+    return this.filteredClasses.filter((c) => c.dia === dia && c.horaInicio === hora);
   }
 
+  /**
+   * Obtiene las horas únicas de las clases filtradas (para las filas del calendario).
+   */
   getUniqueHours(): string[] {
-    const hours = [...new Set(this.filteredClasses.map((c) => c.time))];
+    const hours = [...new Set(this.filteredClasses.map((c) => c.horaInicio))];
     return hours.sort((a, b) => a.localeCompare(b));
   }
 
@@ -89,8 +109,10 @@ export class SchedulePageComponent implements OnInit {
     return ['Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
   }
 
+  /**
+   * Genera e imprime el calendario en una nueva ventana con formato profesional.
+   */
   printCalendar() {
-    // Crear una copia del calendario para imprimir
     const hours = this.getUniqueHours();
     const days = ['Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
 
@@ -102,60 +124,18 @@ export class SchedulePageComponent implements OnInit {
       <meta charset="UTF-8">
       <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        body {
-          font-family: 'Segoe UI', Arial, sans-serif;
-          padding: 20px;
-          background: white;
-        }
-        @media print {
-          body { padding: 0; margin: 0; }
-          @page { size: landscape; margin: 1cm; }
-        }
-        .print-header {
-          text-align: center;
-          margin-bottom: 20px;
-          padding-bottom: 10px;
-          border-bottom: 2px solid #0A3D5E;
-        }
+        body { font-family: 'Segoe UI', Arial, sans-serif; padding: 20px; background: white; }
+        @media print { body { padding: 0; margin: 0; } @page { size: landscape; margin: 1cm; } }
+        .print-header { text-align: center; margin-bottom: 20px; padding-bottom: 10px; border-bottom: 2px solid #0A3D5E; }
         .print-header h1 { color: #0A3D5E; font-size: 24px; margin-bottom: 5px; }
         .print-header h2 { color: #333; font-size: 18px; margin-bottom: 10px; }
         .print-header p { color: #666; font-size: 12px; margin: 2px 0; }
-        .print-calendar-table {
-          width: 100%;
-          border-collapse: collapse;
-          font-size: 9px;
-        }
-        .print-calendar-table th {
-          background-color: #0A3D5E;
-          color: white;
-          padding: 8px;
-          border: 1px solid #ccc;
-          text-align: center;
-        }
-        .print-calendar-table td {
-          border: 1px solid #ccc;
-          padding: 6px;
-          vertical-align: top;
-          height: 60px;
-        }
-        .print-hour {
-          background-color: #f0f0f0;
-          font-weight: bold;
-          text-align: center;
-          width: 50px;
-        }
-        .print-class {
-          margin-bottom: 4px;
-          padding: 2px;
-        }
-        .print-footer {
-          text-align: center;
-          margin-top: 20px;
-          padding-top: 10px;
-          border-top: 1px solid #ccc;
-          font-size: 9px;
-          color: #666;
-        }
+        .print-calendar-table { width: 100%; border-collapse: collapse; font-size: 9px; }
+        .print-calendar-table th { background-color: #0A3D5E; color: white; padding: 8px; border: 1px solid #ccc; text-align: center; }
+        .print-calendar-table td { border: 1px solid #ccc; padding: 6px; vertical-align: top; height: 60px; }
+        .print-hour { background-color: #f0f0f0; font-weight: bold; text-align: center; width: 50px; }
+        .print-class { margin-bottom: 4px; padding: 2px; }
+        .print-footer { text-align: center; margin-top: 20px; padding-top: 10px; border-top: 1px solid #ccc; font-size: 9px; color: #666; }
       </style>
     </head>
     <body>
@@ -178,7 +158,7 @@ export class SchedulePageComponent implements OnInit {
         const classes = this.getClassesByDayTime(day, hour);
         let cellContent = '';
         for (const c of classes) {
-          cellContent += `<div class="print-class"><strong>${c.name}</strong><br/><small>${c.instructor}</small><br/><small>${c.location}</small></div>`;
+          cellContent += `<div class="print-class"><strong>${c.nombre}</strong><br/><small>${c.instructor}</small><br/><small>${c.ubicacion}</small></div>`;
         }
         tableHTML += `<td>${cellContent}</td>`;
       }

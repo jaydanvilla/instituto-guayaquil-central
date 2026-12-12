@@ -9,5 +9,5 @@ import { CommonModule } from '@angular/common';
   styleUrls: ['./location-map.component.css']
 })
 export class LocationMapComponent {
-  // No necesita lógica adicional, solo el template y estilos
+  // Este componente es puramente visual, no requiere lógica adicional
 }

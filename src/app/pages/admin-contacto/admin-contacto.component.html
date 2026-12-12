@@ -1,0 +1,67 @@
+<div class="p-6">
+  <!-- Cabecera -->
+  <div class="mb-6">
+    <h1 class="text-2xl font-bold text-gray-800 dark:text-white">Mensajes de Contacto</h1>
+    <p class="text-gray-600 dark:text-gray-400 mt-1">Solicitudes de información enviadas desde la web pública.</p>
+  </div>
+
+  <!-- Tabla de Mensajes -->
+  <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 overflow-hidden">
+    <table class="w-full text-left border-collapse">
+      <thead class="bg-gray-50 dark:bg-gray-900/50">
+        <tr>
+          <th class="p-4 font-semibold text-gray-600 dark:text-gray-300">Fecha</th>
+          <th class="p-4 font-semibold text-gray-600 dark:text-gray-300">Nombre</th>
+          <th class="p-4 font-semibold text-gray-600 dark:text-gray-300">Correo</th>
+          <th class="p-4 font-semibold text-gray-600 dark:text-gray-300">Mensaje</th>
+          <th class="p-4 font-semibold text-gray-600 dark:text-gray-300">Estado</th>
+          <th class="p-4 font-semibold text-gray-600 dark:text-gray-300">Acciones</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-gray-100 dark:divide-gray-700">
+        <tr *ngFor="let msg of mensajes" class="hover:bg-gray-50 dark:hover:bg-gray-800/50">
+          <td class="p-4 text-sm text-gray-600 dark:text-gray-400">
+            {{ msg.fechaRegistro | date:'shortDate' }}
+          </td>
+          <td class="p-4 text-gray-800 dark:text-gray-200 font-medium">{{ msg.nombre }}</td>
+          <td class="p-4 text-gray-600 dark:text-gray-400">
+            <a [href]="'mailto:' + msg.correo" class="text-instituto-blue hover:underline">{{ msg.correo }}</a>
+          </td>
+          <td class="p-4 text-gray-600 dark:text-gray-400 max-w-xs truncate" [title]="msg.mensaje">
+            {{ msg.mensaje || 'Sin mensaje' }}
+          </td>
+          <td class="p-4">
+            <span 
+              class="px-3 py-1 rounded-full text-xs font-semibold"
+              [ngClass]="{
+                'bg-yellow-100 text-yellow-800': msg.estado === 'Pendiente',
+                'bg-green-100 text-green-800': msg.estado === 'Contactado'
+              }"
+            >
+              {{ msg.estado }}
+            </span>
+          </td>
+          <td class="p-4 flex gap-3">
+            <!-- Botón para marcar como contactado -->
+            <button 
+              *ngIf="msg.estado === 'Pendiente'"
+              (click)="cambiarEstado(msg.id, 'Contactado')" 
+              class="text-green-600 hover:text-green-800 transition"
+              title="Marcar como contactado"
+            >
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+            </button>
+            
+            <!-- Botón de eliminar -->
+            <button (click)="eliminarMensaje(msg.id)" class="text-red-500 hover:text-red-700 transition" title="Eliminar mensaje">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+            </button>
+          </td>
+        </tr>
+        <tr *ngIf="mensajes.length === 0">
+          <td colspan="6" class="p-8 text-center text-gray-500 dark:text-gray-400">No hay mensajes recibidos.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

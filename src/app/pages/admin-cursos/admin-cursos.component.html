@@ -1,0 +1,128 @@
+<div class="p-6">
+  <!-- Cabecera de la página -->
+  <div class="flex justify-between items-center mb-6">
+    <div>
+      <h1 class="text-2xl font-bold text-gray-800 dark:text-white">Gestión de Cursos</h1>
+      <p class="text-gray-600 dark:text-gray-400 mt-1">Administra los cursos y horarios del instituto.</p>
+    </div>
+    <button (click)="abrirModal()" class="bg-instituto-blue hover:bg-blue-800 text-white px-4 py-2 rounded-lg font-medium transition flex items-center gap-2">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+      Nuevo Curso
+    </button>
+  </div>
+
+  <!-- Tabla de Cursos -->
+  <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 overflow-hidden">
+    <table class="w-full text-left border-collapse">
+      <thead class="bg-gray-50 dark:bg-gray-900/50">
+        <tr>
+          <th class="p-4 font-semibold text-gray-600 dark:text-gray-300">Curso</th>
+          <th class="p-4 font-semibold text-gray-600 dark:text-gray-300">Día</th>
+          <th class="p-4 font-semibold text-gray-600 dark:text-gray-300">Hora</th>
+          <th class="p-4 font-semibold text-gray-600 dark:text-gray-300">Instructor</th>
+          <th class="p-4 font-semibold text-gray-600 dark:text-gray-300">Acciones</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-gray-100 dark:divide-gray-700">
+        <tr *ngFor="let curso of cursos" class="hover:bg-gray-50 dark:hover:bg-gray-800/50">
+          <td class="p-4 text-gray-800 dark:text-gray-200 font-medium">{{ curso.nombre }}</td>
+          <td class="p-4 text-gray-600 dark:text-gray-400">{{ curso.dia }}</td>
+          <td class="p-4 text-gray-600 dark:text-gray-400">{{ curso.horaInicio }}</td>
+          <td class="p-4 text-gray-600 dark:text-gray-400">{{ curso.instructor }}</td>
+          <td class="p-4">
+            <button (click)="eliminarCurso(curso.id)" class="text-red-500 hover:text-red-700 transition">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+            </button>
+          </td>
+        </tr>
+        <tr *ngIf="cursos.length === 0">
+          <td colspan="5" class="p-8 text-center text-gray-500 dark:text-gray-400">No hay cursos registrados.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Modal para Crear Curso -->
+  <div *ngIf="mostrarModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-gray-800 rounded-xl shadow-xl max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+      <div class="p-6 border-b dark:border-gray-700 flex justify-between items-center">
+        <h3 class="text-xl font-bold text-gray-800 dark:text-white">Crear Nuevo Curso</h3>
+        <button (click)="cerrarModal()" class="text-gray-400 hover:text-gray-600 dark:hover:text-gray-300">&times;</button>
+      </div>
+      
+      <div class="p-6 space-y-4">
+        <!-- Nombre y Descripción -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Nombre del Curso</label>
+            <input type="text" [(ngModel)]="nuevoCurso.nombre" class="w-full p-2 border rounded-lg dark:bg-gray-700 dark:border-gray-600 dark:text-white" placeholder="Ej: Fundamentos de la Restauración">
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Descripción</label>
+            <input type="text" [(ngModel)]="nuevoCurso.descripcion" class="w-full p-2 border rounded-lg dark:bg-gray-700 dark:border-gray-600 dark:text-white" placeholder="Breve descripción">
+          </div>
+        </div>
+
+        <!-- Tipo y Día -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Tipo de Curso</label>
+            <select [(ngModel)]="nuevoCurso.tipoCursoId" class="w-full p-2 border rounded-lg dark:bg-gray-700 dark:border-gray-600 dark:text-white">
+              <option [ngValue]="null" disabled>Seleccione un tipo</option>
+              <option *ngFor="let t of tiposCurso" [ngValue]="t.id">{{ t.nombre }}</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Día</label>
+            <select [(ngModel)]="nuevoCurso.diaId" class="w-full p-2 border rounded-lg dark:bg-gray-700 dark:border-gray-600 dark:text-white">
+              <option [ngValue]="null" disabled>Seleccione un día</option>
+              <option *ngFor="let d of dias" [ngValue]="d.id">{{ d.nombre }}</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Ubicación e Instructor -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Ubicación</label>
+            <select [(ngModel)]="nuevoCurso.ubicacionId" class="w-full p-2 border rounded-lg dark:bg-gray-700 dark:border-gray-600 dark:text-white">
+              <option [ngValue]="null" disabled>Seleccione ubicación</option>
+              <option *ngFor="let u of ubicaciones" [ngValue]="u.id">{{ u.nombre }}</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Instructor</label>
+            <select [(ngModel)]="nuevoCurso.instructorId" class="w-full p-2 border rounded-lg dark:bg-gray-700 dark:border-gray-600 dark:text-white">
+              <option [ngValue]="null" disabled>Seleccione instructor</option>
+              <option *ngFor="let i of instructores" [ngValue]="i.id">{{ i.nombres }}</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Horas -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Hora de Inicio</label>
+            <select [(ngModel)]="nuevoCurso.horaInicioId" class="w-full p-2 border rounded-lg dark:bg-gray-700 dark:border-gray-600 dark:text-white">
+              <option [ngValue]="null" disabled>Seleccione hora</option>
+              <option *ngFor="let h of horarios" [ngValue]="h.id">{{ h.hora }}</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Hora de Fin</label>
+            <select [(ngModel)]="nuevoCurso.horaFinId" class="w-full p-2 border rounded-lg dark:bg-gray-700 dark:border-gray-600 dark:text-white">
+              <option [ngValue]="null" disabled>Seleccione hora</option>
+              <option *ngFor="let h of horarios" [ngValue]="h.id">{{ h.hora }}</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Botones del Modal -->
+      <div class="p-6 border-t dark:border-gray-700 flex justify-end gap-3">
+        <button (click)="cerrarModal()" class="px-4 py-2 text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition">Cancelar</button>
+        <button (click)="guardarCurso()" class="px-4 py-2 bg-instituto-blue hover:bg-blue-800 text-white rounded-lg transition">Guardar Curso</button>
+      </div>
+    </div>
+  </div>
+</div>

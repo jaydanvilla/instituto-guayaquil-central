@@ -1,0 +1,47 @@
+<div class="min-h-screen bg-gray-100 dark:bg-gray-900 flex">
+  <!-- Sidebar (Menú Lateral) -->
+  <aside class="w-64 bg-instituto-blue text-white flex flex-col">
+    <div class="p-6 text-center border-b border-blue-800">
+      <h1 class="text-2xl font-bold">IGC Admin</h1>
+      <p class="text-xs text-blue-200 mt-1">Instituto Guayaquil Central</p>
+    </div>
+
+    <nav class="flex-1 p-4 space-y-2">
+      <a routerLink="/admin" routerLinkActive="bg-blue-800" [routerLinkActiveOptions]="{exact: true}"
+         class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-blue-700 transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
+        Inicio
+      </a>
+      <a routerLink="/admin/cursos" routerLinkActive="bg-blue-800"
+         class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-blue-700 transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+        Cursos
+      </a>
+      <a routerLink="/admin/instructores" routerLinkActive="bg-blue-800"
+         class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-blue-700 transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+        Instructores
+      </a>
+      <a routerLink="/admin/contacto" routerLinkActive="bg-blue-800"
+         class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-blue-700 transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+        Mensajes
+      </a>
+    </nav>
+
+    <div class="p-4 border-t border-blue-800">
+      <button (click)="logout()" class="w-full flex items-center justify-center gap-2 px-4 py-2 bg-red-600 hover:bg-red-700 rounded-lg transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path></svg>
+        Cerrar Sesión
+      </button>
+    </div>
+  </aside>
+
+  <!-- Contenido principal -->
+  <main class="flex-1 p-8">
+    <router-outlet></router-outlet>
+  </main>
+</div>
+
+<!-- Notificaciones flotantes del panel (éxito, error, advertencia) -->
+<app-toast-notification></app-toast-notification>

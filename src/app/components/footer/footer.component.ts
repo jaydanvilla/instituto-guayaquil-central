@@ -9,5 +9,6 @@ import { CommonModule } from '@angular/common';
   styleUrls: ['./footer.component.css']
 })
 export class FooterComponent {
+  // Obtenemos el año actual dinámicamente para el copyright
   currentYear: number = new Date().getFullYear();
 }

@@ -1,7 +1,7 @@
-<!-- Encabezado -->
 <div class="max-w-7xl mx-auto px-4 py-8">
+  <!-- Encabezado -->
   <h1 class="text-3xl font-bold text-center mb-2 text-gray-800 dark:text-white">
-    📅 Horario de Clases 2026
+    Horario de Clases 2026
   </h1>
   <p class="text-center text-gray-600 dark:text-gray-400 mb-8">
     Período #2 - Inicio: 28 de abril | Martes a Sábado
@@ -9,34 +9,39 @@
 
   <!-- Filtros -->
   <div class="flex flex-col md:flex-row gap-4 mb-8">
+    
+    <!-- Selector de Día -->
     <div class="flex-1">
-      <label class="block text-sm font-medium mb-1 text-gray-700 dark:text-gray-300"
-        >Filtrar por día:</label
-      >
+      <label class="block text-sm font-medium mb-1 text-gray-700 dark:text-gray-300">Filtrar por día:</label>
       <select
         [(ngModel)]="selectedDay"
         (change)="onDayChange()"
         class="w-full p-2 border rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 border-gray-300 dark:border-gray-600 focus:ring-2 focus:ring-blue-500"
       >
         <option *ngFor="let day of days" [value]="day">
-          {{ day === 'todos' ? '📆 Todos los días' : day }}
+          {{ day === 'todos' ? 'Todos los días' : day }}
         </option>
       </select>
     </div>
 
-    <div class="flex-1">
-      <label class="block text-sm font-medium mb-1 text-gray-700 dark:text-gray-300"
-        >🔍 Buscar:</label
-      >
-      <input
-        type="text"
-        [(ngModel)]="searchText"
-        (input)="onSearchChange()"
-        placeholder="Nombre, instructor o ubicación..."
-        class="w-full p-2 border rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 border-gray-300 dark:border-gray-600 focus:ring-2 focus:ring-blue-500"
-      />
+    <!-- Buscador -->
+    <div class="flex-1 relative">
+      <label class="block text-sm font-medium mb-1 text-gray-700 dark:text-gray-300">Buscar:</label>
+      <div class="relative">
+        <input
+          type="text"
+          [(ngModel)]="searchText"
+          (input)="onSearchChange()"
+          placeholder="Nombre, instructor o ubicación..."
+          class="w-full pl-10 p-2 border rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 border-gray-300 dark:border-gray-600 focus:ring-2 focus:ring-blue-500"
+        />
+        <svg class="w-5 h-5 text-gray-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+        </svg>
+      </div>
     </div>
 
+    <!-- Botones de Vista -->
     <div class="flex gap-2 items-end flex-wrap">
       <button
         (click)="changeViewMode('cards')"
@@ -46,9 +51,9 @@
         [class.text-gray-700]="viewMode !== 'cards'"
         [class.dark:bg-gray-700]="viewMode !== 'cards'"
         [class.dark:text-gray-200]="viewMode !== 'cards'"
-        class="px-4 py-2 rounded-lg transition font-medium"
+        class="px-4 py-2 rounded-lg transition font-medium flex items-center gap-2"
       >
-        📇 Tarjetas
+        Tarjetas
       </button>
       <button
         (click)="changeViewMode('table')"
@@ -58,9 +63,9 @@
         [class.text-gray-700]="viewMode !== 'table'"
         [class.dark:bg-gray-700]="viewMode !== 'table'"
         [class.dark:text-gray-200]="viewMode !== 'table'"
-        class="px-4 py-2 rounded-lg transition font-medium"
+        class="px-4 py-2 rounded-lg transition font-medium flex items-center gap-2"
       >
-        📋 Tabla
+        Tabla
       </button>
       <button
         (click)="changeViewMode('calendar')"
@@ -70,27 +75,31 @@
         [class.text-gray-700]="viewMode !== 'calendar'"
         [class.dark:bg-gray-700]="viewMode !== 'calendar'"
         [class.dark:text-gray-200]="viewMode !== 'calendar'"
-        class="px-4 py-2 rounded-lg transition font-medium"
+        class="px-4 py-2 rounded-lg transition font-medium flex items-center gap-2"
       >
-        📅 Calendario
+        Calendario
       </button>
-      <!-- Botón imprimir calendario (solo visible en vista calendario) -->
+      
+      <!-- Botón Imprimir -->
       <button
         *ngIf="viewMode === 'calendar'"
         (click)="printCalendar()"
-        class="px-4 py-2 bg-green-600 hover:bg-green-700 text-white rounded-lg transition font-medium"
+        class="px-4 py-2 bg-green-600 hover:bg-green-700 text-white rounded-lg transition font-medium flex items-center gap-2"
       >
-        🖨️ Imprimir Calendario
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path>
+        </svg>
+        Imprimir Calendario
       </button>
     </div>
   </div>
 
-  <!-- Contador -->
+  <!-- Contador de clases -->
   <div class="mb-4 text-gray-600 dark:text-gray-400">
-    📚 {{ filteredClasses.length }} clases encontradas
+    {{ filteredClasses.length }} clases encontradas
   </div>
 
-  <!-- Vista Tarjetas -->
+  <!-- VISTA: TARJETAS -->
   <div *ngIf="viewMode === 'cards'" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
     <app-class-card
       *ngFor="let class of filteredClasses"
@@ -101,11 +110,11 @@
       *ngIf="filteredClasses.length === 0"
       class="col-span-full text-center py-12 text-gray-500 dark:text-gray-400"
     >
-      😕 No se encontraron clases con esos filtros.
+      No se encontraron clases con esos filtros.
     </div>
   </div>
 
-  <!-- Vista Tabla -->
+  <!-- VISTA: TABLA -->
   <div *ngIf="viewMode === 'table'" class="overflow-x-auto">
     <table class="w-full border-collapse">
       <thead class="bg-gray-100 dark:bg-gray-800">
@@ -123,59 +132,42 @@
           *ngFor="let class of filteredClasses"
           class="border-b dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-800 transition"
         >
-          <td class="p-3 font-medium text-gray-800 dark:text-gray-200">{{ class.day }}</td>
-          <td class="p-3 text-gray-600 dark:text-gray-300">{{ class.time }}</td>
-          <td class="p-3 text-gray-800 dark:text-gray-200">{{ class.name }}</td>
+          <td class="p-3 font-medium text-gray-800 dark:text-gray-200">{{ class.dia }}</td>
+          <td class="p-3 text-gray-600 dark:text-gray-300">{{ class.horaInicio }}</td>
+          <td class="p-3 text-gray-800 dark:text-gray-200">{{ class.nombre }}</td>
           <td class="p-3">
             <span
               class="px-2 py-1 rounded-full text-xs font-semibold"
-              [class.bg-blue-100]="class.type === 'Fundamental'"
-              [class.text-blue-800]="class.type === 'Fundamental'"
-              [class.bg-green-100]="class.type === 'Complementario'"
-              [class.text-green-800]="class.type === 'Complementario'"
-              [class.bg-purple-100]="class.type === 'Nuevo'"
-              [class.text-purple-800]="class.type === 'Nuevo'"
-              [class.dark:bg-blue-900]="class.type === 'Fundamental'"
-              [class.dark:text-blue-200]="class.type === 'Fundamental'"
-              [class.dark:bg-green-900]="class.type === 'Complementario'"
-              [class.dark:text-green-200]="class.type === 'Complementario'"
-              [class.dark:bg-purple-900]="class.type === 'Nuevo'"
-              [class.dark:text-purple-200]="class.type === 'Nuevo'"
+              [class.bg-blue-100]="class.tipoCurso === 'Fundamental'"
+              [class.text-blue-800]="class.tipoCurso === 'Fundamental'"
+              [class.bg-green-100]="class.tipoCurso === 'Complementario'"
+              [class.text-green-800]="class.tipoCurso === 'Complementario'"
+              [class.bg-purple-100]="class.tipoCurso === 'Nuevo'"
+              [class.text-purple-800]="class.tipoCurso === 'Nuevo'"
             >
-              {{ class.type }}
+              {{ class.tipoCurso }}
             </span>
           </td>
           <td class="p-3 text-gray-600 dark:text-gray-300">{{ class.instructor }}</td>
-          <td class="p-3 text-gray-600 dark:text-gray-300">{{ class.location }}</td>
+          <td class="p-3 text-gray-600 dark:text-gray-300">{{ class.ubicacion }}</td>
         </tr>
       </tbody>
     </table>
   </div>
 
-  <!-- Vista de Calendario (diseño original con grid) -->
+  <!-- VISTA: CALENDARIO -->
   <div *ngIf="viewMode === 'calendar'" class="calendar-view">
     <div class="overflow-x-auto">
       <div class="min-w-[800px] bg-white dark:bg-gray-800 rounded-xl shadow-lg overflow-hidden">
-        <!-- Cabecera con días -->
-        <div class="grid grid-cols-6 border-b dark:border-gray-700">
-          <div class="p-3 font-bold text-gray-700 dark:text-gray-200 bg-gray-50 dark:bg-gray-900">
-            Hora
-          </div>
-          <div class="p-3 font-bold text-gray-700 dark:text-gray-200 bg-gray-50 dark:bg-gray-900">
-            Martes
-          </div>
-          <div class="p-3 font-bold text-gray-700 dark:text-gray-200 bg-gray-50 dark:bg-gray-900">
-            Miércoles
-          </div>
-          <div class="p-3 font-bold text-gray-700 dark:text-gray-200 bg-gray-50 dark:bg-gray-900">
-            Jueves
-          </div>
-          <div class="p-3 font-bold text-gray-700 dark:text-gray-200 bg-gray-50 dark:bg-gray-900">
-            Viernes
-          </div>
-          <div class="p-3 font-bold text-gray-700 dark:text-gray-200 bg-gray-50 dark:bg-gray-900">
-            Sábado
-          </div>
+        
+        <!-- Cabecera de días -->
+        <div class="grid grid-cols-6 border-b dark:border-gray-700 bg-gray-50 dark:bg-gray-900">
+          <div class="p-3 font-bold text-gray-700 dark:text-gray-200">Hora</div>
+          <div class="p-3 font-bold text-gray-700 dark:text-gray-200">Martes</div>
+          <div class="p-3 font-bold text-gray-700 dark:text-gray-200">Miércoles</div>
+          <div class="p-3 font-bold text-gray-700 dark:text-gray-200">Jueves</div>
+          <div class="p-3 font-bold text-gray-700 dark:text-gray-200">Viernes</div>
+          <div class="p-3 font-bold text-gray-700 dark:text-gray-200">Sábado</div>
         </div>
 
         <!-- Filas por hora -->
@@ -184,9 +176,7 @@
           class="grid grid-cols-6 border-b dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-900 transition"
         >
           <!-- Columna de hora -->
-          <div
-            class="p-3 font-medium text-gray-600 dark:text-gray-300 border-r dark:border-gray-700"
-          >
+          <div class="p-3 font-medium text-gray-600 dark:text-gray-300 border-r dark:border-gray-700">
             {{ hour }}
           </div>
 
@@ -198,72 +188,34 @@
             <div
               *ngFor="let class of getClassesByDayTime(day, hour)"
               class="mb-2 p-2 rounded-lg text-xs cursor-pointer hover:scale-105 transition-transform"
-              [class.bg-blue-100]="class.type === 'Fundamental'"
-              [class.bg-green-100]="class.type === 'Complementario'"
-              [class.bg-purple-100]="class.type === 'Nuevo'"
-              [class.dark:bg-blue-900/70]="class.type === 'Fundamental'"
-              [class.dark:bg-green-900/70]="class.type === 'Complementario'"
-              [class.dark:bg-purple-900/70]="class.type === 'Nuevo'"
+              [class.bg-blue-100]="class.tipoCurso === 'Fundamental'"
+              [class.bg-green-100]="class.tipoCurso === 'Complementario'"
+              [class.bg-purple-100]="class.tipoCurso === 'Nuevo'"
+              [class.dark:bg-blue-900/70]="class.tipoCurso === 'Fundamental'"
+              [class.dark:bg-green-900/70]="class.tipoCurso === 'Complementario'"
+              [class.dark:bg-purple-900/70]="class.tipoCurso === 'Nuevo'"
               (click)="openClassModal(class)"
             >
-              <div class="font-semibold text-gray-800 dark:text-white truncate">
-                {{ class.name }}
-              </div>
-              <div class="text-gray-600 dark:text-gray-300 truncate text-[10px]">
-                {{ class.instructor }}
-              </div>
-              <div class="text-gray-500 dark:text-gray-400 truncate text-[10px]">
-                {{ class.location }}
-              </div>
+              <div class="font-semibold text-gray-800 dark:text-white truncate">{{ class.nombre }}</div>
+              <div class="text-gray-600 dark:text-gray-300 truncate text-[10px]">{{ class.instructor }}</div>
+              <div class="text-gray-500 dark:text-gray-400 truncate text-[10px]">{{ class.ubicacion }}</div>
             </div>
           </div>
         </div>
 
-        <div
-          *ngIf="getUniqueHours().length === 0"
-          class="p-8 text-center text-gray-500 dark:text-gray-400"
-        >
-          😕 No hay clases en este horario
+        <!-- Mensaje si no hay clases -->
+        <div *ngIf="getUniqueHours().length === 0" class="p-8 text-center text-gray-500 dark:text-gray-400">
+          No hay clases en este horario
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Modal -->
+  <!-- Modal de Detalles -->
   <app-class-modal
     *ngIf="showModal"
     [class]="selectedClassForModal"
     [isOpen]="showModal"
     (close)="closeModal()"
   ></app-class-modal>
-</div>
-
-<!-- Contenedor oculto para impresión (copia del calendario en tabla) -->
-<div id="print-calendar-container" style="display: none">
-  <div class="print-calendar-wrapper">
-    <table class="print-calendar-table">
-      <thead>
-        <tr>
-          <th>Hora</th>
-          <th>Martes</th>
-          <th>Miércoles</th>
-          <th>Jueves</th>
-          <th>Viernes</th>
-          <th>Sábado</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr *ngFor="let hour of getUniqueHours()">
-          <td class="print-hour">{{ hour }}</td>
-          <td *ngFor="let day of getDaysOrder()" class="print-cell">
-            <div *ngFor="let class of getClassesByDayTime(day, hour)" class="print-class">
-              <strong>{{ class.name }}</strong><br />
-              <small>{{ class.instructor }}</small><br />
-              <small>{{ class.location }}</small>
-            </div>
-          </td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
 </div>

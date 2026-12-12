@@ -9,9 +9,14 @@ import { CommonModule } from '@angular/common';
   styleUrls: ['./whatsapp-button.component.css']
 })
 export class WhatsappButtonComponent {
-  // Enlace directo de WhatsApp (código QR)
+  /**
+   * Enlace directo de WhatsApp (obtenido del código QR del instituto).
+   */
   whatsappLink = 'https://api.whatsapp.com/qr/QLLDTKP5MLQ4N1?autoload=1&app_absent=0';
 
+  /**
+   * Abre el enlace de WhatsApp en una nueva pestaña.
+   */
   openWhatsApp() {
     window.open(this.whatsappLink, '_blank');
   }

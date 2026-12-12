@@ -3,7 +3,7 @@
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="flex justify-between items-center h-16">
       
-      <!-- Logo (CSS puro) y nombre -->
+      <!-- Logo y nombre -->
       <div class="flex items-center space-x-3">
         <div class="w-10 h-10 bg-instituto-blue rounded-xl flex items-center justify-center shadow-md">
           <span class="text-white font-bold text-xl">IGC</span>
@@ -17,7 +17,7 @@
       </div>
 
       <!-- Enlaces desktop -->
-      <div class="hidden md:flex space-x-8">
+      <div class="hidden md:flex items-center space-x-8">
         <a routerLink="/" routerLinkActive="text-instituto-blue border-b-2 border-instituto-blue" 
            [routerLinkActiveOptions]="{exact: true}"
            class="text-gray-700 dark:text-gray-300 hover:text-instituto-blue dark:hover:text-instituto-gold px-3 py-2 transition-colors">
@@ -31,6 +31,15 @@
            class="text-gray-700 dark:text-gray-300 hover:text-instituto-blue dark:hover:text-instituto-gold px-3 py-2 transition-colors">
           Instructores
         </a>
+        
+        <!-- Botón de Acceso Administrativo (Desktop) -->
+        <button (click)="goToLogin()" 
+                class="flex items-center gap-2 px-4 py-2 bg-gray-100 hover:bg-gray-200 dark:bg-gray-800 dark:hover:bg-gray-700 text-gray-700 dark:text-gray-300 rounded-lg transition-colors border border-gray-200 dark:border-gray-700 text-sm font-medium">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+          </svg>
+          Acceso Admin
+        </button>
       </div>
 
       <!-- Botón menú móvil -->
@@ -45,7 +54,7 @@
   </div>
 
   <!-- Menú móvil desplegable -->
-  <div *ngIf="isMenuOpen" class="md:hidden bg-white dark:bg-gray-900 shadow-lg">
+  <div *ngIf="isMenuOpen" class="md:hidden bg-white dark:bg-gray-900 shadow-lg border-t dark:border-gray-800">
     <div class="px-2 pt-2 pb-3 space-y-1">
       <a routerLink="/" routerLinkActive="bg-instituto-blue text-white" 
          [routerLinkActiveOptions]="{exact: true}" 
@@ -63,6 +72,15 @@
          class="block px-3 py-2 rounded-md text-gray-700 dark:text-gray-300 hover:bg-instituto-blue hover:text-white transition-colors">
         Instructores
       </a>
+
+      <!-- Botón de Acceso Administrativo (Móvil) -->
+      <button (click)="closeMenu(); goToLogin()" 
+              class="w-full text-left flex items-center gap-2 px-3 py-2 rounded-md text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors border-t border-gray-200 dark:border-gray-700 mt-2 pt-3">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+        </svg>
+        Acceso Admin
+      </button>
     </div>
   </div>
 </nav>

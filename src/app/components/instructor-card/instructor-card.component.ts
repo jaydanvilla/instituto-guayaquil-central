@@ -11,6 +11,7 @@ import { Class } from '../../models/class.model';
 })
 export class InstructorCardComponent {
   @Input() instructorName: string = '';
+  @Input() photoUrl: string | null = null;
   @Input() coursesCount: number = 0;
   @Input() locations: string[] = [];
   @Input() modalities: string[] = [];

@@ -22,16 +22,17 @@ export class CountdownComponent implements OnInit, OnDestroy {
   }
 
   ngOnDestroy() {
+    // Limpiamos el intervalo para evitar fugas de memoria al salir del componente
     if (this.intervalId) {
       clearInterval(this.intervalId);
     }
   }
 
   private startCountdown() {
-    // Actualizar inmediatamente
+    // Ejecución inmediata para no esperar 1 segundo en la primera carga
     this.updateCountdown();
     
-    // Actualizar cada segundo
+    // Actualizamos cada segundo
     this.intervalId = setInterval(() => {
       this.updateCountdown();
     }, 1000);
@@ -43,6 +44,7 @@ export class CountdownComponent implements OnInit, OnDestroy {
     const targetDate = new Date(2026, 3, 28, 0, 0, 0);
     const distance = targetDate.getTime() - now.getTime();
 
+    // Si la fecha ya pasó, detenemos el contador en 0
     if (distance <= 0) {
       this.days = 0;
       this.hours = 0;
@@ -54,15 +56,13 @@ export class CountdownComponent implements OnInit, OnDestroy {
       return;
     }
 
+    // Cálculos matemáticos para obtener días, horas, minutos y segundos
     this.days = Math.floor(distance / (1000 * 60 * 60 * 24));
     this.hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
     this.minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
     this.seconds = Math.floor((distance % (1000 * 60)) / 1000);
 
-    // Forzar la detección de cambios en Angular
+    // Forzamos la detección de cambios en Angular
     this.cdr.detectChanges();
-    
-    // Ver en consola (para depuración)
-    console.log(`Contador: ${this.days}d ${this.hours}h ${this.minutes}m ${this.seconds}s`);
   }
 }

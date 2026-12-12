@@ -1,0 +1,25 @@
+<!-- Barra de navegación principal -->
+<app-navbar></app-navbar>
+
+<!-- Contenedor de botones flotantes (apilados verticalmente) -->
+<div class="fixed bottom-6 right-4 z-50 flex flex-col gap-3">
+  <!-- Botón Volver arriba (aparece solo al hacer scroll) -->
+  <app-scroll-to-top></app-scroll-to-top>
+
+  <!-- Botón WhatsApp -->
+  <app-whatsapp-button></app-whatsapp-button>
+
+  <!-- Botón Modo oscuro -->
+  <app-dark-mode-toggle></app-dark-mode-toggle>
+</div>
+
+<!-- Contenedor principal de la aplicación (aquí se renderizan las páginas) -->
+<main class="min-h-screen">
+  <router-outlet></router-outlet>
+</main>
+
+<!-- Pie de página -->
+<app-footer></app-footer>
+
+<!-- Notificaciones flotantes (Toasts) -->
+<app-toast-notification></app-toast-notification>

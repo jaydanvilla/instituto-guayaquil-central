@@ -15,11 +15,15 @@ export class DarkModeToggleComponent implements OnInit {
   constructor(private darkModeService: DarkModeService) {}
 
   ngOnInit() {
+    // Nos suscribimos al observable del servicio para saber si el modo oscuro está activo
     this.darkModeService.isDarkMode$.subscribe(isDark => {
       this.isDarkMode = isDark;
     });
   }
 
+  /**
+   * Alterna entre modo claro y oscuro usando el servicio central
+   */
   toggleDarkMode() {
     this.darkModeService.toggleDarkMode();
   }
