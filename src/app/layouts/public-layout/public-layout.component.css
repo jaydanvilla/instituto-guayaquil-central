@@ -1,1 +1,17 @@
-/* Estilos específicos del layout público. */
+/* =====================================================================
+   SECCIÓN 1: HOST Y CONTROL DE DESBORDAMIENTO GLOBAL
+   ===================================================================== */
+:host {
+  display: block;
+  width: 100%;
+  overflow-x: clip;
+}
+
+/* =====================================================================
+   SECCIÓN 2: APILAMIENTO SUAVE DE BOTONES FLOTANTES
+   ===================================================================== */
+app-scroll-to-top,
+app-whatsapp-button,
+app-dark-mode-toggle {
+  display: block;
+}

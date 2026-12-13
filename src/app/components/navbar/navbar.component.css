@@ -1,24 +1,34 @@
-/* Mejoras de navbar para modo oscuro */
-.dark .nav-link {
-  color: #e5e7eb;
+/* =====================================================================
+   SECCIÓN 1: EFECTO CRISTAL OSCURO TRANSPARENTE (DARK GLASSMORPHISM)
+   ===================================================================== */
+.navbar-glass {
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  backdrop-filter: blur(16px) saturate(180%);
 }
 
-.dark .nav-link:hover {
-  color: #fbbf24;
+/* =====================================================================
+   SECCIÓN 2: ESTADO ACTIVO DE ENLACES (ALTO CONTRASTE DORADO)
+   ===================================================================== */
+.nav-link-active {
+  background-color: rgba(251, 191, 36, 0.14) !important;
+  color: #fbbf24 !important;
+  border-color: rgba(251, 191, 36, 0.4) !important;
 }
 
-.dark .nav-link-active {
-  color: #fbbf24;
-  border-bottom-color: #fbbf24;
+/* =====================================================================
+   SECCIÓN 3: ANIMACIÓN DEL MENÚ DESPLEGABLE MÓVIL
+   ===================================================================== */
+@keyframes dropdownFade {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-/* Menú móvil modo oscuro */
-.dark .mobile-menu {
-  background-color: #1f2937;
-  border-top: 1px solid #374151;
-}
-
-/* Logo en modo oscuro */
-.dark .logo-text {
-  color: #f9fafb;
+.animate-dropdown {
+  animation: dropdownFade 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }

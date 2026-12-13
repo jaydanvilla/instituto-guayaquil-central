@@ -1,14 +1,25 @@
-@keyframes slideIn {
+/* =====================================================================
+   SECCIÓN 1: ANIMACIÓN DE ENTRADA DESLIZANTE (SLIDE IN)
+   ===================================================================== */
+@keyframes toastSlideIn {
   from {
-    transform: translateX(100%);
     opacity: 0;
+    transform: translateX(24px) scale(0.96);
   }
   to {
-    transform: translateX(0);
     opacity: 1;
+    transform: translateX(0) scale(1);
   }
 }
 
-.animate-slide-in {
-  animation: slideIn 0.3s ease-out;
+.animate-toast-in {
+  animation: toastSlideIn 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* =====================================================================
+   SECCIÓN 2: EFECTO CRISTAL OSCURO PARA NOTIFICACIONES
+   ===================================================================== */
+.toast-glass {
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  backdrop-filter: blur(16px) saturate(180%);
 }

@@ -1,6 +1,6 @@
 import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 
 import { AuthService } from '../../services/auth.service';
 import { NotificationService } from '../../services/notification.service';
@@ -11,7 +11,7 @@ import { AdminContactoService } from '../admin-contacto/services/admin-contacto.
 @Component({
   selector: 'app-admin-dashboard',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, RouterLink],
   templateUrl: './admin-dashboard.component.html',
   styleUrls: ['./admin-dashboard.component.css'],
 })
@@ -44,7 +44,7 @@ export class AdminDashboardComponent implements OnInit {
         this.cdr.detectChanges();
       },
       error: () => {
-        this.notificationService.show('No se pudo cargar el total de cursos.', 'error');
+        this.notificationService.show('No se pudo cargar el total de cursos.', 'error', 'Error de Carga');
       },
     });
 
@@ -54,7 +54,7 @@ export class AdminDashboardComponent implements OnInit {
         this.cdr.detectChanges();
       },
       error: () => {
-        this.notificationService.show('No se pudo cargar el total de instructores.', 'error');
+        this.notificationService.show('No se pudo cargar el total de instructores.', 'error', 'Error de Carga');
       },
     });
 
@@ -64,13 +64,14 @@ export class AdminDashboardComponent implements OnInit {
         this.cdr.detectChanges();
       },
       error: () => {
-        this.notificationService.show('No se pudo cargar el total de mensajes.', 'error');
+        this.notificationService.show('No se pudo cargar el total de mensajes.', 'error', 'Error de Carga');
       },
     });
   }
 
   logout() {
     this.authService.logout();
+    this.notificationService.show('Has cerrado sesión correctamente.', 'info', 'Sesión Finalizada');
     this.router.navigate(['/login']);
   }
 }

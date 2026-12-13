@@ -1,0 +1,37 @@
+/* =====================================================================
+   SECCIÓN 1: HOST Y POSICIONAMIENTO BASE DEL BOTÓN DE TEMA
+   ===================================================================== */
+:host {
+  display: inline-block;
+}
+
+/* =====================================================================
+   SECCIÓN 2: EFECTO CRISTAL, ELEVACIÓN Y RESPLANDOR DORADO
+   ===================================================================== */
+.theme-toggle-btn {
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.25s ease,
+              background-color 0.25s ease;
+}
+
+.theme-toggle-btn:hover {
+  transform: translateY(-3px) scale(1.04);
+  box-shadow: 0 12px 24px -6px rgba(15, 23, 42, 0.45),
+              0 0 14px rgba(245, 158, 11, 0.25);
+}
+
+.theme-toggle-btn:active {
+  transform: translateY(0) scale(0.95);
+}
+
+/* =====================================================================
+   SECCIÓN 3: AJUSTE RESPONSIVE PARA DISPOSITIVOS MÓVILES
+   ===================================================================== */
+@media (max-width: 640px) {
+  .theme-toggle-btn:hover {
+    transform: none;
+  }
+}

@@ -1,25 +1,42 @@
-<!-- Barra de navegación principal -->
-<app-navbar></app-navbar>
+<!-- =====================================================================
+     RAÍZ DE LA APLICACIÓN: ESTRUCTURA GLOBAL (APP-COMPONENT)
+     ===================================================================== -->
+<div class="min-h-screen flex flex-col bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 transition-colors duration-300">
 
-<!-- Contenedor de botones flotantes (apilados verticalmente) -->
-<div class="fixed bottom-6 right-4 z-50 flex flex-col gap-3">
-  <!-- Botón Volver arriba (aparece solo al hacer scroll) -->
-  <app-scroll-to-top></app-scroll-to-top>
+  <!-- ===================================================================
+       SECCIÓN 1: BARRA DE NAVEGACIÓN SUPERIOR FLOTANTE
+       =================================================================== -->
+  <app-navbar></app-navbar>
 
-  <!-- Botón WhatsApp -->
-  <app-whatsapp-button></app-whatsapp-button>
+  <!-- ===================================================================
+       SECCIÓN 2: CONTENEDOR DE ACCIONES RÁPIDAS FLOTANTES (ESQUINA INFERIOR)
+       =================================================================== -->
+  <div class="fixed bottom-5 right-4 sm:bottom-6 sm:right-6 z-40 flex flex-col items-center gap-3">
+    <!-- Botón Volver arriba -->
+    <app-scroll-to-top></app-scroll-to-top>
 
-  <!-- Botón Modo oscuro -->
-  <app-dark-mode-toggle></app-dark-mode-toggle>
+    <!-- Botón Atención WhatsApp -->
+    <app-whatsapp-button></app-whatsapp-button>
+
+    <!-- Botón Cambio de Tema -->
+    <app-dark-mode-toggle></app-dark-mode-toggle>
+  </div>
+
+  <!-- ===================================================================
+       SECCIÓN 3: CONTENIDO PRINCIPAL DINÁMICO (RUTAS DE LA APLICACIÓN)
+       =================================================================== -->
+  <main class="flex-1 w-full">
+    <router-outlet></router-outlet>
+  </main>
+
+  <!-- ===================================================================
+       SECCIÓN 4: PIE DE PÁGINA INSTITUCIONAL
+       =================================================================== -->
+  <app-footer></app-footer>
+
+  <!-- ===================================================================
+       SECCIÓN 5: SISTEMA DE NOTIFICACIONES FLOTANTES (TOASTS)
+       =================================================================== -->
+  <app-toast-notification></app-toast-notification>
+
 </div>
-
-<!-- Contenedor principal de la aplicación (aquí se renderizan las páginas) -->
-<main class="min-h-screen">
-  <router-outlet></router-outlet>
-</main>
-
-<!-- Pie de página -->
-<app-footer></app-footer>
-
-<!-- Notificaciones flotantes (Toasts) -->
-<app-toast-notification></app-toast-notification>

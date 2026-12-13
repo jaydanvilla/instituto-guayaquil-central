@@ -1,21 +1,30 @@
-/* Modo oscuro para footer */
-.dark .footer {
-  background-color: #111827;
-  border-top-color: #374151;
+/* =====================================================================
+   SECCIÓN 1: HOST SIN MÁRGENES EXTERNOS
+   ===================================================================== */
+:host {
+  display: block;
+  margin-top: 0 !important;
 }
 
-.dark .footer-text {
-  color: #9ca3af;
+/* =====================================================================
+   SECCIÓN 2: INTERACCIÓN EN ENLACES Y TARJETAS SOCIALES
+   ===================================================================== */
+.footer-link {
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+              color 0.25s ease;
 }
 
-.dark .footer-link:hover {
-  color: #fbbf24;
+.footer-link:hover {
+  transform: translateX(4px);
 }
 
-.social-icon {
-  transition: transform 0.2s, color 0.2s;
+.social-card {
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+              background-color 0.25s ease,
+              border-color 0.25s ease,
+              color 0.25s ease;
 }
 
-.social-icon:hover {
-  transform: translateY(-2px);
+.social-card:hover {
+  transform: translateX(3px);
 }

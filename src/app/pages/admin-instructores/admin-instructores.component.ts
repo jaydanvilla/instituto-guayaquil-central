@@ -17,13 +17,18 @@ export class AdminInstructoresComponent implements OnInit {
   instructores: Instructor[] = [];
   modalidades: ModalidadItem[] = [];
 
-  // Variables del formulario
+  // Variables del formulario de creación
   mostrarModal = false;
   nuevoInstructor: InstructorRequest = this.crearInstructorVacio();
 
-  // Para la foto
+  // Para la foto y su vista previa en vivo
   archivoSeleccionado: File | null = null;
+  vistaPreviaFoto: string | null = null;
   guardando = false;
+
+  // Variables para el modal ejecutivo de confirmación de eliminación
+  instructorAEliminar: Instructor | null = null;
+  eliminandoInstructor = false;
 
   constructor(
     private readonly adminInstructoresService: AdminInstructoresService,
@@ -43,7 +48,7 @@ export class AdminInstructoresComponent implements OnInit {
         this.cdr.detectChanges();
       },
       error: () => {
-        this.notificationService.show('No se pudieron cargar los instructores.', 'error');
+        this.notificationService.show('No se pudieron cargar los instructores.', 'error', 'Error de Carga');
       },
     });
   }
@@ -64,33 +69,38 @@ export class AdminInstructoresComponent implements OnInit {
     this.mostrarModal = true;
     this.nuevoInstructor = this.crearInstructorVacio();
     this.archivoSeleccionado = null;
+    this.vistaPreviaFoto = null;
   }
 
   cerrarModal() {
     this.mostrarModal = false;
   }
 
-  // Captura el archivo cuando el usuario lo selecciona en el input
+  // Captura el archivo y genera una vista previa inmediata en el modal
   onFileSelected(event: Event) {
     const input = event.target as HTMLInputElement;
     const file = input.files?.[0];
     if (file) {
       this.archivoSeleccionado = file;
+      const reader = new FileReader();
+      reader.onload = () => {
+        this.vistaPreviaFoto = reader.result as string;
+        this.cdr.detectChanges();
+      };
+      reader.readAsDataURL(file);
     }
   }
 
   guardarInstructor() {
     if (!this.nuevoInstructor.nombres || !this.nuevoInstructor.modalidadId) {
-      this.notificationService.show('Completa los campos obligatorios.', 'warning');
+      this.notificationService.show('Completa los campos obligatorios.', 'warning', 'Campos Requeridos');
       return;
     }
 
     this.guardando = true;
 
-    // 1. Primero creamos al instructor (sin foto)
     this.adminInstructoresService.crear(this.nuevoInstructor).subscribe({
       next: (instructorCreado) => {
-        // 2. Si hay una foto seleccionada, la subimos al endpoint correspondiente
         if (this.archivoSeleccionado) {
           this.adminInstructoresService.subirFoto(instructorCreado.id, this.archivoSeleccionado).subscribe({
             next: () => this.finalizarGuardado(),
@@ -98,6 +108,7 @@ export class AdminInstructoresComponent implements OnInit {
               this.notificationService.show(
                 'Instructor creado, pero hubo un error al subir la foto.',
                 'warning',
+                'Aviso de Imagen',
               );
               this.finalizarGuardado(false);
             },
@@ -108,7 +119,7 @@ export class AdminInstructoresComponent implements OnInit {
       },
       error: () => {
         this.guardando = false;
-        this.notificationService.show('No se pudo crear el instructor.', 'error');
+        this.notificationService.show('No se pudo crear el instructor.', 'error', 'Error al Guardar');
       },
     });
   }
@@ -118,28 +129,48 @@ export class AdminInstructoresComponent implements OnInit {
     this.cerrarModal();
     this.cargarInstructores();
     if (mostrarExito) {
-      this.notificationService.show('Instructor guardado exitosamente.', 'success');
+      this.notificationService.show('Instructor guardado exitosamente.', 'success', 'Docente Registrado');
     }
   }
 
+  /**
+   * Abre el modal cristalino de confirmación antes de eliminar.
+   */
   eliminarInstructor(id: number) {
-    if (confirm('¿Estás seguro de eliminar este instructor?')) {
-      this.adminInstructoresService.eliminar(id).subscribe({
-        next: () => {
-          this.cargarInstructores();
-          this.notificationService.show('Instructor eliminado correctamente.', 'success');
-        },
-        error: () => {
-          this.notificationService.show(
-            'No se pudo eliminar el instructor. Puede tener cursos asociados.',
-            'error',
-          );
-        },
-      });
-    }
+    this.instructorAEliminar =
+      this.instructores.find((i) => i.id === id) ?? ({ id, nombres: 'este instructor' } as Instructor);
   }
 
-  /** Devuelve un formulario vacío para reutilizarlo al abrir el modal. */
+  cancelarEliminacion() {
+    this.instructorAEliminar = null;
+  }
+
+  /**
+   * Ejecuta la eliminación real tras confirmar en el modal ejecutivo.
+   */
+  confirmarEliminacion() {
+    if (!this.instructorAEliminar) return;
+
+    this.eliminandoInstructor = true;
+    this.adminInstructoresService.eliminar(this.instructorAEliminar.id).subscribe({
+      next: () => {
+        this.eliminandoInstructor = false;
+        this.instructorAEliminar = null;
+        this.cargarInstructores();
+        this.notificationService.show('Instructor eliminado correctamente.', 'success', 'Docente Eliminado');
+      },
+      error: () => {
+        this.eliminandoInstructor = false;
+        this.instructorAEliminar = null;
+        this.notificationService.show(
+          'No se pudo eliminar el instructor. Puede tener cursos asociados.',
+          'error',
+          'No se puede eliminar',
+        );
+      },
+    });
+  }
+
   private crearInstructorVacio(): InstructorRequest {
     return {
       nombres: '',

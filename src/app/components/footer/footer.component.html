@@ -1,47 +1,166 @@
-<footer class="bg-gray-900 text-white mt-16">
-  <div class="max-w-7xl mx-auto px-4 py-8">
-    
-    <!-- Sección de Redes Sociales -->
-    <div class="flex justify-center space-x-6 mb-6">
-      <!-- WhatsApp -->
-      <a href="https://api.whatsapp.com/qr/QLLDTKP5MLQ4N1?autoload=1&app_absent=0" 
-         target="_blank" 
-         rel="noopener noreferrer"
-         class="text-gray-400 hover:text-green-400 transition-colors duration-300 transform hover:scale-110 inline-block"
-         aria-label="WhatsApp">
-        <i class="fab fa-whatsapp text-2xl"></i>
-      </a>
-      
-      <!-- Facebook -->
-      <a href="https://www.facebook.com/programanoroeste?mibextid=ZbWKwL" 
-         target="_blank" 
-         rel="noopener noreferrer"
-         class="text-gray-400 hover:text-blue-400 transition-colors duration-300 transform hover:scale-110 inline-block"
-         aria-label="Facebook">
-        <i class="fab fa-facebook-f text-2xl"></i>
-      </a>
-      
-      <!-- Instagram -->
-      <a href="https://www.instagram.com/institutoguayaquil_noroeste?utm_source=qr&igsh=YzRjajhudWdmNjV3" 
-         target="_blank" 
-         rel="noopener noreferrer"
-         class="text-gray-400 hover:text-pink-400 transition-colors duration-300 transform hover:scale-110 inline-block"
-         aria-label="Instagram">
-        <i class="fab fa-instagram text-2xl"></i>
-      </a>
+<!-- =====================================================================
+     COMPONENTE: PIE DE PÁGINA INSTITUCIONAL COMPLETO (ESTILO UNIVERSITARIO)
+     ===================================================================== -->
+<footer class="relative bg-slate-950 text-slate-300 overflow-hidden pt-16 pb-10">
+  <!-- Luz ambiental sutil de fondo -->
+  <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-[650px] h-[220px] bg-blue-900/15 blur-[120px] rounded-full pointer-events-none"></div>
+  <!-- Divisor superior degradado -->
+  <div class="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-amber-500/35 to-transparent"></div>
+
+  <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <!-- ===================================================================
+         SECCIÓN 1: CUADRÍCULA PRINCIPAL DE 4 COLUMNAS
+         =================================================================== -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12">
+
+      <!-- Columna 1: Identidad Institucional (4 columnas) -->
+      <div class="lg:col-span-4 space-y-4">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 bg-gradient-to-br from-blue-900 to-slate-900 border border-amber-400/50 rounded-xl flex items-center justify-center shadow-lg">
+            <span class="text-amber-400 font-extrabold text-base tracking-tight">IGC</span>
+          </div>
+          <div>
+            <h3 class="text-white font-extrabold text-base tracking-tight leading-tight">
+              Instituto Guayaquil Central
+            </h3>
+            <span class="text-[11px] font-bold uppercase tracking-widest text-amber-400 block mt-0.5">
+              #IRGuayaquilCentral
+            </span>
+          </div>
+        </div>
+
+        <p class="text-xs sm:text-sm text-slate-400 leading-relaxed max-w-sm">
+          Seminarios e Institutos de Religión. Formando jóvenes adultos con propósito eterno, liderazgo y compromiso cristiano en Guayaquil y sus alrededores.
+        </p>
+
+        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white/[0.03] border border-white/10 text-[11px] text-slate-300">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          Periodo Académico 2026 Activo
+        </div>
+      </div>
+
+      <!-- Columna 2: Enlaces Académicos (3 columnas) -->
+      <div class="lg:col-span-3">
+        <h4 class="text-xs font-extrabold uppercase tracking-widest text-white mb-4">
+          Portal Académico
+        </h4>
+        <ul class="space-y-2.5 text-sm">
+          <li>
+            <a routerLink="/" class="footer-link inline-flex items-center gap-2 text-slate-400 hover:text-amber-400">
+              <span class="w-1.5 h-1.5 rounded-full bg-amber-500/60"></span>
+              Inicio Institucional
+            </a>
+          </li>
+          <li>
+            <a routerLink="/horario" class="footer-link inline-flex items-center gap-2 text-slate-400 hover:text-amber-400">
+              <span class="w-1.5 h-1.5 rounded-full bg-amber-500/60"></span>
+              Horario de Clases 2026
+            </a>
+          </li>
+          <li>
+            <a routerLink="/instructores" class="footer-link inline-flex items-center gap-2 text-slate-400 hover:text-amber-400">
+              <span class="w-1.5 h-1.5 rounded-full bg-amber-500/60"></span>
+              Directorio de Instructores
+            </a>
+          </li>
+          <li>
+            <a routerLink="/login" class="footer-link inline-flex items-center gap-2 text-slate-400 hover:text-amber-400">
+              <span class="w-1.5 h-1.5 rounded-full bg-amber-500/60"></span>
+              Acceso Administrativo
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Columna 3: Sedes y Campus (3 columnas) -->
+      <div class="lg:col-span-3">
+        <h4 class="text-xs font-extrabold uppercase tracking-widest text-white mb-4">
+          Nuestras Sedes
+        </h4>
+        <ul class="space-y-3 text-xs sm:text-sm text-slate-400">
+          <li class="flex items-start gap-2.5">
+            <svg class="w-4 h-4 text-amber-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+            </svg>
+            <div>
+              <span class="text-slate-200 font-semibold block">Campus Guayaquil Central</span>
+              <span class="text-xs text-slate-500">Av. del Periodista, Guayaquil</span>
+            </div>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <svg class="w-4 h-4 text-amber-400/80 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+            </svg>
+            <span class="text-slate-300">Estaca Durán Norte</span>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <svg class="w-4 h-4 text-amber-400/80 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+            </svg>
+            <span class="text-slate-300">Estaca Samborondón</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Columna 4: Canales Oficiales (2 columnas) -->
+      <div class="lg:col-span-2">
+        <h4 class="text-xs font-extrabold uppercase tracking-widest text-white mb-4">
+          Comunidad
+        </h4>
+        <div class="space-y-2.5">
+          <!-- WhatsApp -->
+          <a href="https://whatsapp.com"
+             target="_blank"
+             rel="noopener noreferrer"
+             class="social-card flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-white/[0.04] border border-white/10 hover:border-emerald-500/40 hover:bg-emerald-500/10 text-slate-300 hover:text-emerald-400 text-xs font-semibold">
+            <svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+            </svg>
+            WhatsApp
+          </a>
+
+          <!-- Facebook -->
+          <a href="https://facebook.com"
+             target="_blank"
+             rel="noopener noreferrer"
+             class="social-card flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-white/[0.04] border border-white/10 hover:border-blue-500/40 hover:bg-blue-500/10 text-slate-300 hover:text-blue-400 text-xs font-semibold">
+            <svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M13.397 20.997v-8.196h2.765l.411-3.209h-3.176V7.548c0-.926.258-1.56 1.587-1.56h1.684V3.127A22.336 22.336 0 0 0 14.201 3c-2.444 0-4.122 1.492-4.122 4.231v2.355H7.332v3.209h2.753v8.202h3.312z"/>
+            </svg>
+            Facebook
+          </a>
+
+          <!-- Instagram -->
+          <a href="https://instagram.com"
+             target="_blank"
+             rel="noopener noreferrer"
+             class="social-card flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-white/[0.04] border border-white/10 hover:border-amber-500/40 hover:bg-amber-500/10 text-slate-300 hover:text-amber-400 text-xs font-semibold">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+              <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line>
+            </svg>
+            Instagram
+          </a>
+        </div>
+      </div>
+
     </div>
 
-    <!-- Hashtag Institucional -->
-    <div class="text-center mb-4">
-      <span class="text-instituto-gold text-sm">#IRGuayaquilCentral</span>
+    <!-- ===================================================================
+         SECCIÓN 2: BARRA INFERIOR DE DERECHOS INSTITUCIONALES
+         =================================================================== -->
+    <div class="relative pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+      <div class="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent"></div>
+      <p>
+        © {{ currentYear }} Instituto Guayaquil Central. Todos los derechos reservados.
+      </p>
+      <p class="text-slate-400 font-medium">
+        La Iglesia de Jesucristo de los Santos de los Últimos Días
+      </p>
     </div>
 
-    <!-- Información de Copyright y Sedes -->
-    <p class="text-sm text-gray-400 text-center">
-      © {{ currentYear }} Instituto Guayaquil Central. La Iglesia de Jesucristo de los Santos de los Últimos Días.
-    </p>
-    <p class="text-xs text-gray-500 text-center mt-2">
-      Campus Guayaquil Central | Estaca Durán Norte | Estaca Samborondón
-    </p>
   </div>
 </footer>

@@ -1,47 +1,141 @@
-<div class="min-h-screen bg-gray-100 dark:bg-gray-900 flex">
-  <!-- Sidebar (Menú Lateral) -->
-  <aside class="w-64 bg-instituto-blue text-white flex flex-col">
-    <div class="p-6 text-center border-b border-blue-800">
-      <h1 class="text-2xl font-bold">IGC Admin</h1>
-      <p class="text-xs text-blue-200 mt-1">Instituto Guayaquil Central</p>
+<!-- =====================================================================
+     LAYOUT: PANEL ADMINISTRATIVO EJECUTIVO (ADMIN-LAYOUT)
+     ===================================================================== -->
+<div class="min-h-screen bg-slate-50 dark:bg-slate-950 flex flex-col md:flex-row">
+
+  <!-- ===================================================================
+       SECCIÓN 1: BARRA LATERAL INSTITUCIONAL (SIDEBAR)
+       =================================================================== -->
+  <aside class="w-full md:w-72 bg-slate-950 text-white flex flex-col border-b md:border-b-0 md:border-r border-amber-500/20 shadow-2xl shrink-0">
+
+    <!-- Cabecera de Marca Admin -->
+    <div class="p-6 border-b border-white/10">
+      <div class="flex items-center gap-3.5">
+        <div class="w-11 h-11 bg-gradient-to-br from-blue-900 to-slate-900 border border-amber-400/50 rounded-xl flex items-center justify-center shadow-lg shrink-0">
+          <span class="text-amber-400 font-extrabold text-base tracking-tight">IGC</span>
+        </div>
+        <div>
+          <span class="text-[10px] font-bold uppercase tracking-widest text-amber-400 block">
+            Consola de Gestión
+          </span>
+          <h1 class="text-lg font-extrabold tracking-tight text-white leading-tight">
+            IGC Admin
+          </h1>
+          <p class="text-[11px] text-slate-400 mt-0.5">Instituto Guayaquil Central</p>
+        </div>
+      </div>
     </div>
 
-    <nav class="flex-1 p-4 space-y-2">
-      <a routerLink="/admin" routerLinkActive="bg-blue-800" [routerLinkActiveOptions]="{exact: true}"
-         class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-blue-700 transition">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
-        Inicio
-      </a>
-      <a routerLink="/admin/cursos" routerLinkActive="bg-blue-800"
-         class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-blue-700 transition">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
-        Cursos
-      </a>
-      <a routerLink="/admin/instructores" routerLinkActive="bg-blue-800"
-         class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-blue-700 transition">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
-        Instructores
-      </a>
-      <a routerLink="/admin/contacto" routerLinkActive="bg-blue-800"
-         class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-blue-700 transition">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
-        Mensajes
-      </a>
-    </nav>
+    <!-- Navegación Principal + Tarjetas Informativas -->
+    <div class="flex-1 p-4 flex flex-col justify-between gap-6">
 
-    <div class="p-4 border-t border-blue-800">
-      <button (click)="logout()" class="w-full flex items-center justify-center gap-2 px-4 py-2 bg-red-600 hover:bg-red-700 rounded-lg transition">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path></svg>
+      <!-- Grupo 1: Módulos Académicos -->
+      <nav class="space-y-1.5">
+        <span class="px-3 text-[10px] font-bold uppercase tracking-widest text-slate-500 block mb-2">
+          Módulos Académicos
+        </span>
+
+        <!-- Inicio -->
+        <a routerLink="/admin"
+           routerLinkActive="admin-nav-active"
+           [routerLinkActiveOptions]="{exact: true}"
+           class="admin-nav-link flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-slate-300 hover:bg-white/5 hover:text-white border border-transparent">
+          <svg class="w-5 h-5 text-amber-400/80 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path>
+          </svg>
+          <span>Inicio</span>
+        </a>
+
+        <!-- Cursos -->
+        <a routerLink="/admin/cursos"
+           routerLinkActive="admin-nav-active"
+           class="admin-nav-link flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-slate-300 hover:bg-white/5 hover:text-white border border-transparent">
+          <svg class="w-5 h-5 text-amber-400/80 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+          </svg>
+          <span>Cursos</span>
+        </a>
+
+        <!-- Instructores -->
+        <a routerLink="/admin/instructores"
+           routerLinkActive="admin-nav-active"
+           class="admin-nav-link flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-slate-300 hover:bg-white/5 hover:text-white border border-transparent">
+          <svg class="w-5 h-5 text-amber-400/80 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path>
+          </svg>
+          <span>Instructores</span>
+        </a>
+
+        <!-- Mensajes -->
+        <a routerLink="/admin/contacto"
+           routerLinkActive="admin-nav-active"
+           class="admin-nav-link flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-slate-300 hover:bg-white/5 hover:text-white border border-transparent">
+          <svg class="w-5 h-5 text-amber-400/80 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+          </svg>
+          <span>Mensajes</span>
+        </a>
+      </nav>
+
+      <!-- Grupo 2: Estado Institucional & Enlace al Portal (Solo Escritorio) -->
+      <div class="hidden md:block space-y-3">
+        <!-- Tarjeta de Estado del Sistema -->
+        <div class="p-4 rounded-2xl bg-slate-900/90 border border-white/10 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-[10px] font-bold uppercase tracking-widest text-amber-400">Estado Operativo</span>
+            <span class="inline-flex items-center gap-1.5 text-[10px] font-bold text-emerald-400">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span>
+              En Línea
+            </span>
+          </div>
+          <p class="text-xs font-bold text-white">Período Académico 2026</p>
+          <p class="text-[11px] text-slate-400 leading-relaxed">
+            Todos los cambios realizados en cursos y docentes se reflejan al instante en el portal web.
+          </p>
+        </div>
+
+        <!-- Acceso rápido al sitio público -->
+        <a routerLink="/"
+           target="_blank"
+           class="flex items-center justify-between px-4 py-3 rounded-xl bg-white/[0.03] hover:bg-white/[0.08] border border-white/10 text-xs font-bold text-slate-300 hover:text-amber-400 transition">
+          <span>Ver Portal Estudiantil</span>
+          <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+          </svg>
+        </a>
+      </div>
+
+    </div>
+
+    <!-- Pie de Sidebar: Cerrar Sesión -->
+    <div class="p-4 border-t border-white/10">
+      <button (click)="logout()"
+              class="w-full flex items-center justify-center gap-2.5 px-4 py-3 rounded-xl bg-red-500/10 hover:bg-red-600 text-red-400 hover:text-white border border-red-500/30 hover:border-red-500 transition-all duration-200 font-bold text-xs tracking-wide shadow-sm cursor-pointer">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path>
+        </svg>
         Cerrar Sesión
       </button>
     </div>
   </aside>
 
-  <!-- Contenido principal -->
-  <main class="flex-1 p-8">
-    <router-outlet></router-outlet>
+  <!-- ===================================================================
+       SECCIÓN 2: ÁREA DE CONTENIDO PRINCIPAL
+       =================================================================== -->
+  <main class="flex-1 p-5 sm:p-8 lg:p-10 overflow-x-hidden">
+    <div class="max-w-7xl mx-auto">
+      <router-outlet></router-outlet>
+    </div>
   </main>
+
 </div>
 
-<!-- Notificaciones flotantes del panel (éxito, error, advertencia) -->
+<!-- Botón flotante de cambio de tema (Modo Oscuro / Claro) -->
+<div class="fixed bottom-6 right-6 z-40">
+  <app-dark-mode-toggle></app-dark-mode-toggle>
+</div>
+
+<!-- =====================================================================
+     SECCIÓN 3: NOTIFICACIONES FLOTANTES DEL PANEL
+     ===================================================================== -->
 <app-toast-notification></app-toast-notification>

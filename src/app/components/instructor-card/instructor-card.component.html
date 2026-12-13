@@ -1,55 +1,98 @@
-<div class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg border border-gray-100 dark:border-gray-700 overflow-hidden hover:shadow-xl transition-shadow duration-300">
-  <!-- Cabecera de la tarjeta -->
-  <div class="p-6 border-b border-gray-100 dark:border-gray-700">
-    <div class="flex items-center gap-4">
-      <!-- Foto de perfil o avatar con iniciales -->
-      <img
-        *ngIf="photoUrl"
-        [src]="photoUrl"
-        [alt]="instructorName"
-        class="w-14 h-14 rounded-full object-cover"
-      >
-      <div
-        *ngIf="!photoUrl"
-        class="w-14 h-14 rounded-full bg-blue-100 dark:bg-blue-900 flex items-center justify-center text-blue-600 dark:text-blue-300 font-bold text-xl"
-      >
-        {{ instructorName.charAt(0) }}
+<!-- =====================================================================
+     COMPONENTE: TARJETA EJECUTIVA DE INSTRUCTOR (INSTRUCTOR-CARD)
+     ===================================================================== -->
+<div class="instructor-card-executive group relative h-full bg-white dark:bg-slate-900/95 rounded-2xl border border-slate-200/90 dark:border-slate-800 hover:border-amber-500/50 overflow-hidden flex flex-col justify-between transition-all duration-300">
+
+  <!-- Línea superior decorativa animada -->
+  <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-blue-900 via-amber-500 to-blue-900 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+
+  <div>
+    <!-- ===================================================================
+         SECCIÓN 1: CABECERA CON AVATAR / FOTO & RANGO DOCENTE
+         =================================================================== -->
+    <div class="p-6 bg-slate-50/80 dark:bg-slate-950/60 border-b border-slate-200/80 dark:border-slate-800">
+      <div class="flex items-center gap-4">
+        <!-- Foto de perfil con aro dorado -->
+        <img
+          *ngIf="photoUrl"
+          [src]="photoUrl"
+          [alt]="instructorName"
+          class="w-16 h-16 rounded-2xl object-cover border-2 border-amber-500/50 shadow-md shrink-0 group-hover:scale-105 transition-transform duration-300"
+        />
+
+        <!-- Avatar con iniciales (si no hay foto) -->
+        <div
+          *ngIf="!photoUrl"
+          class="w-16 h-16 rounded-2xl bg-slate-950 border-2 border-amber-500/40 flex items-center justify-center text-amber-400 font-extrabold text-2xl shadow-md shrink-0 group-hover:scale-105 transition-transform duration-300"
+        >
+          {{ instructorName.charAt(0) }}
+        </div>
+
+        <div class="min-w-0 flex-1">
+          <span class="text-[10px] font-bold uppercase tracking-widest text-amber-600 dark:text-amber-400 block mb-0.5">
+            Docente IGC
+          </span>
+          <h3 class="text-lg font-extrabold text-slate-900 dark:text-white tracking-tight leading-snug truncate group-hover:text-blue-950 dark:group-hover:text-amber-400 transition-colors">
+            {{ instructorName }}
+          </h3>
+          <div class="inline-flex items-center gap-1.5 mt-1.5 px-2.5 py-0.5 rounded-md bg-slate-950 text-amber-400 text-[11px] font-bold">
+            <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+            {{ coursesCount }} {{ coursesCount === 1 ? 'clase asignada' : 'clases asignadas' }}
+          </div>
+        </div>
       </div>
-      <div>
-        <h3 class="text-lg font-bold text-gray-800 dark:text-white leading-tight">{{ instructorName }}</h3>
-        <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">{{ coursesCount }} clases asignadas</p>
+    </div>
+
+    <!-- ===================================================================
+         SECCIÓN 2: MODALIDADES Y SEDES ASIGNADAS
+         =================================================================== -->
+    <div class="p-6 space-y-3">
+      <!-- Modalidades -->
+      <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-800">
+        <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-2">
+          Modalidades Impartidas
+        </span>
+        <div class="flex flex-wrap gap-1.5">
+          <span
+            *ngFor="let mod of modalities"
+            class="px-2.5 py-1 rounded-md bg-blue-950/5 dark:bg-blue-950/60 border border-blue-900/15 dark:border-blue-800/60 text-blue-950 dark:text-amber-300 text-xs font-bold"
+          >
+            {{ mod }}
+          </span>
+        </div>
+      </div>
+
+      <!-- Ubicaciones -->
+      <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-800">
+        <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-2">
+          Sedes / Ubicaciones
+        </span>
+        <div class="flex flex-col gap-1.5">
+          <span
+            *ngFor="let loc of locations"
+            class="text-xs font-semibold text-slate-700 dark:text-slate-300 flex items-center gap-2"
+          >
+            <svg class="w-3.5 h-3.5 text-amber-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+            </svg>
+            <span class="truncate">{{ loc }}</span>
+          </span>
+        </div>
       </div>
     </div>
   </div>
 
-  <!-- Detalles -->
-  <div class="p-6 bg-gray-50 dark:bg-gray-800/50 space-y-3">
-    <!-- Modalidades -->
-    <div class="flex items-center gap-2 text-sm">
-      <span class="font-semibold text-gray-700 dark:text-gray-300 w-20">Modalidad:</span>
-      <div class="flex flex-wrap gap-2">
-        <span *ngFor="let mod of modalities" class="px-2.5 py-1 bg-blue-100 text-blue-700 dark:bg-blue-900/50 dark:text-blue-300 rounded-md text-xs font-medium">
-          {{ mod }}
-        </span>
-      </div>
-    </div>
-    
-    <!-- Ubicaciones -->
-    <div class="flex items-center gap-2 text-sm">
-      <span class="font-semibold text-gray-700 dark:text-gray-300 w-20">Ubicación:</span>
-      <div class="flex flex-col gap-1">
-        <span *ngFor="let loc of locations" class="text-gray-600 dark:text-gray-400 flex items-center gap-1">
-          <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
-          {{ loc }}
-        </span>
-      </div>
-    </div>
-  </div>
-
-  <!-- Botón de acción -->
-  <div class="px-6 py-4 border-t border-gray-100 dark:border-gray-700">
-    <button class="w-full py-2 text-sm font-semibold text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-300 transition-colors">
-      Ver cursos asignados
+  <!-- =====================================================================
+       SECCIÓN 3: BOTÓN DE ACCIÓN INFERIOR
+       ===================================================================== -->
+  <div class="px-6 pb-6 pt-1">
+    <button class="btn-instructor-action w-full px-4 py-3 bg-slate-950 hover:bg-blue-950 text-white rounded-xl transition-all duration-300 font-bold text-xs tracking-wide border border-amber-500/30 shadow-sm hover:shadow-md flex items-center justify-center gap-2">
+      <span>Ver Cursos Asignados</span>
+      <svg class="w-4 h-4 text-amber-400 transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+      </svg>
     </button>
   </div>
+
 </div>

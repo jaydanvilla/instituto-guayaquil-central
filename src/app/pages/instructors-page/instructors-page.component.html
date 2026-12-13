@@ -1,57 +1,101 @@
-<div class="max-w-7xl mx-auto px-4 py-12">
-  <!-- Encabezado -->
-  <div class="text-center mb-10">
-    <h1 class="text-3xl md:text-4xl font-bold text-gray-800 dark:text-white mb-2">Nuestros Instructores</h1>
-    <p class="text-gray-600 dark:text-gray-400 text-lg">
-      {{ instructors.length }} instructores registrados
-    </p>
-  </div>
+<!-- =====================================================================
+     PÁGINA: DIRECTORIO DE INSTRUCTORES INSTITUCIONAL (INSTRUCTORS-PAGE)
+     ===================================================================== -->
+<div class="min-h-screen bg-slate-50 dark:bg-slate-950 pt-28 pb-20 px-4 sm:px-6 lg:px-8">
 
-  <!-- Buscador -->
-  <div class="mb-12">
-    <div class="max-w-2xl mx-auto relative">
-      <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Buscar instructor:</label>
-      <div class="relative">
-        <input 
-          type="text"
-          [(ngModel)]="searchText"
-          (input)="onSearchChange()"
-          placeholder="Ej: Aldo Casal, Fundamentos..."
-          class="w-full pl-10 pr-4 py-3 border border-gray-300 dark:border-gray-600 rounded-xl bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 shadow-sm transition-shadow"
-        />
-        <!-- Ícono SVG de búsqueda -->
-        <svg class="w-5 h-5 text-gray-400 absolute left-3 top-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
-        </svg>
+  <div class="max-w-7xl mx-auto">
+
+    <!-- ===================================================================
+         SECCIÓN 1: CABECERA DEL CUERPO DOCENTE
+         =================================================================== -->
+    <div class="text-center mb-10 animate-fade-in-up">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-500/10 border border-amber-500/25 text-amber-700 dark:text-amber-400 text-[11px] font-bold tracking-widest uppercase mb-3">
+        <span class="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse"></span>
+        Cuerpo Docente IGC • {{ instructors.length }} Instructores
+      </div>
+      <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold text-slate-900 dark:text-white tracking-tight mb-3">
+        Nuestros Instructores
+      </h1>
+      <div class="w-16 h-1 bg-gradient-to-r from-blue-900 via-amber-500 to-blue-900 mx-auto rounded-full mb-3"></div>
+      <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400 max-w-2xl mx-auto">
+        Conoce a los maestros dedicados que acompañan tu formación espiritual y académica en el Instituto Guayaquil Central.
+      </p>
+    </div>
+
+    <!-- ===================================================================
+         SECCIÓN 2: BARRA EJECUTIVA DE BÚSQUEDA DOCENTE
+         =================================================================== -->
+    <div class="max-w-3xl mx-auto mb-12">
+      <div class="bg-white dark:bg-slate-900/90 border border-slate-200/90 dark:border-slate-800 rounded-2xl p-4 sm:p-5 shadow-lg shadow-slate-950/5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
+          <label class="text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400">
+            Buscar Instructor o Materia
+          </label>
+          <span class="text-xs text-slate-500 dark:text-slate-400">
+            Mostrando <strong class="text-slate-900 dark:text-amber-400 tabular-nums">{{ filteredInstructors.length }}</strong> de {{ instructors.length }}
+          </span>
+        </div>
+
+        <div class="relative flex items-center">
+          <svg class="w-5 h-5 text-amber-500 absolute left-3.5 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+          </svg>
+
+          <input
+            type="text"
+            [(ngModel)]="searchText"
+            (input)="onSearchChange()"
+            placeholder="Ej: Aldo Casal, Fundamentos de la Restauración, Campus Central..."
+            class="w-full pl-11 pr-24 py-3 bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-amber-500/60 focus:border-amber-500 transition"
+          />
+
+          <button
+            *ngIf="searchText"
+            (click)="searchText = ''; onSearchChange()"
+            class="absolute right-2.5 px-3 py-1.5 rounded-lg bg-slate-200/80 dark:bg-slate-700 hover:bg-slate-300 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-200 text-xs font-bold transition">
+            Limpiar
+          </button>
+        </div>
       </div>
     </div>
-  </div>
 
-  <!-- Grid de instructores -->
-  <div *ngIf="filteredInstructors.length > 0" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-    <app-instructor-card 
-      *ngFor="let instructor of filteredInstructors"
-      [instructorName]="instructor.name"
-      [photoUrl]="instructor.photoUrl"
-      [coursesCount]="instructor.courses.length"
-      [locations]="instructor.locations"
-      [modalities]="instructor.modalities"
-      [courses]="instructor.courses">
-    </app-instructor-card>
-  </div>
+    <!-- ===================================================================
+         SECCIÓN 3: CUADRÍCULA DE TARJETAS DE INSTRUCTORES
+         =================================================================== -->
+    <div *ngIf="filteredInstructors.length > 0" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+      <app-instructor-card
+        *ngFor="let instructor of filteredInstructors"
+        [instructorName]="instructor.name"
+        [photoUrl]="instructor.photoUrl"
+        [coursesCount]="instructor.courses.length"
+        [locations]="instructor.locations"
+        [modalities]="instructor.modalities"
+        [courses]="instructor.courses">
+      </app-instructor-card>
+    </div>
 
-  <!-- Mensaje sin resultados -->
-  <div *ngIf="filteredInstructors.length === 0" class="text-center py-20 bg-gray-50 dark:bg-gray-800/50 rounded-2xl border border-gray-200 dark:border-gray-700">
-    <!-- Ícono SVG de "no resultados" (Cara triste) -->
-    <svg class="w-16 h-16 mx-auto text-gray-400 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-    </svg>
-    <h3 class="text-xl font-semibold text-gray-800 dark:text-white mb-2">No se encontraron resultados</h3>
-    <p class="text-gray-500 dark:text-gray-400 mb-6">No hay instructores que coincidan con "{{ searchText }}"</p>
-    <button 
-      (click)="searchText = ''; onSearchChange()"
-      class="px-6 py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-lg transition-colors">
-      Limpiar búsqueda
-    </button>
+    <!-- ===================================================================
+         SECCIÓN 4: ESTADO VACÍO INSTITUCIONAL (SIN RESULTADOS)
+         =================================================================== -->
+    <div *ngIf="filteredInstructors.length === 0"
+         class="max-w-xl mx-auto text-center py-14 px-6 bg-white dark:bg-slate-900/90 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-lg">
+      <div class="w-14 h-14 rounded-2xl bg-slate-950 border border-amber-500/30 flex items-center justify-center mx-auto mb-4 shadow-md">
+        <svg class="w-7 h-7 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+        </svg>
+      </div>
+      <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white mb-2">
+        No se encontraron instructores
+      </h3>
+      <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mb-6">
+        No hay coincidencias registradas para <strong class="text-slate-800 dark:text-slate-200">"{{ searchText }}"</strong>.
+      </p>
+      <button
+        (click)="searchText = ''; onSearchChange()"
+        class="btn-search-reset px-6 py-3 bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs tracking-wide rounded-xl shadow-md shadow-amber-500/20 transition-all duration-300">
+        Mostrar Todos los Instructores
+      </button>
+    </div>
+
   </div>
 </div>

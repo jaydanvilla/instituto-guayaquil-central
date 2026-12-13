@@ -1,45 +1,7 @@
-/* Estilos globales de transición */
-* {
-  transition: background-color 0.2s ease, 
-              border-color 0.2s ease, 
-              color 0.2s ease,
-              fill 0.2s ease,
-              stroke 0.2s ease;
-}
-
-/* Mejoras de accesibilidad en modo oscuro */
-.dark body {
-  background-color: #111827;
-  color: #f9fafb;
-}
-
-/* Enlaces en modo oscuro */
-.dark a:not(.no-dark-mode) {
-  color: #93c5fd;
-}
-
-.dark a:not(.no-dark-mode):hover {
-  color: #fbbf24;
-}
-
-/* Inputs en modo oscuro */
-.dark input, 
-.dark select, 
-.dark textarea {
-  background-color: #374151;
-  border-color: #4b5563;
-  color: #f9fafb;
-}
-
-.dark input::placeholder,
-.dark textarea::placeholder {
-  color: #9ca3af;
-}
-
-.dark input:focus,
-.dark select:focus,
-.dark textarea:focus {
-  border-color: #fbbf24;
-  outline: none;
-  ring: 2px solid #fbbf24;
+/* =====================================================================
+   SECCIÓN 1: HOST Y ALTURA COMPLETA DEL CONTENEDOR DE ACCESO
+   ===================================================================== */
+:host {
+  display: block;
+  min-height: 100vh;
 }

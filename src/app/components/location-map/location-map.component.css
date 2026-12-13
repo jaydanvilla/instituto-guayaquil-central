@@ -1,16 +1,37 @@
-iframe {
-  transition: opacity 0.3s ease;
-}
-
-.dark iframe {
-  opacity: 0.9;
-}
-
-/* Asegurar que el iframe sea responsivo */
-.w-full {
+/* =====================================================================
+   SECCIÓN 1: HOST Y CONTENEDOR DEL MAPA (100% RESPONSIVE)
+   ===================================================================== */
+:host {
+  display: block;
   width: 100%;
+  height: 100%;
 }
 
-.object-cover {
-  object-fit: cover;
+.map-wrapper {
+  position: relative;
+  width: 100%;
+  min-height: 360px;
+  overflow: hidden;
+}
+
+/* =====================================================================
+   SECCIÓN 2: IFRAME DE GOOGLE MAPS (ESCRITORIO Y TELÉFONO)
+   ===================================================================== */
+.map-iframe {
+  display: block;
+  width: 100% !important;
+  min-width: 100%;
+  height: 360px;
+  border: 0;
+}
+
+/* Ajuste específico para pantallas de teléfono */
+@media (max-width: 640px) {
+  .map-wrapper {
+    min-height: 280px;
+  }
+
+  .map-iframe {
+    height: 280px;
+  }
 }

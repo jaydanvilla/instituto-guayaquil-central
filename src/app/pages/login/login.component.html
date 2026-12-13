@@ -1,78 +1,177 @@
-<div class="min-h-screen flex items-center justify-center bg-gray-100 dark:bg-gray-900 px-4">
-  <div class="max-w-md w-full bg-white dark:bg-gray-800 rounded-2xl shadow-xl overflow-hidden">
-    
-    <!-- Cabecera -->
-    <div class="bg-instituto-blue p-8 text-center">
-      <div class="w-16 h-16 bg-white bg-opacity-20 rounded-2xl flex items-center justify-center mx-auto mb-4 backdrop-blur-sm">
-        <span class="text-3xl font-bold text-white">IGC</span>
+<!-- =====================================================================
+     PÁGINA: ACCESO ADMINISTRATIVO DE ÉLITE (SPLIT GLASSMORPHISM)
+     ===================================================================== -->
+<div class="relative min-h-screen flex items-center justify-center bg-slate-950 px-4 pt-28 pb-12 overflow-hidden">
+
+  <!-- ===================================================================
+       SECCIÓN 1: FONDO ARQUITECTÓNICO CON ORBES ANIMADOS
+       =================================================================== -->
+  <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,_var(--tw-gradient-stops))] from-blue-950 via-slate-950 to-slate-950 pointer-events-none"></div>
+  <div class="absolute inset-0 bg-[linear-gradient(to_right,#ffffff06_1px,transparent_1px),linear-gradient(to_bottom,#ffffff06_1px,transparent_1px)] bg-[size:40px_40px] pointer-events-none"></div>
+
+  <!-- Luces ambientales flotantes -->
+  <div class="orb-float-1 absolute top-1/4 left-1/4 w-[420px] h-[420px] bg-amber-500/12 blur-[140px] rounded-full pointer-events-none"></div>
+  <div class="orb-float-2 absolute bottom-1/4 right-1/4 w-[450px] h-[450px] bg-blue-600/15 blur-[150px] rounded-full pointer-events-none"></div>
+
+  <!-- ===================================================================
+       SECCIÓN 2: CONTENEDOR DIVIDIDO DE CRISTAL OSCURO (SPLIT CARD)
+       =================================================================== -->
+  <div class="relative w-full max-w-4xl rounded-3xl bg-slate-900/70 backdrop-blur-2xl border border-white/10 shadow-[0_25px_70px_-15px_rgba(0,0,0,0.8)] overflow-hidden grid lg:grid-cols-12 animate-login-entrance">
+
+    <!-- Línea superior dorada animada -->
+    <div class="gold-beam absolute top-0 inset-x-0 h-[2px] z-20"></div>
+
+    <!-- =================================================================
+         SUB-BLOQUE 2.1: PANEL IZQUIERDO DE IDENTIDAD & ÓRBITA (5 COLUMNAS)
+         ================================================================= -->
+    <div class="lg:col-span-5 relative bg-gradient-to-b from-blue-950/80 via-slate-950/90 to-slate-950 p-8 sm:p-10 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-white/10 overflow-hidden">
+
+      <!-- Cuadrícula interna sutil -->
+      <div class="absolute inset-0 bg-[linear-gradient(to_right,#ffffff04_1px,transparent_1px),linear-gradient(to_bottom,#ffffff04_1px,transparent_1px)] bg-[size:24px_24px] pointer-events-none"></div>
+
+      <!-- Escudo con Anillos Orbitales Giratorios -->
+      <div class="relative z-10 flex flex-col items-center lg:items-start text-center lg:text-left">
+        <div class="relative w-24 h-24 flex items-center justify-center mb-6">
+          <!-- Anillo exterior giratorio -->
+          <div class="orbit-ring-slow absolute inset-0 rounded-full border border-dashed border-amber-400/40"></div>
+          <!-- Anillo interior inverso -->
+          <div class="orbit-ring-reverse absolute inset-2 rounded-full border border-amber-500/25"></div>
+          <!-- Núcleo IGC -->
+          <div class="relative w-16 h-16 rounded-2xl bg-gradient-to-br from-blue-900 to-slate-950 border border-amber-400/60 flex items-center justify-center shadow-[0_0_25px_rgba(245,158,11,0.25)]">
+            <span class="text-2xl font-extrabold tracking-tight text-amber-400">IGC</span>
+          </div>
+        </div>
+
+        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-400/30 text-amber-300 text-[10px] font-bold uppercase tracking-widest mb-3">
+          <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-ping"></span>
+          Consola Institucional
+        </span>
+
+        <h1 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight leading-tight">
+          Instituto Guayaquil Central
+        </h1>
+        <p class="text-xs sm:text-sm text-slate-400 mt-3 leading-relaxed">
+          Administración centralizada de cursos, horarios académicos, cuerpo docente y atención estudiantil.
+        </p>
       </div>
-      <h2 class="text-2xl font-bold text-white">Acceso Administrativo</h2>
-      <p class="text-blue-200 text-sm mt-2">Instituto Guayaquil Central</p>
+
+      <!-- Indicadores de Seguridad Institucional -->
+      <div class="relative z-10 mt-8 pt-6 border-t border-white/10 space-y-3 hidden lg:block">
+        <div class="flex items-center gap-3 text-xs text-slate-300">
+          <div class="w-7 h-7 rounded-lg bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 shrink-0">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+            </svg>
+          </div>
+          <span>Sesión cifrada para coordinadores</span>
+        </div>
+
+        <div class="flex items-center gap-3 text-xs text-slate-300">
+          <div class="w-7 h-7 rounded-lg bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-400 shrink-0">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+          </div>
+          <span>Sincronización en tiempo real • 2026</span>
+        </div>
+      </div>
     </div>
 
-    <!-- Formulario -->
-    <div class="p-8">
-      <form (ngSubmit)="onSubmit()">
-        
-        <!-- Mensaje de error -->
-        <div *ngIf="errorMessage" class="mb-4 p-3 bg-red-100 text-red-700 rounded-lg text-sm border border-red-200">
-          {{ errorMessage }}
+    <!-- =================================================================
+         SUB-BLOQUE 2.2: PANEL DERECHO DE CREDENCIALES (7 COLUMNAS)
+         ================================================================= -->
+    <div class="lg:col-span-7 p-8 sm:p-12 flex flex-col justify-center bg-slate-900/40">
+      <div class="mb-7">
+        <span class="text-[11px] font-bold uppercase tracking-widest text-amber-400 block mb-1">
+          Autenticación Requerida
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+          Iniciar Sesión
+        </h2>
+        <p class="text-xs sm:text-sm text-slate-400 mt-1">
+          Ingresa tus credenciales administrativas para continuar.
+        </p>
+      </div>
+
+      <form (ngSubmit)="onSubmit()" class="space-y-5">
+
+        <!-- Alerta de Error Animada -->
+        <div *ngIf="errorMessage"
+             class="animate-shake p-3.5 rounded-xl bg-red-500/10 border border-red-500/40 text-red-400 text-xs font-semibold flex items-center gap-2.5">
+          <svg class="w-4 h-4 shrink-0 text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+          </svg>
+          <span>{{ errorMessage }}</span>
         </div>
 
         <!-- Campo Usuario -->
-        <div class="mb-4">
-          <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Usuario</label>
-          <div class="relative">
-            <input 
-              type="text" 
-              [(ngModel)]="username" 
+        <div>
+          <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-300 mb-2">
+            Usuario Administrativo
+          </label>
+          <div class="relative group">
+            <input
+              type="text"
+              [(ngModel)]="username"
               name="username"
-              placeholder="Ej: admin" 
-              class="w-full pl-10 p-3 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-instituto-blue focus:border-instituto-blue"
+              placeholder="Ej: admin"
+              class="login-input w-full pl-11 pr-4 py-3.5 bg-slate-950/80 border border-white/10 rounded-xl text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-400 transition-all duration-300"
             />
-            <svg class="w-5 h-5 text-gray-400 absolute left-3 top-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg class="w-4 h-4 text-slate-400 group-focus-within:text-amber-400 transition-colors absolute left-4 top-4 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
             </svg>
           </div>
         </div>
 
         <!-- Campo Contraseña -->
-        <div class="mb-6">
-          <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Contraseña</label>
-          <div class="relative">
-            <input 
-              type="password" 
-              [(ngModel)]="password" 
+        <div>
+          <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-300 mb-2">
+            Contraseña
+          </label>
+          <div class="relative group">
+            <input
+              type="password"
+              [(ngModel)]="password"
               name="password"
-              placeholder="••••••••" 
-              class="w-full pl-10 p-3 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-instituto-blue focus:border-instituto-blue"
+              placeholder="••••••••••••"
+              class="login-input w-full pl-11 pr-4 py-3.5 bg-slate-950/80 border border-white/10 rounded-xl text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-400 transition-all duration-300"
             />
-            <svg class="w-5 h-5 text-gray-400 absolute left-3 top-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg class="w-4 h-4 text-slate-400 group-focus-within:text-amber-400 transition-colors absolute left-4 top-4 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
             </svg>
           </div>
         </div>
 
-        <!-- Botón de Login -->
-        <button 
-          type="submit" 
-          [disabled]="isLoading"
-          class="w-full bg-instituto-blue hover:bg-blue-800 text-white font-bold py-3 px-4 rounded-lg transition-colors flex items-center justify-center gap-2 disabled:opacity-50"
-        >
-          <svg *ngIf="isLoading" class="animate-spin h-5 w-5 text-white" fill="none" viewBox="0 0 24 24">
-            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-          </svg>
-          {{ isLoading ? 'Ingresando...' : 'Iniciar Sesión' }}
-        </button>
+        <!-- Botón Principal con Halo Luminoso -->
+        <div class="pt-2">
+          <button
+            type="submit"
+            [disabled]="isLoading"
+            class="btn-login-brutal w-full bg-gradient-to-r from-amber-500 via-amber-400 to-amber-500 text-slate-950 font-extrabold text-sm tracking-wide py-4 px-6 rounded-xl transition-all duration-300 flex items-center justify-center gap-2.5 disabled:opacity-50 cursor-pointer"
+          >
+            <svg *ngIf="isLoading" class="animate-spin h-4 w-4 text-slate-950" fill="none" viewBox="0 0 24 24">
+              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+              <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+            </svg>
+            <svg *ngIf="!isLoading" class="w-4 h-4 text-slate-950" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1"></path>
+            </svg>
+            <span>{{ isLoading ? 'Verificando acceso...' : 'Ingresar al Panel' }}</span>
+          </button>
+        </div>
       </form>
+
+      <!-- =================================================================
+           SUB-BLOQUE 2.3: PIE INFERIOR DEL FORMULARIO
+           ================================================================= -->
+      <div class="mt-8 pt-5 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-slate-400">
+        <span>© 2026 Instituto Guayaquil Central</span>
+        <span class="inline-flex items-center gap-1.5 text-emerald-400 font-semibold">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+          Acceso Restringido
+        </span>
+      </div>
     </div>
 
-    <!-- Footer del login -->
-    <div class="bg-gray-50 dark:bg-gray-800/50 p-4 text-center border-t dark:border-gray-700">
-      <p class="text-xs text-gray-500 dark:text-gray-400">
-        © 2026 Instituto Guayaquil Central. Uso exclusivo para administradores.
-      </p>
-    </div>
   </div>
 </div>

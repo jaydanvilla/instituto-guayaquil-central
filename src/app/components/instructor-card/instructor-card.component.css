@@ -1,40 +1,79 @@
-/* Modo oscuro para instructores */
-.dark .instructor-name {
-  color: #f9fafb;
-}
-
-.dark .instructor-info {
-  color: #d1d5db;
-}
-
-.dark .course-item {
-  border-bottom-color: #374151;
-}
-
-/* Animaciones */
-.expandable-content {
-  max-height: 0;
-  overflow: hidden;
-  transition: max-height 0.3s ease-out;
-}
-
-.expandable-content.expanded {
-  max-height: 500px;
-  transition: max-height 0.3s ease-in;
-}
-
-/* Estilos específicos para tarjetas de instructor */
+/* =====================================================================
+   SECCIÓN 1: HOST Y TARJETA EJECUTIVA DE INSTRUCTOR (ELEVACIÓN & BRILLO)
+   ===================================================================== */
 :host {
   display: block;
   height: 100%;
 }
 
-/* Transiciones suaves */
-button {
-  transition: all 0.2s ease;
+.instructor-card-executive {
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04),
+              0 10px 24px -6px rgba(15, 23, 42, 0.06);
 }
 
-/* Mejoras en modo oscuro */
-.dark .bg-gradient-to-r {
-  background-image: linear-gradient(to right, #1e40af, #1e3a5f);
+.instructor-card-executive::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    circle at top right,
+    rgba(245, 158, 11, 0.08),
+    transparent 65%
+  );
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+}
+
+.instructor-card-executive:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 18px 34px -8px rgba(15, 23, 42, 0.16),
+              0 0 0 1px rgba(245, 158, 11, 0.25);
+}
+
+.instructor-card-executive:hover::before {
+  opacity: 1;
+}
+
+/* =====================================================================
+   SECCIÓN 2: BOTÓN DE ACCIÓN CON DESTELLO METÁLICO (SHIMMER)
+   ===================================================================== */
+.btn-instructor-action {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-instructor-action::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(251, 191, 36, 0.25),
+    transparent
+  );
+  transform: skewX(-22deg);
+  transition: left 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-instructor-action:hover::after {
+  left: 160%;
+}
+
+.btn-instructor-action:active {
+  transform: scale(0.98);
+}
+
+/* =====================================================================
+   SECCIÓN 3: AJUSTE RESPONSIVE PARA MÓVILES
+   ===================================================================== */
+@media (max-width: 640px) {
+  .instructor-card-executive:hover {
+    transform: none;
+  }
 }

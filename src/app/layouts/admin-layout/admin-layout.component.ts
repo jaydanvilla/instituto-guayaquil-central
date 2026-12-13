@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { AuthService } from '../../services/auth.service';
 import { ToastNotificationComponent } from '../../components/toast-notification/toast-notification.component';
+import { DarkModeToggleComponent } from '../../components/dark-mode-toggle/dark-mode-toggle.component';
 
 /**
  * Plantilla base del panel de administración.
@@ -12,7 +13,7 @@ import { ToastNotificationComponent } from '../../components/toast-notification/
 @Component({
   selector: 'app-admin-layout',
   standalone: true,
-  imports: [RouterLink, RouterLinkActive, RouterOutlet, ToastNotificationComponent],
+  imports: [RouterLink, RouterLinkActive, RouterOutlet, ToastNotificationComponent, DarkModeToggleComponent],
   templateUrl: './admin-layout.component.html',
   styleUrls: ['./admin-layout.component.css']
 })

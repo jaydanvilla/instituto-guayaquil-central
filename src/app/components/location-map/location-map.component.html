@@ -1,47 +1,64 @@
-<div class="bg-white dark:bg-gray-800 rounded-xl shadow-md overflow-hidden">
-  
-  <!-- Cabecera del componente -->
-  <div class="p-4 border-b border-gray-200 dark:border-gray-700">
-    <h3 class="text-lg font-bold text-gray-800 dark:text-white flex items-center gap-2">
-      <!-- Ícono de ubicación (Map pin) -->
-      <svg class="w-5 h-5 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
-      </svg>
-      <span>Nuestra Ubicación</span>
-    </h3>
-    <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Campus Guayaquil Central</p>
+<!-- =====================================================================
+     COMPONENTE: MAPA DE UBICACIÓN INSTITUCIONAL (LOCATION-MAP)
+     ===================================================================== -->
+<div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200/80 dark:border-slate-800 overflow-hidden flex flex-col h-full">
+
+  <!-- ===================================================================
+       SECCIÓN 1: CABECERA DEL CAMPUS
+       =================================================================== -->
+  <div class="px-5 py-4 bg-slate-50/80 dark:bg-slate-950/60 border-b border-slate-200/80 dark:border-slate-800 flex items-center justify-between gap-3">
+    <div class="flex items-center gap-3">
+      <div class="w-10 h-10 rounded-xl bg-slate-950 border border-amber-500/30 flex items-center justify-center shrink-0 shadow-sm">
+        <svg class="w-5 h-5 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+        </svg>
+      </div>
+      <div>
+        <span class="text-[10px] font-bold uppercase tracking-widest text-amber-600 dark:text-amber-400 block">Sede Principal</span>
+        <h3 class="text-base md:text-lg font-extrabold text-slate-900 dark:text-white tracking-tight leading-tight">
+          Nuestra Ubicación
+        </h3>
+        <p class="text-xs text-slate-500 dark:text-slate-400">Campus Guayaquil Central</p>
+      </div>
+    </div>
+
+    <span class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-700 dark:text-emerald-400 text-[11px] font-semibold">
+      <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+      Sede Activa
+    </span>
   </div>
 
-  <!-- Iframe de Google Maps embebido -->
-  <div class="w-full flex justify-center bg-gray-100 dark:bg-gray-900">
+    <!-- ===================================================================
+       SECCIÓN 2: CONTENEDOR RESPONSIVE DE GOOGLE MAPS
+       =================================================================== -->
+  <div class="w-full bg-slate-100 dark:bg-slate-950">
     <iframe
       src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d996.7339383049734!2d-79.89710665753014!3d-2.1784067635943734!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x902d6de81e4ad477%3A0x28c0920e0efcd0e8!2sLa%20Iglesia%20de%20Jesucristo%20de%20los%20Santos%20de%20los%20%C3%9Altimos%20D%C3%ADas!5e0!3m2!1ses-419!2sec!4v1777846709212!5m2!1ses-419!2sec"
-      width="100%"
-      height="300"
-      style="border: 0; display: block;"
+      style="width: 100%; height: 320px; border: 0; display: block;"
       allowfullscreen=""
       loading="lazy"
       referrerpolicy="no-referrer-when-downgrade"
-      title="Mapa Instituto Guayaquil Central"
-      class="w-full object-cover">
+      title="Mapa Instituto Guayaquil Central">
     </iframe>
   </div>
 
-  <!-- Enlace externo a Google Maps -->
-  <div class="p-3 text-center bg-gray-50 dark:bg-gray-900">
+
+  <!-- ===================================================================
+       SECCIÓN 3: PIE CON ACCIÓN DIRECTA A GOOGLE MAPS
+       =================================================================== -->
+  <div class="px-5 py-3.5 bg-slate-50/80 dark:bg-slate-950/60 border-t border-slate-200/80 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-2">
+    <span class="text-xs text-slate-500 dark:text-slate-400">Av. del Periodista, Guayaquil</span>
     <a
       href="https://maps.app.goo.gl/r4cXcLvZv9XvZv9X8"
       target="_blank"
       rel="noopener noreferrer"
-      class="text-sm text-blue-600 dark:text-blue-400 hover:underline inline-flex items-center gap-1">
-      <!-- Ícono de ubicación (Map pin) pequeño -->
-      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-slate-950 hover:bg-blue-950 text-white text-xs font-semibold transition-all duration-200 border border-amber-500/30 shadow-sm">
+      <svg class="w-3.5 h-3.5 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
       </svg>
       Abrir en Google Maps
-      <i class="fas fa-external-link-alt text-xs"></i>
     </a>
   </div>
 </div>

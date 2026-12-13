@@ -1,1 +1,48 @@
-/* Estilos específicos del layout de administración. */
+/* =====================================================================
+   SECCIÓN 1: HOST Y ESTRUCTURA BASE DEL LAYOUT ADMINISTRATIVO
+   ===================================================================== */
+:host {
+  display: block;
+  min-height: 100vh;
+}
+
+/* =====================================================================
+   SECCIÓN 2: ENLACES DE NAVEGACIÓN LATERAL Y ESTADO ACTIVO DORADO
+   ===================================================================== */
+.admin-nav-link {
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+              background-color 0.22s ease,
+              color 0.22s ease,
+              border-color 0.22s ease;
+}
+
+.admin-nav-link:hover {
+  transform: translateX(3px);
+}
+
+.admin-nav-active {
+  background-color: rgba(251, 191, 36, 0.14) !important;
+  color: #fbbf24 !important;
+  border-color: rgba(251, 191, 36, 0.4) !important;
+  box-shadow: 0 4px 14px -4px rgba(245, 158, 11, 0.2);
+}
+
+/* =====================================================================
+   SECCIÓN 3: BARRA DE DESPLAZAMIENTO SUTIL EN EL PANEL PRINCIPAL
+   ===================================================================== */
+main::-webkit-scrollbar {
+  width: 7px;
+}
+
+main::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+main::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.35);
+  border-radius: 9999px;
+}
+
+main::-webkit-scrollbar-thumb:hover {
+  background: rgba(245, 158, 11, 0.6);
+}

@@ -1,27 +1,77 @@
-<div class="countdown-container">
-  <!-- Título del contador (sin emojis) -->
-  <div class="countdown-title">PRÓXIMO INICIO DE CLASES</div>
-  
-  <!-- Bloque de tiempo -->
-  <div class="countdown-timer">
-    <div class="countdown-unit">
-      <span class="countdown-number">{{ days }}</span>
-      <span class="countdown-label">DÍAS</span>
+<!-- =====================================================================
+     COMPONENTE: CONTADOR REGRESIVO INSTITUCIONAL (ESTILO TABLERO FINANCIERO)
+     ===================================================================== -->
+<div class="countdown-container w-full">
+
+  <!-- ===================================================================
+       SECCIÓN 1: TÍTULO SUPERIOR DEL CONTADOR
+       =================================================================== -->
+  <div class="flex items-center justify-center gap-2 mb-4">
+    <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-ping"></span>
+    <span class="text-[11px] font-extrabold uppercase tracking-[0.2em] text-amber-400/90">
+      Próximo Inicio de Clases
+    </span>
+  </div>
+
+  <!-- ===================================================================
+       SECCIÓN 2: CUADRÍCULA HORIZONTAL DE 4 UNIDADES DE TIEMPO
+       =================================================================== -->
+  <div class="grid grid-cols-4 gap-2 sm:gap-3">
+    <!-- Días -->
+    <div class="countdown-unit group relative rounded-xl bg-slate-950/90 border border-white/10 hover:border-amber-500/40 p-3 sm:p-4 text-center shadow-inner transition-all duration-300">
+      <div class="absolute top-0 inset-x-3 h-px bg-gradient-to-r from-transparent via-amber-400/40 to-transparent"></div>
+      <span class="countdown-number block text-2xl sm:text-3xl font-extrabold text-white tabular-nums tracking-tight">
+        {{ days }}
+      </span>
+      <span class="countdown-label block text-[9px] sm:text-[10px] font-bold uppercase tracking-widest text-slate-400 group-hover:text-amber-400 transition-colors mt-1">
+        Días
+      </span>
     </div>
-    <div class="countdown-unit">
-      <span class="countdown-number">{{ hours }}</span>
-      <span class="countdown-label">HORAS</span>
+
+    <!-- Horas -->
+    <div class="countdown-unit group relative rounded-xl bg-slate-950/90 border border-white/10 hover:border-amber-500/40 p-3 sm:p-4 text-center shadow-inner transition-all duration-300">
+      <div class="absolute top-0 inset-x-3 h-px bg-gradient-to-r from-transparent via-amber-400/40 to-transparent"></div>
+      <span class="countdown-number block text-2xl sm:text-3xl font-extrabold text-white tabular-nums tracking-tight">
+        {{ hours }}
+      </span>
+      <span class="countdown-label block text-[9px] sm:text-[10px] font-bold uppercase tracking-widest text-slate-400 group-hover:text-amber-400 transition-colors mt-1">
+        Horas
+      </span>
     </div>
-    <div class="countdown-unit">
-      <span class="countdown-number">{{ minutes }}</span>
-      <span class="countdown-label">MINUTOS</span>
+
+    <!-- Minutos -->
+    <div class="countdown-unit group relative rounded-xl bg-slate-950/90 border border-white/10 hover:border-amber-500/40 p-3 sm:p-4 text-center shadow-inner transition-all duration-300">
+      <div class="absolute top-0 inset-x-3 h-px bg-gradient-to-r from-transparent via-amber-400/40 to-transparent"></div>
+      <span class="countdown-number block text-2xl sm:text-3xl font-extrabold text-white tabular-nums tracking-tight">
+        {{ minutes }}
+      </span>
+      <span class="countdown-label block text-[9px] sm:text-[10px] font-bold uppercase tracking-widest text-slate-400 group-hover:text-amber-400 transition-colors mt-1">
+        Minutos
+      </span>
     </div>
-    <div class="countdown-unit">
-      <span class="countdown-number">{{ seconds }}</span>
-      <span class="countdown-label">SEGUNDOS</span>
+
+    <!-- Segundos (Resaltado en dorado institucional) -->
+    <div class="countdown-unit group relative rounded-xl bg-amber-500/10 border border-amber-500/35 p-3 sm:p-4 text-center shadow-inner transition-all duration-300">
+      <div class="absolute top-0 inset-x-3 h-px bg-gradient-to-r from-transparent via-amber-400 to-transparent"></div>
+      <span class="countdown-number block text-2xl sm:text-3xl font-extrabold text-amber-400 tabular-nums tracking-tight">
+        {{ seconds }}
+      </span>
+      <span class="countdown-label block text-[9px] sm:text-[10px] font-bold uppercase tracking-widest text-amber-300/90 mt-1">
+        Segundos
+      </span>
     </div>
   </div>
-  
-  <!-- Fecha objetivo -->
-  <div class="countdown-date">28 de abril de 2026</div>
+
+  <!-- ===================================================================
+       SECCIÓN 3: FECHA OBJETIVO ENMARCADA
+       =================================================================== -->
+  <div class="mt-4 flex justify-center">
+    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-white/[0.04] border border-white/10 text-xs text-slate-300 font-medium">
+      <svg class="w-3.5 h-3.5 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+      </svg>
+      <span>28 de abril de 2026</span>
+    </div>
+  </div>
+
 </div>

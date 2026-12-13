@@ -6,14 +6,15 @@ import { isPlatformBrowser } from '@angular/common';
   providedIn: 'root'
 })
 export class DarkModeService {
-  // BehaviorSubject para mantener el estado del modo oscuro
-  private isDarkModeSubject = new BehaviorSubject<boolean>(false);
+  // Inicia en true para mantener coherencia con el tema institucional oscuro
+  private isDarkModeSubject = new BehaviorSubject<boolean>(true);
   isDarkMode$ = this.isDarkModeSubject.asObservable();
 
   constructor(@Inject(PLATFORM_ID) private platformId: Object) {
     if (isPlatformBrowser(this.platformId)) {
       const savedMode = localStorage.getItem('darkMode');
-      const isDark = savedMode === 'true';
+      // Si el usuario nunca ha elegido tema, arranca en modo oscuro (true)
+      const isDark = savedMode !== null ? savedMode === 'true' : true;
       this.setDarkMode(isDark);
     }
   }

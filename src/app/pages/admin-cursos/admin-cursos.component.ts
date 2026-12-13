@@ -22,9 +22,14 @@ import {
 export class AdminCursosComponent implements OnInit {
   cursos: Curso[] = [];
 
-  // Variables para el formulario
+  // Variables para el formulario de creación
   mostrarModal = false;
+  guardandoCurso = false;
   nuevoCurso: CursoRequest = this.crearCursoVacio();
+
+  // Variables para el modal ejecutivo de confirmación de eliminación
+  cursoAEliminar: Curso | null = null;
+  eliminandoCurso = false;
 
   // Listas para los dropdowns
   tiposCurso: CatalogoItem[] = [];
@@ -51,7 +56,7 @@ export class AdminCursosComponent implements OnInit {
         this.cdr.detectChanges();
       },
       error: () => {
-        this.notificationService.show('No se pudieron cargar los cursos.', 'error');
+        this.notificationService.show('No se pudieron cargar los cursos.', 'error', 'Error de Carga');
       },
     });
   }
@@ -110,7 +115,6 @@ export class AdminCursosComponent implements OnInit {
 
   abrirModal() {
     this.mostrarModal = true;
-    // Reseteamos el formulario
     this.nuevoCurso = this.crearCursoVacio();
   }
 
@@ -119,39 +123,62 @@ export class AdminCursosComponent implements OnInit {
   }
 
   guardarCurso() {
+    this.guardandoCurso = true;
     this.adminCursosService.crear(this.nuevoCurso).subscribe({
       next: () => {
+        this.guardandoCurso = false;
         this.cerrarModal();
-        this.cargarCursos(); // Recargamos la tabla
-        this.notificationService.show('Curso creado exitosamente.', 'success');
+        this.cargarCursos();
+        this.notificationService.show('Curso creado y publicado exitosamente.', 'success', 'Curso Registrado');
       },
       error: () => {
+        this.guardandoCurso = false;
         this.notificationService.show(
           'No se pudo guardar el curso. Revisa los datos e inténtalo de nuevo.',
           'error',
+          'Error al Guardar',
         );
       },
     });
   }
 
+  /**
+   * Abre el modal cristalino de confirmación antes de eliminar.
+   */
   eliminarCurso(id: number) {
-    if (confirm('¿Estás seguro de eliminar este curso?')) {
-      this.adminCursosService.eliminar(id).subscribe({
-        next: () => {
-          this.cargarCursos();
-          this.notificationService.show('Curso eliminado correctamente.', 'success');
-        },
-        error: () => {
-          this.notificationService.show(
-            'No se pudo eliminar el curso porque tiene datos asociados.',
-            'error',
-          );
-        },
-      });
-    }
+    this.cursoAEliminar = this.cursos.find((c) => c.id === id) ?? ({ id, nombre: 'este curso' } as Curso);
   }
 
-  /** Devuelve un formulario vacío para reutilizarlo al abrir el modal. */
+  cancelarEliminacion() {
+    this.cursoAEliminar = null;
+  }
+
+  /**
+   * Ejecuta la eliminación real tras confirmar en el modal ejecutivo.
+   */
+  confirmarEliminacion() {
+    if (!this.cursoAEliminar) return;
+
+    this.eliminandoCurso = true;
+    this.adminCursosService.eliminar(this.cursoAEliminar.id).subscribe({
+      next: () => {
+        this.eliminandoCurso = false;
+        this.cursoAEliminar = null;
+        this.cargarCursos();
+        this.notificationService.show('Curso eliminado correctamente.', 'success', 'Registro Eliminado');
+      },
+      error: () => {
+        this.eliminandoCurso = false;
+        this.cursoAEliminar = null;
+        this.notificationService.show(
+          'No se pudo eliminar el curso porque tiene datos asociados.',
+          'error',
+          'No se puede eliminar',
+        );
+      },
+    });
+  }
+
   private crearCursoVacio(): CursoRequest {
     return {
       nombre: '',

@@ -1,7 +1,55 @@
-button {
-  transition: all 0.2s ease;
+/* =====================================================================
+   SECCIÓN 1: HOST Y POSICIONAMIENTO BASE DEL BOTÓN VOLVER ARRIBA
+   ===================================================================== */
+:host {
+  display: inline-block;
 }
 
-button:hover {
-  transform: translateY(-3px);
+/* =====================================================================
+   SECCIÓN 2: ANIMACIÓN DE APARICIÓN FLUIDA AL HACER SCROLL
+   ===================================================================== */
+@keyframes scrollBtnIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-scroll-btn-in {
+  animation: scrollBtnIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* =====================================================================
+   SECCIÓN 3: EFECTO CRISTAL, ELEVACIÓN Y RESPLANDOR DORADO
+   ===================================================================== */
+.scroll-top-btn {
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.25s ease,
+              background-color 0.25s ease;
+}
+
+.scroll-top-btn:hover {
+  transform: translateY(-3px) scale(1.04);
+  box-shadow: 0 12px 24px -6px rgba(15, 23, 42, 0.45),
+              0 0 14px rgba(245, 158, 11, 0.25);
+}
+
+.scroll-top-btn:active {
+  transform: translateY(0) scale(0.95);
+}
+
+/* =====================================================================
+   SECCIÓN 4: AJUSTE RESPONSIVE PARA DISPOSITIVOS MÓVILES
+   ===================================================================== */
+@media (max-width: 640px) {
+  .scroll-top-btn:hover {
+    transform: none;
+  }
 }

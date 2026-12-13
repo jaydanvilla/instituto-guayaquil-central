@@ -1,86 +1,118 @@
-<!-- Navbar profesional con responsive -->
-<nav class="bg-white shadow-md dark:bg-gray-900 sticky top-0 z-50 transition-colors">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="flex justify-between items-center h-16">
-      
-      <!-- Logo y nombre -->
-      <div class="flex items-center space-x-3">
-        <div class="w-10 h-10 bg-instituto-blue rounded-xl flex items-center justify-center shadow-md">
-          <span class="text-white font-bold text-xl">IGC</span>
+<!-- =====================================================================
+     COMPONENTE: BARRA DE NAVEGACIÓN CRISTAL OSCURO & EJECUTIVA (NAVBAR)
+     ===================================================================== -->
+<header class="fixed top-0 inset-x-0 z-50 px-3 sm:px-6 pt-3 pointer-events-none">
+  <nav class="navbar-glass pointer-events-auto max-w-7xl mx-auto rounded-2xl bg-slate-950/80 backdrop-blur-xl border border-amber-500/25 shadow-2xl shadow-slate-950/40 transition-all duration-300">
+    <div class="px-4 sm:px-6">
+      <div class="flex justify-between items-center h-16">
+
+        <!-- =================================================================
+             SECCIÓN 1: LOGO Y NOMBRE INSTITUCIONAL
+             ================================================================= -->
+        <a routerLink="/" class="flex items-center gap-3 group">
+          <div class="w-10 h-10 bg-gradient-to-br from-blue-900 to-slate-900 border border-amber-400/50 rounded-xl flex items-center justify-center shadow-md group-hover:scale-105 transition-transform duration-300">
+            <span class="text-amber-400 font-extrabold text-base tracking-tight">IGC</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-extrabold text-white text-sm sm:text-base tracking-tight leading-none hidden sm:block">
+              Instituto Guayaquil Central
+            </span>
+            <span class="font-extrabold text-white text-base tracking-tight leading-none sm:hidden">
+              IGC
+            </span>
+            <span class="text-[10px] font-semibold uppercase tracking-widest text-amber-400/90 hidden sm:block mt-0.5">
+              Portal Académico
+            </span>
+          </div>
+        </a>
+
+        <!-- =================================================================
+             SECCIÓN 2: ENLACES DE NAVEGACIÓN (ESCRITORIO)
+             ================================================================= -->
+        <div class="hidden md:flex items-center gap-2">
+          <a routerLink="/"
+             routerLinkActive="nav-link-active"
+             [routerLinkActiveOptions]="{exact: true}"
+             class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-200 hover:bg-white/10 hover:text-white transition-all duration-200 border border-transparent">
+            Inicio
+          </a>
+          <a routerLink="/horario"
+             routerLinkActive="nav-link-active"
+             class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-200 hover:bg-white/10 hover:text-white transition-all duration-200 border border-transparent">
+            Horario
+          </a>
+          <a routerLink="/instructores"
+             routerLinkActive="nav-link-active"
+             class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-200 hover:bg-white/10 hover:text-white transition-all duration-200 border border-transparent">
+            Instructores
+          </a>
+
+          <!-- Separador vertical sutil -->
+          <div class="h-6 w-px bg-white/15 mx-2"></div>
+
+          <!-- Botón de Acceso Administrativo (Desktop) -->
+          <button (click)="goToLogin()"
+                  class="flex items-center gap-2 px-4 py-2 bg-amber-500 hover:bg-amber-400 text-slate-950 rounded-xl transition-all duration-200 shadow-md shadow-amber-500/20 hover:-translate-y-0.5 text-xs font-extrabold tracking-wide">
+            <svg class="w-3.5 h-3.5 text-slate-950" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+            </svg>
+            Acceso Admin
+          </button>
         </div>
-        <span class="font-bold text-gray-800 dark:text-white text-lg hidden sm:block">
-          Instituto Guayaquil Central
-        </span>
-        <span class="font-bold text-gray-800 dark:text-white text-lg sm:hidden">
-          IGC
-        </span>
-      </div>
 
-      <!-- Enlaces desktop -->
-      <div class="hidden md:flex items-center space-x-8">
-        <a routerLink="/" routerLinkActive="text-instituto-blue border-b-2 border-instituto-blue" 
-           [routerLinkActiveOptions]="{exact: true}"
-           class="text-gray-700 dark:text-gray-300 hover:text-instituto-blue dark:hover:text-instituto-gold px-3 py-2 transition-colors">
-          Inicio
-        </a>
-        <a routerLink="/horario" routerLinkActive="text-instituto-blue border-b-2 border-instituto-blue"
-           class="text-gray-700 dark:text-gray-300 hover:text-instituto-blue dark:hover:text-instituto-gold px-3 py-2 transition-colors">
-          Horario
-        </a>
-        <a routerLink="/instructores" routerLinkActive="text-instituto-blue border-b-2 border-instituto-blue"
-           class="text-gray-700 dark:text-gray-300 hover:text-instituto-blue dark:hover:text-instituto-gold px-3 py-2 transition-colors">
-          Instructores
-        </a>
-        
-        <!-- Botón de Acceso Administrativo (Desktop) -->
-        <button (click)="goToLogin()" 
-                class="flex items-center gap-2 px-4 py-2 bg-gray-100 hover:bg-gray-200 dark:bg-gray-800 dark:hover:bg-gray-700 text-gray-700 dark:text-gray-300 rounded-lg transition-colors border border-gray-200 dark:border-gray-700 text-sm font-medium">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
-          </svg>
-          Acceso Admin
-        </button>
-      </div>
+        <!-- =================================================================
+             SECCIÓN 3: BOTÓN HAMBURGUESA (MÓVIL)
+             ================================================================= -->
+        <div class="md:hidden">
+          <button (click)="toggleMenu()"
+                  aria-label="Abrir menú"
+                  class="p-2 rounded-xl text-slate-200 hover:bg-white/10 hover:text-amber-400 focus:outline-none transition-colors">
+            <svg *ngIf="!isMenuOpen" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+            </svg>
+            <svg *ngIf="isMenuOpen" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+            </svg>
+          </button>
+        </div>
 
-      <!-- Botón menú móvil -->
-      <div class="md:hidden">
-        <button (click)="toggleMenu()" class="text-gray-700 dark:text-gray-300 hover:text-instituto-blue focus:outline-none">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
-          </svg>
-        </button>
       </div>
     </div>
-  </div>
 
-  <!-- Menú móvil desplegable -->
-  <div *ngIf="isMenuOpen" class="md:hidden bg-white dark:bg-gray-900 shadow-lg border-t dark:border-gray-800">
-    <div class="px-2 pt-2 pb-3 space-y-1">
-      <a routerLink="/" routerLinkActive="bg-instituto-blue text-white" 
-         [routerLinkActiveOptions]="{exact: true}" 
+    <!-- =====================================================================
+         SECCIÓN 4: MENÚ DESPLEGABLE (MÓVIL)
+         ===================================================================== -->
+    <div *ngIf="isMenuOpen" class="md:hidden border-t border-white/10 px-3 pt-2 pb-4 space-y-1.5 animate-dropdown">
+      <a routerLink="/"
+         routerLinkActive="nav-link-active"
+         [routerLinkActiveOptions]="{exact: true}"
          (click)="closeMenu()"
-         class="block px-3 py-2 rounded-md text-gray-700 dark:text-gray-300 hover:bg-instituto-blue hover:text-white transition-colors">
+         class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-200 hover:bg-white/10 transition-colors border border-transparent">
         Inicio
       </a>
-      <a routerLink="/horario" routerLinkActive="bg-instituto-blue text-white" 
+      <a routerLink="/horario"
+         routerLinkActive="nav-link-active"
          (click)="closeMenu()"
-         class="block px-3 py-2 rounded-md text-gray-700 dark:text-gray-300 hover:bg-instituto-blue hover:text-white transition-colors">
+         class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-200 hover:bg-white/10 transition-colors border border-transparent">
         Horario
       </a>
-      <a routerLink="/instructores" routerLinkActive="bg-instituto-blue text-white" 
+      <a routerLink="/instructores"
+         routerLinkActive="nav-link-active"
          (click)="closeMenu()"
-         class="block px-3 py-2 rounded-md text-gray-700 dark:text-gray-300 hover:bg-instituto-blue hover:text-white transition-colors">
+         class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-200 hover:bg-white/10 transition-colors border border-transparent">
         Instructores
       </a>
 
       <!-- Botón de Acceso Administrativo (Móvil) -->
-      <button (click)="closeMenu(); goToLogin()" 
-              class="w-full text-left flex items-center gap-2 px-3 py-2 rounded-md text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors border-t border-gray-200 dark:border-gray-700 mt-2 pt-3">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
-        </svg>
-        Acceso Admin
-      </button>
+      <div class="pt-2 mt-2 border-t border-white/10">
+        <button (click)="closeMenu(); goToLogin()"
+                class="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-sm font-extrabold shadow-sm">
+          <svg class="w-4 h-4 text-slate-950" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+          </svg>
+          Acceso Admin
+        </button>
+      </div>
     </div>
-  </div>
-</nav>
+  </nav>
+</header>

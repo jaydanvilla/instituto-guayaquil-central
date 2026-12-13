@@ -1,67 +1,340 @@
-<div class="p-6">
-  <!-- Cabecera -->
-  <div class="mb-6">
-    <h1 class="text-2xl font-bold text-gray-800 dark:text-white">Mensajes de Contacto</h1>
-    <p class="text-gray-600 dark:text-gray-400 mt-1">Solicitudes de información enviadas desde la web pública.</p>
+<!-- =====================================================================
+     VISTA ADMIN: GESTIÓN EJECUTIVA DE MENSAJES DE CONTACTO
+     ===================================================================== -->
+<div class="animate-fade-in-up space-y-7">
+
+  <!-- ===================================================================
+       SECCIÓN 1: BANNER DE CABECERA & CONTADOR DE SOLICITUDES
+       =================================================================== -->
+  <div class="relative overflow-hidden rounded-3xl bg-slate-900/90 text-white p-7 sm:p-8 border border-amber-500/25 shadow-2xl">
+    <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-blue-950/90 via-slate-950/95 to-slate-950 pointer-events-none"></div>
+    <div class="absolute -right-10 -top-10 w-64 h-64 bg-amber-500/12 blur-[90px] rounded-full pointer-events-none"></div>
+
+    <div class="relative flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+      <div>
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-400/30 text-amber-300 text-[10px] font-bold uppercase tracking-widest mb-3">
+          <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-ping"></span>
+          Atención Estudiantil • Bandeja de Entrada
+        </div>
+        <h1 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+          Mensajes de Contacto
+        </h1>
+        <p class="text-xs sm:text-sm text-slate-300 mt-1.5 max-w-xl leading-relaxed">
+          Gestiona las consultas enviadas desde el portal público, marca solicitudes atendidas y mantén comunicación directa con los estudiantes.
+        </p>
+      </div>
+
+      <div class="flex items-center gap-3 self-start sm:self-center shrink-0">
+        <div class="px-5 py-3 rounded-2xl bg-slate-950/90 border border-amber-500/35 text-white flex items-center gap-3 shadow-lg">
+          <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-300">Total Recibidos:</span>
+          <span class="text-xl font-extrabold text-amber-400 tabular-nums">{{ mensajes.length }}</span>
+        </div>
+      </div>
+    </div>
   </div>
 
-  <!-- Tabla de Mensajes -->
-  <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 overflow-hidden">
-    <table class="w-full text-left border-collapse">
-      <thead class="bg-gray-50 dark:bg-gray-900/50">
-        <tr>
-          <th class="p-4 font-semibold text-gray-600 dark:text-gray-300">Fecha</th>
-          <th class="p-4 font-semibold text-gray-600 dark:text-gray-300">Nombre</th>
-          <th class="p-4 font-semibold text-gray-600 dark:text-gray-300">Correo</th>
-          <th class="p-4 font-semibold text-gray-600 dark:text-gray-300">Mensaje</th>
-          <th class="p-4 font-semibold text-gray-600 dark:text-gray-300">Estado</th>
-          <th class="p-4 font-semibold text-gray-600 dark:text-gray-300">Acciones</th>
-        </tr>
-      </thead>
-      <tbody class="divide-y divide-gray-100 dark:divide-gray-700">
-        <tr *ngFor="let msg of mensajes" class="hover:bg-gray-50 dark:hover:bg-gray-800/50">
-          <td class="p-4 text-sm text-gray-600 dark:text-gray-400">
-            {{ msg.fechaRegistro | date:'shortDate' }}
-          </td>
-          <td class="p-4 text-gray-800 dark:text-gray-200 font-medium">{{ msg.nombre }}</td>
-          <td class="p-4 text-gray-600 dark:text-gray-400">
-            <a [href]="'mailto:' + msg.correo" class="text-instituto-blue hover:underline">{{ msg.correo }}</a>
-          </td>
-          <td class="p-4 text-gray-600 dark:text-gray-400 max-w-xs truncate" [title]="msg.mensaje">
-            {{ msg.mensaje || 'Sin mensaje' }}
-          </td>
-          <td class="p-4">
-            <span 
-              class="px-3 py-1 rounded-full text-xs font-semibold"
-              [ngClass]="{
-                'bg-yellow-100 text-yellow-800': msg.estado === 'Pendiente',
-                'bg-green-100 text-green-800': msg.estado === 'Contactado'
-              }"
-            >
-              {{ msg.estado }}
-            </span>
-          </td>
-          <td class="p-4 flex gap-3">
-            <!-- Botón para marcar como contactado -->
-            <button 
-              *ngIf="msg.estado === 'Pendiente'"
-              (click)="cambiarEstado(msg.id, 'Contactado')" 
-              class="text-green-600 hover:text-green-800 transition"
-              title="Marcar como contactado"
-            >
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
-            </button>
-            
-            <!-- Botón de eliminar -->
-            <button (click)="eliminarMensaje(msg.id)" class="text-red-500 hover:text-red-700 transition" title="Eliminar mensaje">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
-            </button>
-          </td>
-        </tr>
-        <tr *ngIf="mensajes.length === 0">
-          <td colspan="6" class="p-8 text-center text-gray-500 dark:text-gray-400">No hay mensajes recibidos.</td>
-        </tr>
-      </tbody>
-    </table>
+  <!-- ===================================================================
+       SECCIÓN 2: INDICADORES DE SEGUIMIENTO ESTUDIANTIL (3 TARJETAS KPI)
+       =================================================================== -->
+  <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+    <!-- Tarjeta 1: Total Solicitudes -->
+    <div class="bg-white dark:bg-slate-900/90 rounded-2xl border border-slate-200/90 dark:border-slate-800 p-5 flex items-center gap-4 shadow-sm">
+      <div class="w-12 h-12 rounded-xl bg-slate-950 border border-amber-500/30 flex items-center justify-center text-amber-400 shrink-0">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4"></path>
+        </svg>
+      </div>
+      <div>
+        <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">Bandeja General</span>
+        <span class="text-2xl font-extrabold text-slate-900 dark:text-white tabular-nums">{{ mensajes.length }}</span>
+      </div>
+    </div>
+
+    <!-- Tarjeta 2: Pendientes -->
+    <div class="bg-white dark:bg-slate-900/90 rounded-2xl border border-slate-200/90 dark:border-slate-800 p-5 flex items-center gap-4 shadow-sm">
+      <div class="w-12 h-12 rounded-xl bg-slate-950 border border-amber-500/30 flex items-center justify-center text-amber-400 shrink-0">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+        </svg>
+      </div>
+      <div>
+        <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">Pendientes</span>
+        <span class="text-2xl font-extrabold text-amber-500 tabular-nums">{{ pendientesCount }}</span>
+      </div>
+    </div>
+
+    <!-- Tarjeta 3: Contactados -->
+    <div class="bg-white dark:bg-slate-900/90 rounded-2xl border border-slate-200/90 dark:border-slate-800 p-5 flex items-center gap-4 shadow-sm">
+      <div class="w-12 h-12 rounded-xl bg-slate-950 border border-emerald-500/30 flex items-center justify-center text-emerald-400 shrink-0">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+        </svg>
+      </div>
+      <div>
+        <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">Atendidos</span>
+        <span class="text-2xl font-extrabold text-emerald-500 tabular-nums">{{ contactadosCount }}</span>
+      </div>
+    </div>
   </div>
+
+  <!-- ===================================================================
+       SECCIÓN 3: TABLA EJECUTIVA DE SOLICITUDES (CUANDO HAY REGISTROS)
+       =================================================================== -->
+  <div *ngIf="mensajes.length > 0" class="bg-white dark:bg-slate-900/90 rounded-2xl shadow-xl border border-slate-200/90 dark:border-slate-800 overflow-hidden">
+    <div class="overflow-x-auto">
+      <table class="w-full text-left border-collapse">
+        <thead class="bg-slate-950 text-white border-b border-amber-500/30">
+          <tr>
+            <th class="px-5 py-4 text-[11px] font-bold uppercase tracking-wider text-amber-400 whitespace-nowrap">Fecha</th>
+            <th class="px-5 py-4 text-[11px] font-bold uppercase tracking-wider text-slate-300 whitespace-nowrap">Solicitante</th>
+            <th class="px-5 py-4 text-[11px] font-bold uppercase tracking-wider text-slate-300 whitespace-nowrap">Correo Electrónico</th>
+            <th class="px-5 py-4 text-[11px] font-bold uppercase tracking-wider text-slate-300">Mensaje / Consulta</th>
+            <th class="px-5 py-4 text-[11px] font-bold uppercase tracking-wider text-slate-300 whitespace-nowrap">Estado</th>
+            <th class="px-5 py-4 text-[11px] font-bold uppercase tracking-wider text-slate-300 text-right whitespace-nowrap">Acciones</th>
+          </tr>
+        </thead>
+
+        <tbody class="divide-y divide-slate-100 dark:divide-slate-800 text-sm">
+          <tr *ngFor="let msg of mensajes" class="hover:bg-slate-50/90 dark:hover:bg-slate-800/50 transition-colors">
+
+            <!-- Fecha -->
+            <td class="px-5 py-4 text-xs font-semibold text-slate-500 dark:text-slate-400 tabular-nums whitespace-nowrap">
+              {{ msg.fechaRegistro | date:'shortDate' }}
+            </td>
+
+            <!-- Nombre -->
+            <td class="px-5 py-4 font-bold text-slate-900 dark:text-white whitespace-nowrap">
+              {{ msg.nombre }}
+            </td>
+
+            <!-- Correo -->
+            <td class="px-5 py-4 whitespace-nowrap">
+              <a [href]="'mailto:' + msg.correo"
+                 class="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-900 dark:text-amber-400 hover:underline">
+                <svg class="w-3.5 h-3.5 opacity-75" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                </svg>
+                {{ msg.correo }}
+              </a>
+            </td>
+
+            <!-- Mensaje -->
+            <td class="px-5 py-4 text-xs sm:text-sm text-slate-600 dark:text-slate-300 max-w-xs truncate" [title]="msg.mensaje">
+              {{ msg.mensaje || 'Sin mensaje adicional' }}
+            </td>
+
+            <!-- Estado -->
+            <td class="px-5 py-4 whitespace-nowrap">
+              <span
+                class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider border"
+                [ngClass]="{
+                  'bg-amber-500/10 text-amber-700 dark:text-amber-400 border-amber-500/30': msg.estado === 'Pendiente',
+                  'bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border-emerald-500/30': msg.estado === 'Contactado'
+                }"
+              >
+                <span class="w-1.5 h-1.5 rounded-full"
+                      [ngClass]="{
+                        'bg-amber-500 animate-pulse': msg.estado === 'Pendiente',
+                        'bg-emerald-500': msg.estado === 'Contactado'
+                      }"></span>
+                {{ msg.estado }}
+              </span>
+            </td>
+
+            <!-- Acciones -->
+            <td class="px-5 py-4 whitespace-nowrap text-right">
+              <div class="inline-flex items-center justify-end gap-2">
+                <!-- Ver mensaje completo -->
+                <button
+                  (click)="verDetalleMensaje(msg)"
+                  title="Leer mensaje completo"
+                  class="p-2 rounded-xl bg-amber-500/10 hover:bg-amber-500 text-amber-600 dark:text-amber-400 hover:text-slate-950 border border-amber-500/30 transition-all duration-200 shadow-xs cursor-pointer"
+                >
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                  </svg>
+                </button>
+
+                <!-- Marcar como contactado -->
+                <button
+                  *ngIf="msg.estado === 'Pendiente'"
+                  (click)="cambiarEstado(msg.id, 'Contactado')"
+                  title="Marcar como contactado"
+                  class="p-2 rounded-xl bg-emerald-500/10 hover:bg-emerald-600 text-emerald-600 dark:text-emerald-400 hover:text-white border border-emerald-500/30 transition-all duration-200 shadow-xs cursor-pointer"
+                >
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M5 13l4 4L19 7"></path>
+                  </svg>
+                </button>
+
+                <!-- Eliminar mensaje -->
+                <button
+                  (click)="eliminarMensaje(msg.id)"
+                  title="Eliminar mensaje"
+                  class="p-2 rounded-xl bg-red-500/10 hover:bg-red-600 text-red-600 dark:text-red-400 hover:text-white border border-red-500/30 transition-all duration-200 shadow-xs cursor-pointer"
+                >
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                  </svg>
+                </button>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ===================================================================
+       SECCIÓN 4: ESTADO VACÍO PROTAGONISTA & GUÍA DE ATENCIÓN (0 MENSAJES)
+       =================================================================== -->
+  <div *ngIf="mensajes.length === 0" class="bg-white dark:bg-slate-900/90 rounded-3xl border border-slate-200/90 dark:border-slate-800 p-8 sm:p-12 shadow-xl">
+    <div class="max-w-xl mx-auto text-center mb-10">
+      <div class="w-16 h-16 rounded-2xl bg-slate-950 border border-amber-500/40 flex items-center justify-center mx-auto mb-5 shadow-lg">
+        <svg class="w-8 h-8 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+        </svg>
+      </div>
+      <span class="text-[10px] font-bold uppercase tracking-widest text-amber-500 block mb-1">Bandeja al Día</span>
+      <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight mb-2">
+        No hay mensajes de contacto pendientes
+      </h3>
+      <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
+        Todas las consultas enviadas desde el formulario de la página de inicio aparecerán automáticamente en este panel.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-5 pt-8 border-t border-slate-100 dark:border-slate-800">
+      <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200/70 dark:border-slate-800">
+        <span class="text-[10px] font-extrabold uppercase tracking-widest text-amber-500 block mb-1">Fase 01</span>
+        <h4 class="text-sm font-bold text-slate-900 dark:text-white mb-1">Recepción Automática</h4>
+        <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+          Los jóvenes adultos envían sus inquietudes desde la sección de contacto del portal web.
+        </p>
+      </div>
+
+      <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200/70 dark:border-slate-800">
+        <span class="text-[10px] font-extrabold uppercase tracking-widest text-amber-500 block mb-1">Fase 02</span>
+        <h4 class="text-sm font-bold text-slate-900 dark:text-white mb-1">Respuesta Directa</h4>
+        <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+          Haz clic en el correo del solicitante para abrir tu cliente de correo y responderle al instante.
+        </p>
+      </div>
+
+      <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200/70 dark:border-slate-800">
+        <span class="text-[10px] font-extrabold uppercase tracking-widest text-amber-500 block mb-1">Fase 03</span>
+        <h4 class="text-sm font-bold text-slate-900 dark:text-white mb-1">Cierre de Solicitud</h4>
+        <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+          Marca el registro como "Contactado" para llevar un historial ordenado del período 2026.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================
+       SECCIÓN 5: MODAL DARK GLASSMORPHISM PARA LEER MENSAJE COMPLETO
+       =================================================================== -->
+  <div *ngIf="mensajeSeleccionado"
+       (click)="cerrarDetalleMensaje()"
+       class="fixed inset-0 z-[100] bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+
+    <div (click)="$event.stopPropagation()"
+         class="relative bg-slate-900 border border-slate-700/80 rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl animate-modal-in">
+
+      <div class="modal-gold-beam absolute top-0 inset-x-0 h-[2px] z-20"></div>
+
+      <div class="bg-slate-950 text-white px-6 py-4 border-b border-white/10 flex justify-between items-center">
+        <div>
+          <span class="text-[10px] font-bold uppercase tracking-widest text-amber-400 block">
+            Detalle de Consulta • {{ mensajeSeleccionado.fechaRegistro | date:'mediumDate' }}
+          </span>
+          <h3 class="text-lg font-extrabold tracking-tight">{{ mensajeSeleccionado.nombre }}</h3>
+        </div>
+        <button (click)="cerrarDetalleMensaje()"
+                class="w-9 h-9 rounded-xl bg-white/5 hover:bg-red-500/20 border border-white/10 text-slate-300 hover:text-red-400 flex items-center justify-center text-xl leading-none transition cursor-pointer">
+          &times;
+        </button>
+      </div>
+
+      <div class="p-6 space-y-4">
+        <div class="p-3.5 rounded-xl bg-slate-950/70 border border-white/10 flex items-center justify-between text-xs">
+          <span class="text-slate-400 font-semibold">Correo de contacto:</span>
+          <a [href]="'mailto:' + mensajeSeleccionado.correo" class="font-bold text-amber-400 hover:underline">
+            {{ mensajeSeleccionado.correo }}
+          </a>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-slate-950/80 border border-white/10">
+          <span class="text-[10px] font-bold uppercase tracking-widest text-amber-400 block mb-2">Mensaje completo</span>
+          <p class="text-xs sm:text-sm text-slate-200 leading-relaxed whitespace-pre-line">
+            {{ mensajeSeleccionado.mensaje || 'Sin mensaje adicional.' }}
+          </p>
+        </div>
+      </div>
+
+      <div class="px-6 py-4 bg-slate-950/80 border-t border-white/10 flex justify-end gap-3">
+        <button (click)="cerrarDetalleMensaje()"
+                class="px-5 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-bold text-slate-300 hover:text-white transition cursor-pointer">
+          Cerrar
+        </button>
+        <button *ngIf="mensajeSeleccionado.estado === 'Pendiente'"
+                (click)="cambiarEstado(mensajeSeleccionado.id, 'Contactado'); cerrarDetalleMensaje()"
+                class="btn-admin-shimmer px-5 py-2.5 bg-amber-500 hover:bg-amber-400 text-slate-950 rounded-xl font-extrabold text-xs tracking-wide transition cursor-pointer">
+          Marcar como Contactado
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================
+       SECCIÓN 6: MODAL DARK GLASSMORPHISM DE CONFIRMACIÓN DE ELIMINACIÓN
+       =================================================================== -->
+  <div *ngIf="mensajeAEliminar"
+       (click)="cancelarEliminacion()"
+       class="fixed inset-0 z-[100] bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+
+    <div (click)="$event.stopPropagation()"
+         class="relative bg-slate-900 border border-red-500/30 rounded-3xl max-w-md w-full overflow-hidden shadow-2xl animate-modal-in">
+
+      <div class="bg-gradient-to-b from-red-950/60 to-slate-950/90 px-6 pt-7 pb-6 text-center border-b border-white/10">
+        <div class="w-14 h-14 rounded-2xl bg-red-500/15 border border-red-500/40 flex items-center justify-center mx-auto mb-3.5 text-red-400">
+          <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+          </svg>
+        </div>
+        <span class="text-[10px] font-bold uppercase tracking-widest text-red-400 block mb-1">
+          Acción Irreversible
+        </span>
+        <h3 class="text-xl font-extrabold text-white tracking-tight">
+          ¿Eliminar este mensaje?
+        </h3>
+      </div>
+
+      <div class="p-6 text-center">
+        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+          Estás a punto de eliminar la consulta enviada por <strong class="text-amber-400">"{{ mensajeAEliminar.nombre }}"</strong>.
+        </p>
+      </div>
+
+      <div class="px-6 pb-6 grid grid-cols-2 gap-3">
+        <button
+          (click)="cancelarEliminacion()"
+          [disabled]="eliminandoMensaje"
+          class="px-4 py-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-bold text-slate-300 hover:text-white transition cursor-pointer disabled:opacity-50">
+          Cancelar
+        </button>
+
+        <button
+          (click)="confirmarEliminacion()"
+          [disabled]="eliminandoMensaje"
+          class="px-4 py-3 rounded-xl bg-red-600 hover:bg-red-500 text-white font-extrabold text-xs tracking-wide shadow-lg shadow-red-600/25 flex items-center justify-center gap-2 transition cursor-pointer disabled:opacity-50">
+          <span>{{ eliminandoMensaje ? 'Eliminando...' : 'Sí, Eliminar' }}</span>
+        </button>
+      </div>
+
+    </div>
+  </div>
+
 </div>

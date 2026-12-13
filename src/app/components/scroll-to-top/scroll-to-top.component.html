@@ -1,12 +1,24 @@
-<button 
-  *ngIf="showButton" 
-  (click)="scrollToTop()" 
-  class="bg-blue-600 hover:bg-blue-700 text-white rounded-full shadow-lg transition-all hover:scale-110 flex items-center justify-center"
-  style="width: 48px; height: 48px; cursor: pointer; border: none;"
+<!-- =====================================================================
+     COMPONENTE: BOTÓN FLOTANTE VOLVER ARRIBA (SCROLL-TO-TOP)
+     ===================================================================== -->
+<button
+  *ngIf="showButton"
+  (click)="scrollToTop()"
   aria-label="Volver arriba"
+  title="Volver arriba"
+  class="scroll-top-btn group w-12 h-12 rounded-2xl bg-slate-950/90 hover:bg-blue-950 backdrop-blur-xl border border-amber-500/40 hover:border-amber-400 text-amber-400 shadow-xl shadow-slate-950/30 flex items-center justify-center cursor-pointer animate-scroll-btn-in"
 >
-  <!-- Ícono de flecha hacia arriba (SVG nativo) -->
-  <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"></path>
+  <!-- ===================================================================
+       SECCIÓN 1: ÍCONO DE FLECHA ASCENDENTE CON MICRO-INTERACCIÓN
+       =================================================================== -->
+  <svg class="w-5 h-5 text-amber-400 transition-transform duration-300 group-hover:-translate-y-1"
+       fill="none"
+       stroke="currentColor"
+       viewBox="0 0 24 24">
+    <path stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2.2"
+          d="M5 10l7-7m0 0l7 7m-7-7v18">
+    </path>
   </svg>
 </button>

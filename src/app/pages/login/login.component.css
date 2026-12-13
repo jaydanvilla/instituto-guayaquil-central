@@ -1,1 +1,162 @@
-/* Estilos específicos de la página de login (pendiente de personalizar). */
+/* =====================================================================
+   SECCIÓN 1: HOST, ENTRADA ESCALONADA Y ORBES DE LUZ AMBIENTAL
+   ===================================================================== */
+:host {
+  display: block;
+}
+
+@keyframes loginEntrance {
+  from {
+    opacity: 0;
+    transform: translateY(28px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-login-entrance {
+  animation: loginEntrance 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes orbFloat {
+  0%, 100% {
+    transform: translate(-50%, -50%) scale(1);
+  }
+  50% {
+    transform: translate(-45%, -55%) scale(1.12);
+  }
+}
+
+.orb-float-1 {
+  animation: orbFloat 10s ease-in-out infinite;
+}
+
+.orb-float-2 {
+  animation: orbFloat 13s ease-in-out infinite reverse;
+}
+
+/* =====================================================================
+   SECCIÓN 2: ANILLOS ORBITALES DEL ESCUDO & HAZ DORADO SUPERIOR
+   ===================================================================== */
+@keyframes spinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes spinReverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+.orbit-ring-slow {
+  animation: spinSlow 18s linear infinite;
+}
+
+.orbit-ring-reverse {
+  animation: spinReverse 12s linear infinite;
+}
+
+@keyframes beamSlide {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.gold-beam {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(251, 191, 36, 0.2) 25%,
+    #fbbf24 50%,
+    rgba(251, 191, 36, 0.2) 75%,
+    transparent 100%
+  );
+  background-size: 200% 100%;
+  animation: beamSlide 4s linear infinite;
+}
+
+/* =====================================================================
+   SECCIÓN 3: INPUTS LUMINOSOS Y BOTÓN PRINCIPAL CON DESTELLO
+   ===================================================================== */
+.login-input:focus {
+  box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.15),
+              0 10px 25px -5px rgba(251, 191, 36, 0.2);
+  transform: translateY(-1px);
+}
+
+.btn-login-brutal {
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 10px 30px -6px rgba(245, 158, 11, 0.4);
+}
+
+.btn-login-brutal::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.65),
+    transparent
+  );
+  transform: skewX(-22deg);
+  transition: left 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-login-brutal:hover:not(:disabled)::after {
+  left: 160%;
+}
+
+.btn-login-brutal:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 36px -6px rgba(245, 158, 11, 0.55);
+}
+
+.btn-login-brutal:active:not(:disabled) {
+  transform: translateY(0) scale(0.98);
+}
+
+/* =====================================================================
+   SECCIÓN 4: ANIMACIÓN DE ALERTA EN CREDENCIALES INCORRECTAS
+   ===================================================================== */
+@keyframes shakeError {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  20%, 60% {
+    transform: translateX(-5px);
+  }
+  40%, 80% {
+    transform: translateX(5px);
+  }
+}
+
+.animate-shake {
+  animation: shakeError 0.4s ease-in-out;
+}
+
+/* =====================================================================
+   SECCIÓN 5: AJUSTES RESPONSIVE PARA DISPOSITIVOS MÓVILES
+   ===================================================================== */
+@media (max-width: 640px) {
+  .login-input:focus {
+    transform: none;
+  }
+}

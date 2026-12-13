@@ -1,1 +1,133 @@
-/* Estilos específicos de la gestión de cursos. */
+/* =====================================================================
+   SECCIÓN 1: HOST Y ANIMACIÓN DE ENTRADA DE GESTIÓN DE CURSOS
+   ===================================================================== */
+:host {
+  display: block;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* =====================================================================
+   SECCIÓN 2: BOTONES EJECUTIVOS CON DESTELLO METÁLICO (SHIMMER)
+   ===================================================================== */
+.btn-admin-shimmer {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.25s ease,
+              background-color 0.2s ease;
+}
+
+.btn-admin-shimmer::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.5),
+    transparent
+  );
+  transform: skewX(-22deg);
+  transition: left 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-admin-shimmer:hover:not(:disabled)::after {
+  left: 160%;
+}
+
+.btn-admin-shimmer:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+
+.btn-admin-shimmer:active:not(:disabled) {
+  transform: translateY(0) scale(0.98);
+}
+
+/* =====================================================================
+   SECCIÓN 3: MODAL DARK GLASSMORPHISM E INPUTS DE FORMULARIO
+   ===================================================================== */
+@keyframes modalIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+
+.animate-modal-in {
+  animation: modalIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+input:focus,
+select:focus {
+  box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.14),
+              0 8px 20px -4px rgba(245, 158, 11, 0.2);
+}
+
+/* =====================================================================
+   SECCIÓN 4: SCROLLBAR PERSONALIZADO EN EL MODAL Y TABLA
+   ===================================================================== */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(245, 158, 11, 0.35);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(245, 158, 11, 0.65);
+}
+
+/* =====================================================================
+   SECCIÓN 5: HAZ DORADO ANIMADO EN LA CABECERA DEL MODAL
+   ===================================================================== */
+@keyframes modalBeamSlide {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.modal-gold-beam {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(251, 191, 36, 0.25) 25%,
+    #fbbf24 50%,
+    rgba(251, 191, 36, 0.25) 75%,
+    transparent 100%
+  );
+  background-size: 200% 100%;
+  animation: modalBeamSlide 3.5s linear infinite;
+}

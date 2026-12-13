@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { AuthService } from '../../services/auth.service';
+import { NotificationService } from '../../services/notification.service';
 
 @Component({
   selector: 'app-login',
@@ -17,14 +18,19 @@ export class LoginComponent {
   errorMessage = '';
   isLoading = false;
 
-  constructor(private authService: AuthService, private router: Router) {}
+  constructor(
+    private authService: AuthService,
+    private router: Router,
+    private notificationService: NotificationService
+  ) {}
 
   /**
    * Envía las credenciales al backend para autenticar al administrador.
    */
   onSubmit() {
-    if (!this.username || !this.password) {
+    if (!this.username.trim() || !this.password.trim()) {
       this.errorMessage = 'Por favor, ingrese usuario y contraseña.';
+      this.notificationService.show(this.errorMessage, 'warning', 'Campos Requeridos');
       return;
     }
 
@@ -34,17 +40,17 @@ export class LoginComponent {
     this.authService.login(this.username, this.password).subscribe({
       next: () => {
         this.isLoading = false;
-        // Redirigimos al panel de administración
+        this.notificationService.show('Sesión iniciada correctamente.', 'success', 'Bienvenido a IGC Admin');
         this.router.navigate(['/admin']);
       },
       error: (err) => {
         this.isLoading = false;
-        // El backend devuelve un 401 con un mensaje claro
         if (err.status === 401) {
           this.errorMessage = 'Credenciales incorrectas. Verifique sus datos.';
         } else {
           this.errorMessage = 'Error de conexión con el servidor.';
         }
+        this.notificationService.show(this.errorMessage, 'error', 'Acceso Denegado');
       }
     });
   }

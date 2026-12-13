@@ -1,36 +1,79 @@
-/* Estilos para tarjetas uniformes */
+/* =====================================================================
+   SECCIÓN 1: HOST Y TARJETA EJECUTIVA DE CURSO (ELEVACIÓN & BRILLO)
+   ===================================================================== */
 :host {
   display: block;
   height: 100%;
 }
 
-/* Colores de badges con modo oscuro */
-:host .bg-blue-100 {
-  background-color: #dbeafe;
-  color: #1e40af;
+.class-card-executive {
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04),
+              0 10px 24px -6px rgba(15, 23, 42, 0.06);
 }
 
-.dark :host .bg-blue-100 {
-  background-color: #1e3a5f;
-  color: #93c5fd;
+.class-card-executive::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    circle at top right,
+    rgba(245, 158, 11, 0.08),
+    transparent 65%
+  );
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
 }
 
-:host .bg-green-100 {
-  background-color: #dcfce7;
-  color: #166534;
+.class-card-executive:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 18px 34px -8px rgba(15, 23, 42, 0.16),
+              0 0 0 1px rgba(245, 158, 11, 0.25);
 }
 
-.dark :host .bg-green-100 {
-  background-color: #14532d;
-  color: #86efac;
+.class-card-executive:hover::before {
+  opacity: 1;
 }
 
-:host .bg-purple-100 {
-  background-color: #f3e8ff;
-  color: #6b21a5;
+/* =====================================================================
+   SECCIÓN 2: BOTÓN DE ACCIÓN CON DESTELLO METÁLICO (SHIMMER)
+   ===================================================================== */
+.btn-card-action {
+  position: relative;
+  overflow: hidden;
 }
 
-.dark :host .bg-purple-100 {
-  background-color: #4c1d95;
-  color: #d8b4fe;
+.btn-card-action::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(251, 191, 36, 0.25),
+    transparent
+  );
+  transform: skewX(-22deg);
+  transition: left 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-card-action:hover::after {
+  left: 160%;
+}
+
+.btn-card-action:active {
+  transform: scale(0.98);
+}
+
+/* =====================================================================
+   SECCIÓN 3: AJUSTE RESPONSIVE PARA MÓVILES
+   ===================================================================== */
+@media (max-width: 640px) {
+  .class-card-executive:hover {
+    transform: none;
+  }
 }
