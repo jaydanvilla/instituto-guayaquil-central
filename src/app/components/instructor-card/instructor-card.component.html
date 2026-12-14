@@ -1,98 +1,222 @@
 <!-- =====================================================================
-     COMPONENTE: TARJETA EJECUTIVA DE INSTRUCTOR (INSTRUCTOR-CARD)
+     COMPONENTE: CREDENCIAL DOCENTE INTERACTIVA CON GIRO 3D (INSTRUCTOR-CARD)
      ===================================================================== -->
-<div class="instructor-card-executive group relative h-full bg-white dark:bg-slate-900/95 rounded-2xl border border-slate-200/90 dark:border-slate-800 hover:border-amber-500/50 overflow-hidden flex flex-col justify-between transition-all duration-300">
+<div class="flip-scene h-[515px] w-full">
 
-  <!-- Línea superior decorativa animada -->
-  <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-blue-900 via-amber-500 to-blue-900 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+  <div class="flip-card relative w-full h-full" [class.is-flipped]="showDetails">
 
-  <div>
-    <!-- ===================================================================
-         SECCIÓN 1: CABECERA CON AVATAR / FOTO & RANGO DOCENTE
-         =================================================================== -->
-    <div class="p-6 bg-slate-50/80 dark:bg-slate-950/60 border-b border-slate-200/80 dark:border-slate-800">
-      <div class="flex items-center gap-4">
-        <!-- Foto de perfil con aro dorado -->
-        <img
-          *ngIf="photoUrl"
-          [src]="photoUrl"
-          [alt]="instructorName"
-          class="w-16 h-16 rounded-2xl object-cover border-2 border-amber-500/50 shadow-md shrink-0 group-hover:scale-105 transition-transform duration-300"
-        />
+    <!-- =================================================================
+         CARA FRONTAL: RETRATO ENMARCADO & PLACA INSTITUCIONAL DE ÉLITE
+         ================================================================= -->
+    <div class="flip-face flip-front group bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/90 dark:border-slate-700/80 hover:border-amber-500/60 dark:hover:border-amber-400/60 overflow-hidden flex flex-col justify-between shadow-xl shadow-slate-950/5 dark:shadow-[0_20px_50px_-15px_rgba(0,0,0,0.75)] transition-colors duration-300">
 
-        <!-- Avatar con iniciales (si no hay foto) -->
-        <div
-          *ngIf="!photoUrl"
-          class="w-16 h-16 rounded-2xl bg-slate-950 border-2 border-amber-500/40 flex items-center justify-center text-amber-400 font-extrabold text-2xl shadow-md shrink-0 group-hover:scale-105 transition-transform duration-300"
-        >
-          {{ instructorName.charAt(0) }}
+      <!-- Paspartú Superior con Marco Dorado (Foto 100% limpia y nítida) -->
+      <div class="p-3.5 pb-0 bg-gradient-to-b from-slate-100 to-white dark:from-slate-950 dark:to-slate-900">
+        <div class="relative h-64 w-full rounded-2xl bg-slate-100 dark:bg-slate-950 overflow-hidden ring-1 ring-amber-500/35 dark:ring-amber-400/30 group-hover:ring-amber-500/75 dark:group-hover:ring-amber-400/70 transition-all duration-500 shadow-inner">
+          <img
+            *ngIf="photoUrl"
+            [src]="photoUrl"
+            [alt]="instructorName"
+            draggable="false"
+            class="w-full h-full object-cover object-top pointer-events-none select-none transition-transform duration-700 ease-out group-hover:scale-105"
+          />
+
+          <!-- Escudo invisible que bloquea arrastre -->
+          <div *ngIf="photoUrl" class="absolute inset-0 z-10 bg-transparent select-none"></div>
+
+          <!-- Respaldo Arquitectónico con Órbita (si no hay fotografía) -->
+          <div *ngIf="!photoUrl"
+               class="w-full h-full bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-blue-950 via-slate-950 to-slate-950 flex flex-col items-center justify-center relative">
+            <div class="absolute inset-0 bg-[linear-gradient(to_right,#ffffff06_1px,transparent_1px),linear-gradient(to_bottom,#ffffff06_1px,transparent_1px)] bg-[size:22px_22px]"></div>
+            <div class="relative w-24 h-24 flex items-center justify-center">
+              <div class="instructor-orbit absolute inset-0 rounded-full border border-dashed border-amber-400/50"></div>
+              <div class="w-16 h-16 rounded-2xl bg-slate-900/95 border border-amber-400/60 flex items-center justify-center text-amber-400 font-extrabold text-2xl tracking-wider shadow-2xl">
+                {{ getInitials() }}
+              </div>
+            </div>
+            <span class="mt-2.5 text-[10px] font-bold uppercase tracking-widest text-slate-400">
+              Cuerpo Docente IGC
+            </span>
+          </div>
+
+          <!-- Brillo cristalino sutil en el borde superior interno -->
+          <div class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/40 to-transparent pointer-events-none"></div>
         </div>
+      </div>
 
-        <div class="min-w-0 flex-1">
-          <span class="text-[10px] font-bold uppercase tracking-widest text-amber-600 dark:text-amber-400 block mb-0.5">
-            Docente IGC
-          </span>
-          <h3 class="text-lg font-extrabold text-slate-900 dark:text-white tracking-tight leading-snug truncate group-hover:text-blue-950 dark:group-hover:text-amber-400 transition-colors">
+      <!-- Separador Dorado de Precisión con Monograma -->
+      <div class="relative px-5 pt-3.5 flex items-center gap-3">
+        <div class="h-px flex-1 bg-gradient-to-r from-transparent via-amber-500/40 to-amber-500/70"></div>
+        <span class="text-[9px] font-black uppercase tracking-[0.25em] text-amber-700 dark:text-amber-400/90 px-2.5 py-0.5 rounded bg-slate-100 dark:bg-slate-950 border border-amber-500/35">
+          IGC • 2026
+        </span>
+        <div class="h-px flex-1 bg-gradient-to-l from-transparent via-amber-500/40 to-amber-500/70"></div>
+      </div>
+
+      <!-- Placa Inferior Arquitectónica de Identidad -->
+      <div class="relative flex-1 px-5 pb-5 pt-2.5 flex flex-col justify-between bg-[linear-gradient(to_right,#0f172a05_1px,transparent_1px),linear-gradient(to_bottom,#0f172a05_1px,transparent_1px)] dark:bg-[linear-gradient(to_right,#ffffff03_1px,transparent_1px),linear-gradient(to_bottom,#ffffff03_1px,transparent_1px)] bg-[size:18px_18px]">
+        <div>
+          <!-- Fila Superior: Rango + Contador de Clases -->
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <span class="text-[10px] font-extrabold uppercase tracking-widest text-slate-500 dark:text-slate-400">
+              Instructor Oficial
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-500/15 dark:bg-amber-500/10 border border-amber-500/35 text-amber-700 dark:text-amber-300 text-[10px] font-extrabold tabular-nums">
+              <span class="w-1.5 h-1.5 rounded-full bg-amber-500 dark:bg-amber-400 animate-pulse"></span>
+              {{ coursesCount }} {{ coursesCount === 1 ? 'clase' : 'clases' }}
+            </span>
+          </div>
+
+          <!-- Nombre del Instructor -->
+          <h3 class="text-xl font-extrabold text-slate-900 dark:text-white tracking-tight truncate group-hover:text-amber-600 dark:group-hover:text-amber-300 transition-colors">
             {{ instructorName }}
           </h3>
-          <div class="inline-flex items-center gap-1.5 mt-1.5 px-2.5 py-0.5 rounded-md bg-slate-950 text-amber-400 text-[11px] font-bold">
-            <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
-            {{ coursesCount }} {{ coursesCount === 1 ? 'clase asignada' : 'clases asignadas' }}
+
+          <!-- Chips de Modalidad con Icono -->
+          <div class="flex flex-wrap items-center gap-1.5 mt-2.5">
+            <span
+              *ngFor="let mod of modalities"
+              class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-950/90 border border-slate-200 dark:border-white/10 group-hover:border-amber-500/40 text-slate-800 dark:text-slate-200 text-[11px] font-bold transition-colors"
+            >
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 dark:bg-emerald-400"></span>
+              {{ mod }}
+            </span>
+            <span *ngIf="!modalities || modalities.length === 0" class="text-[11px] text-slate-400 italic">
+              Modalidad institucional
+            </span>
           </div>
         </div>
+
+        <!-- Botón de Giro 3D -->
+        <button
+          (click)="toggleDetails()"
+          class="btn-flip-action w-full mt-3 px-4 py-3 bg-gradient-to-r from-slate-950 via-blue-950 to-slate-950 hover:from-amber-500 hover:via-amber-400 hover:to-amber-500 text-white hover:text-slate-950 rounded-xl transition-all duration-300 font-extrabold text-xs tracking-wide border border-amber-500/40 hover:border-amber-300 shadow-md flex items-center justify-center gap-2 cursor-pointer">
+          <span>Ver Cursos Asignados</span>
+          <svg class="w-4 h-4 text-amber-400 group-hover:text-slate-950 transition-transform duration-300 group-hover:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+          </svg>
+        </button>
       </div>
+
     </div>
 
-    <!-- ===================================================================
-         SECCIÓN 2: MODALIDADES Y SEDES ASIGNADAS
-         =================================================================== -->
-    <div class="p-6 space-y-3">
-      <!-- Modalidades -->
-      <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-800">
-        <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-2">
-          Modalidades Impartidas
-        </span>
-        <div class="flex flex-wrap gap-1.5">
-          <span
-            *ngFor="let mod of modalities"
-            class="px-2.5 py-1 rounded-md bg-blue-950/5 dark:bg-blue-950/60 border border-blue-900/15 dark:border-blue-800/60 text-blue-950 dark:text-amber-300 text-xs font-bold"
-          >
-            {{ mod }}
-          </span>
+    <!-- =================================================================
+         CARA TRASERA: EXPEDIENTE ACADÉMICO & HORARIOS 2026
+         ================================================================= -->
+    <div class="flip-face flip-back bg-white dark:bg-slate-900 border border-amber-500/45 rounded-3xl overflow-hidden flex flex-col justify-between shadow-2xl text-slate-900 dark:text-white">
+
+      <!-- Haz dorado animado en el borde superior -->
+      <div class="back-gold-beam absolute top-0 inset-x-0 h-[2px] z-20"></div>
+
+      <!-- Cabecera Ejecutiva con Mini-Avatar -->
+      <div class="p-5 bg-slate-950 text-white border-b border-white/10 flex items-center justify-between gap-3 shrink-0">
+        <div class="flex items-center gap-3 min-w-0">
+          <img *ngIf="photoUrl"
+               [src]="photoUrl"
+               [alt]="instructorName"
+               class="w-10 h-10 rounded-xl object-cover object-top border border-amber-400/50 shrink-0">
+          <div *ngIf="!photoUrl"
+               class="w-10 h-10 rounded-xl bg-slate-900 border border-amber-400/50 flex items-center justify-center text-amber-400 font-extrabold text-xs shrink-0">
+            {{ getInitials() }}
+          </div>
+          <div class="min-w-0">
+            <span class="text-[9px] font-bold uppercase tracking-widest text-amber-400 block">
+              Carga Académica 2026
+            </span>
+            <h4 class="text-sm font-extrabold text-white truncate">
+              {{ instructorName }}
+            </h4>
+          </div>
         </div>
+
+        <span class="px-2.5 py-1 rounded-full bg-amber-500/15 border border-amber-500/35 text-amber-300 text-[11px] font-extrabold tabular-nums shrink-0">
+          {{ courses.length }} {{ courses.length === 1 ? 'curso' : 'cursos' }}
+        </span>
       </div>
 
-      <!-- Ubicaciones -->
-      <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-800">
-        <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-2">
-          Sedes / Ubicaciones
-        </span>
-        <div class="flex flex-col gap-1.5">
-          <span
-            *ngFor="let loc of locations"
-            class="text-xs font-semibold text-slate-700 dark:text-slate-300 flex items-center gap-2"
-          >
-            <svg class="w-3.5 h-3.5 text-amber-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <!-- Cuerpo Texturizado con Sedes y Clases -->
+      <div class="flex-1 min-h-0 p-5 overflow-y-auto space-y-4 bg-[linear-gradient(to_right,#0f172a05_1px,transparent_1px),linear-gradient(to_bottom,#0f172a05_1px,transparent_1px)] dark:bg-[linear-gradient(to_right,#ffffff03_1px,transparent_1px),linear-gradient(to_bottom,#ffffff03_1px,transparent_1px)] bg-[size:18px_18px]">
+
+        <!-- Bloque 1: Sedes Asignadas -->
+        <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-950/80 border border-slate-200/80 dark:border-white/10">
+          <span class="flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">
+            <svg class="w-3.5 h-3.5 text-amber-500 dark:text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
             </svg>
-            <span class="truncate">{{ loc }}</span>
+            Sedes Asignadas
           </span>
+          <div class="flex flex-wrap gap-1.5">
+            <span *ngFor="let loc of locations"
+                  class="inline-flex items-center gap-1.5 text-xs font-bold text-slate-800 dark:text-slate-200 bg-white dark:bg-white/[0.05] border border-slate-200 dark:border-white/10 px-2.5 py-1 rounded-lg">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 dark:bg-emerald-400"></span>
+              {{ loc }}
+            </span>
+            <span *ngIf="!locations || locations.length === 0"
+                  class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 dark:text-slate-300 bg-white dark:bg-white/[0.04] border border-slate-200 dark:border-white/10 px-2.5 py-1 rounded-lg">
+              <span class="w-1.5 h-1.5 rounded-full bg-amber-500 dark:bg-amber-400"></span>
+              Campus Guayaquil Central
+            </span>
+          </div>
         </div>
+
+        <!-- Bloque 2: Clases Programadas -->
+        <div>
+          <span class="flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">
+            <svg class="w-3.5 h-3.5 text-amber-500 dark:text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+            </svg>
+            Clases Programadas
+          </span>
+
+          <!-- Lista cuando tiene cursos -->
+          <div *ngIf="courses && courses.length > 0" class="space-y-2.5">
+            <div *ngFor="let course of courses"
+                 class="p-3 rounded-xl bg-slate-50 dark:bg-slate-950/90 border-l-2 border-l-amber-500 border border-slate-200/80 dark:border-white/10 hover:border-amber-500/40 transition-colors">
+              <p class="text-xs sm:text-sm font-extrabold text-slate-900 dark:text-white leading-snug">
+                {{ course.nombre }}
+              </p>
+              <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1 mt-1.5 text-[11px]">
+                <span class="px-2 py-0.5 rounded bg-amber-500/15 text-amber-700 dark:text-amber-400 font-bold">
+                  {{ course.dia }}
+                </span>
+                <span class="text-slate-600 dark:text-slate-300 font-semibold tabular-nums">
+                  {{ course.horaInicio }}{{ course.horaFin ? ' - ' + course.horaFin : '' }}
+                </span>
+                <span class="text-slate-500 dark:text-slate-400 truncate">• {{ course.ubicacion }}</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Estado vacío enriquecido cuando aún no tiene clases -->
+          <div *ngIf="!courses || courses.length === 0"
+               class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-950/80 border border-dashed border-amber-500/35 text-center flex flex-col items-center">
+            <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-600 dark:text-amber-400 mb-2.5">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+              </svg>
+            </div>
+            <p class="text-xs font-bold text-slate-900 dark:text-white mb-0.5">Sin materias en el horario activo</p>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
+              Las clases vinculadas a este docente aparecerán aquí automáticamente.
+            </p>
+          </div>
+        </div>
+
       </div>
+
+      <!-- Pie con Botón de Retorno con Shimmer -->
+      <div class="p-5 pt-3 shrink-0 bg-slate-50 dark:bg-slate-950/90 border-t border-slate-200/80 dark:border-white/10">
+        <button
+          (click)="toggleDetails()"
+          class="btn-flip-action w-full px-4 py-3 rounded-xl bg-gradient-to-r from-amber-500 via-amber-400 to-amber-500 text-slate-950 font-extrabold text-xs tracking-wide shadow-lg shadow-amber-500/20 flex items-center justify-center gap-2 transition cursor-pointer">
+          <svg class="w-4 h-4 text-slate-950" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+          </svg>
+          <span>Volver al Retrato</span>
+        </button>
+      </div>
+
     </div>
-  </div>
 
-  <!-- =====================================================================
-       SECCIÓN 3: BOTÓN DE ACCIÓN INFERIOR
-       ===================================================================== -->
-  <div class="px-6 pb-6 pt-1">
-    <button class="btn-instructor-action w-full px-4 py-3 bg-slate-950 hover:bg-blue-950 text-white rounded-xl transition-all duration-300 font-bold text-xs tracking-wide border border-amber-500/30 shadow-sm hover:shadow-md flex items-center justify-center gap-2">
-      <span>Ver Cursos Asignados</span>
-      <svg class="w-4 h-4 text-amber-400 transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
-      </svg>
-    </button>
   </div>
-
 </div>

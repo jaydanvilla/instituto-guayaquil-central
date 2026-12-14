@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit,ChangeDetectorRef  } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ScheduleService } from '../../services/schedule.service';
@@ -26,19 +26,23 @@ export class SchedulePageComponent implements OnInit {
   searchText: string = '';
   viewMode: string = 'cards'; // cards, table, calendar
 
-  constructor(private scheduleService: ScheduleService) {}
+  constructor(
+  private scheduleService: ScheduleService,
+  private cdr: ChangeDetectorRef
+) {}
 
   ngOnInit() {
     // Nos suscribimos al servicio para obtener los datos del backend
     this.scheduleService.getAllClasses().subscribe({
-      next: (data) => {
-        this.allClasses = data;
-        this.applyFilters(); // Aplicamos filtros una vez que los datos llegan
-      },
-      error: (err) => {
-        console.error('Error cargando las clases:', err);
-      }
-    });
+    next: (data) => {
+      this.allClasses = data;
+      this.applyFilters();
+      this.cdr.detectChanges();
+    },
+    error: (err) => {
+      console.error('Error cargando las clases:', err);
+    }
+  });
   }
 
   /**
