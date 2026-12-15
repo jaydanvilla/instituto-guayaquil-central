@@ -17,9 +17,10 @@ export class AdminInstructoresComponent implements OnInit {
   instructores: Instructor[] = [];
   modalidades: ModalidadItem[] = [];
 
-  // Variables del formulario de creación
+  // Variables del formulario de creación/edición
   mostrarModal = false;
   nuevoInstructor: InstructorRequest = this.crearInstructorVacio();
+  instructorAEditar: Instructor | null = null;
 
   // Para la foto y su vista previa en vivo
   archivoSeleccionado: File | null = null;
@@ -66,14 +67,30 @@ export class AdminInstructoresComponent implements OnInit {
   }
 
   abrirModal() {
-    this.mostrarModal = true;
+    this.instructorAEditar = null;
     this.nuevoInstructor = this.crearInstructorVacio();
     this.archivoSeleccionado = null;
     this.vistaPreviaFoto = null;
+    this.mostrarModal = true;
+  }
+
+  abrirModalEditar(inst: Instructor) {
+    this.instructorAEditar = inst;
+    this.nuevoInstructor = {
+      nombres: inst.nombres,
+      modalidadId: this.modalidades.find((m) => m.nombre === inst.modalidadNombre)?.id ?? null,
+    };
+    this.archivoSeleccionado = null;
+    this.vistaPreviaFoto = inst.fotoUrl ?? null;
+    this.mostrarModal = true;
   }
 
   cerrarModal() {
     this.mostrarModal = false;
+    this.instructorAEditar = null;
+    this.nuevoInstructor = this.crearInstructorVacio();
+    this.archivoSeleccionado = null;
+    this.vistaPreviaFoto = null;
   }
 
   // Captura el archivo y genera una vista previa inmediata en el modal
@@ -98,23 +115,52 @@ export class AdminInstructoresComponent implements OnInit {
     }
 
     this.guardando = true;
+    const esEdicion = !!this.instructorAEditar;
+
+    if (esEdicion) {
+      this.adminInstructoresService.actualizar(this.instructorAEditar!.id, this.nuevoInstructor).subscribe({
+        next: (instructorActualizado) => {
+          if (this.archivoSeleccionado) {
+            this.adminInstructoresService.actualizarFoto(instructorActualizado.id, this.archivoSeleccionado).subscribe({
+              next: () => this.finalizarGuardado(true, true),
+              error: () => {
+                this.guardando = false;
+                this.notificationService.show(
+                  'No se pudo actualizar la foto. La foto anterior se mantuvo. Intenta de nuevo.',
+                  'error',
+                  'Error al Actualizar Foto',
+                );
+                // No se cierra el modal para que el usuario pueda reintentar.
+              },
+            });
+          } else {
+            this.finalizarGuardado(true, true);
+          }
+        },
+        error: () => {
+          this.guardando = false;
+          this.notificationService.show('No se pudo actualizar el instructor.', 'error', 'Error al Actualizar');
+        },
+      });
+      return;
+    }
 
     this.adminInstructoresService.crear(this.nuevoInstructor).subscribe({
       next: (instructorCreado) => {
         if (this.archivoSeleccionado) {
           this.adminInstructoresService.subirFoto(instructorCreado.id, this.archivoSeleccionado).subscribe({
-            next: () => this.finalizarGuardado(),
+            next: () => this.finalizarGuardado(true, false),
             error: () => {
               this.notificationService.show(
                 'Instructor creado, pero hubo un error al subir la foto.',
                 'warning',
                 'Aviso de Imagen',
               );
-              this.finalizarGuardado(false);
+              this.finalizarGuardado(false, false);
             },
           });
         } else {
-          this.finalizarGuardado();
+          this.finalizarGuardado(true, false);
         }
       },
       error: () => {
@@ -124,12 +170,16 @@ export class AdminInstructoresComponent implements OnInit {
     });
   }
 
-  finalizarGuardado(mostrarExito = true) {
+  finalizarGuardado(mostrarExito = true, esEdicion = false) {
     this.guardando = false;
     this.cerrarModal();
     this.cargarInstructores();
     if (mostrarExito) {
-      this.notificationService.show('Instructor guardado exitosamente.', 'success', 'Docente Registrado');
+      this.notificationService.show(
+        esEdicion ? 'Instructor actualizado correctamente.' : 'Instructor guardado exitosamente.',
+        'success',
+        esEdicion ? 'Docente Actualizado' : 'Docente Registrado',
+      );
     }
   }
 
@@ -159,14 +209,11 @@ export class AdminInstructoresComponent implements OnInit {
         this.cargarInstructores();
         this.notificationService.show('Instructor eliminado correctamente.', 'success', 'Docente Eliminado');
       },
-      error: () => {
+      error: (err) => {
         this.eliminandoInstructor = false;
         this.instructorAEliminar = null;
-        this.notificationService.show(
-          'No se pudo eliminar el instructor. Puede tener cursos asociados.',
-          'error',
-          'No se puede eliminar',
-        );
+        const mensaje = err?.error?.mensaje || 'No se pudo eliminar el instructor. Intenta de nuevo.';
+        this.notificationService.show(mensaje, 'error', 'No se puede eliminar');
       },
     });
   }

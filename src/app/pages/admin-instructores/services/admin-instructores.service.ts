@@ -33,11 +33,23 @@ export class AdminInstructoresService {
     return this.http.post<Instructor>(this.apiUrl, instructor);
   }
 
+  /** Actualiza los datos de un instructor existente. */
+  actualizar(id: number, instructor: InstructorRequest): Observable<Instructor> {
+    return this.http.put<Instructor>(`${this.apiUrl}/${id}`, instructor);
+  }
+
   /** Sube la foto de un instructor ya creado. */
   subirFoto(id: number, archivo: File): Observable<Instructor> {
     const formData = new FormData();
     formData.append('file', archivo);
     return this.http.post<Instructor>(`${this.apiUrl}/${id}/foto`, formData);
+  }
+
+  /** Actualiza la foto de un instructor existente. */
+  actualizarFoto(id: number, archivo: File): Observable<Instructor> {
+    const formData = new FormData();
+    formData.append('file', archivo);
+    return this.http.put<Instructor>(`${this.apiUrl}/${id}/foto`, formData);
   }
 
   /** Elimina un instructor por su ID. */

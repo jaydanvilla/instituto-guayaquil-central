@@ -22,10 +22,11 @@ import {
 export class AdminCursosComponent implements OnInit {
   cursos: Curso[] = [];
 
-  // Variables para el formulario de creación
+  // Variables para el formulario de creación/edición
   mostrarModal = false;
   guardandoCurso = false;
   nuevoCurso: CursoRequest = this.crearCursoVacio();
+  cursoAEditar: Curso | null = null;
 
   // Variables para el modal ejecutivo de confirmación de eliminación
   cursoAEliminar: Curso | null = null;
@@ -77,8 +78,9 @@ export class AdminCursosComponent implements OnInit {
         this.dias = data;
         this.cdr.detectChanges();
       },
-      error: () => {
-        this.notificationService.show('No se pudieron cargar los días.', 'error');
+            error: (err) => {
+        const mensaje = err?.error?.mensaje || 'No se pudieron cargar los d?as.';
+        this.notificationService.show(mensaje, 'error');
       },
     });
 
@@ -114,29 +116,58 @@ export class AdminCursosComponent implements OnInit {
   }
 
   abrirModal() {
-    this.mostrarModal = true;
+    this.cursoAEditar = null;
     this.nuevoCurso = this.crearCursoVacio();
+    this.mostrarModal = true;
+  }
+
+  abrirModalEditar(curso: Curso) {
+    this.cursoAEditar = curso;
+    this.nuevoCurso = {
+      nombre: curso.nombre,
+      descripcion: curso.descripcion ?? '',
+      tipoCursoId: this.tiposCurso.find((t) => t.nombre === curso.tipoCurso)?.id ?? null,
+      diaId: this.dias.find((d) => d.nombre === curso.dia)?.id ?? null,
+      ubicacionId: this.ubicaciones.find((u) => u.nombre === curso.ubicacion)?.id ?? null,
+      horaInicioId: this.horarios.find((h) => h.hora === curso.horaInicio)?.id ?? null,
+      horaFinId: this.horarios.find((h) => h.hora === curso.horaFin)?.id ?? null,
+      instructorId: this.instructores.find((i) => i.nombres === curso.instructor)?.id ?? null,
+    };
+    this.mostrarModal = true;
   }
 
   cerrarModal() {
     this.mostrarModal = false;
+    this.cursoAEditar = null;
+    this.nuevoCurso = this.crearCursoVacio();
   }
 
   guardarCurso() {
     this.guardandoCurso = true;
-    this.adminCursosService.crear(this.nuevoCurso).subscribe({
+    const esEdicion = !!this.cursoAEditar;
+    const peticion = esEdicion
+      ? this.adminCursosService.actualizar(this.cursoAEditar!.id, this.nuevoCurso)
+      : this.adminCursosService.crear(this.nuevoCurso);
+
+    peticion.subscribe({
       next: () => {
         this.guardandoCurso = false;
         this.cerrarModal();
         this.cargarCursos();
-        this.notificationService.show('Curso creado y publicado exitosamente.', 'success', 'Curso Registrado');
+        this.notificationService.show(
+          esEdicion ? 'Curso actualizado correctamente.' : 'Curso creado y publicado exitosamente.',
+          'success',
+          esEdicion ? 'Curso Actualizado' : 'Curso Registrado',
+        );
       },
       error: () => {
         this.guardandoCurso = false;
         this.notificationService.show(
-          'No se pudo guardar el curso. Revisa los datos e inténtalo de nuevo.',
+          esEdicion
+            ? 'No se pudo actualizar el curso. Revisa los datos e inténtalo de nuevo.'
+            : 'No se pudo guardar el curso. Revisa los datos e inténtalo de nuevo.',
           'error',
-          'Error al Guardar',
+          esEdicion ? 'Error al Actualizar' : 'Error al Guardar',
         );
       },
     });
