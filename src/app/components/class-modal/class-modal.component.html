@@ -1,149 +1,167 @@
 <!-- =====================================================================
-     COMPONENTE: MODAL EJECUTIVO DE DETALLES DEL CURSO (CLASS-MODAL)
+     COMPONENTE: MODAL PASE DE ACCESO VIP DEL CURSO (CLASS-MODAL)
      ===================================================================== -->
 <div *ngIf="isOpen && class"
      (click)="onBackdropClick($event)"
-     class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4">
+     class="fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-4">
 
-  <div class="modal-container bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl max-w-xl w-full max-h-[88vh] overflow-y-auto shadow-2xl animate-modal-in">
+  <div (click)="$event.stopPropagation()"
+       class="vip-pass-modal relative bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-700/80 rounded-3xl max-w-lg w-full max-h-[92vh] overflow-y-auto shadow-[0_25px_70px_-15px_rgba(0,0,0,0.9)] animate-modal-in">
+
+    <!-- Haz de luz dorado animado en el borde superior -->
+    <div class="modal-gold-beam absolute top-0 inset-x-0 h-[3px] z-20 rounded-t-3xl"></div>
 
     <!-- ===================================================================
-         SECCIÓN 1: CABECERA INSTITUCIONAL CON ACCIONES RÁPIDAS
+         SECCIÓN 1: CABECERA NOCTURNA DE PASE VIP (HORARIO GIGANTE & TÍTULO)
          =================================================================== -->
-    <div class="sticky top-0 z-10 bg-slate-950 text-white px-6 py-4 flex items-center justify-between border-b border-amber-500/30 rounded-t-2xl">
-      <div>
-        <span class="text-[10px] font-bold uppercase tracking-widest text-amber-400 block">
-          Ficha Académica IGC
-        </span>
-        <h3 class="text-lg font-extrabold tracking-tight">Detalles del Curso</h3>
+    <div class="relative bg-slate-950 text-white px-6 sm:px-7 pt-6 pb-6 overflow-hidden rounded-t-3xl">
+      <!-- Cuadrícula arquitectónica y halo dorado -->
+      <div class="absolute inset-0 bg-[linear-gradient(to_right,#ffffff06_1px,transparent_1px),linear-gradient(to_bottom,#ffffff06_1px,transparent_1px)] bg-[size:20px_20px] pointer-events-none"></div>
+      <div class="absolute -right-10 -top-10 w-44 h-44 bg-amber-500/15 blur-3xl rounded-full pointer-events-none"></div>
+
+      <!-- Barra superior: Categoría + Código + Controles -->
+      <div class="relative flex items-center justify-between gap-2 mb-5">
+        <div class="flex items-center gap-2.5">
+          <span class="px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-widest border bg-white/[0.06] text-amber-300 border-amber-400/40">
+            {{ class.tipoCurso }}
+          </span>
+          <span class="font-mono text-xs font-bold tracking-widest text-slate-400">
+            #IGC-{{ class.id || '2026' }}
+          </span>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button (click)="shareClass()"
+                  title="Compartir pase"
+                  class="w-9 h-9 rounded-xl bg-white/5 hover:bg-amber-500/20 border border-white/10 hover:border-amber-400/40 text-slate-300 hover:text-amber-400 flex items-center justify-center transition-all duration-200 cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"></path>
+            </svg>
+          </button>
+
+          <button (click)="onClose()"
+                  aria-label="Cerrar modal"
+                  class="w-9 h-9 rounded-xl bg-white/5 hover:bg-red-500/20 border border-white/10 hover:border-red-400/40 text-slate-300 hover:text-red-400 flex items-center justify-center text-xl leading-none transition-all duration-200 cursor-pointer">
+            &times;
+          </button>
+        </div>
       </div>
 
-      <div class="flex items-center gap-2">
-        <!-- Botón compartir -->
-        <button (click)="shareClass()"
-                title="Compartir clase"
-                class="w-9 h-9 rounded-xl bg-white/10 hover:bg-amber-500/20 border border-white/10 hover:border-amber-400/40 text-slate-200 hover:text-amber-400 flex items-center justify-center transition-all duration-200">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"></path>
-          </svg>
-        </button>
+      <!-- Horario Protagonista Estilo Reloj Digital -->
+      <div class="relative mb-4">
+        <div class="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-widest text-amber-400 mb-1">
+          <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-ping"></span>
+          {{ class.dia }} <span *ngIf="getDurationLabel()" class="text-slate-400 font-semibold">• {{ getDurationLabel() }}</span>
+        </div>
 
-        <!-- Botón cerrar -->
-        <button (click)="onClose()"
-                aria-label="Cerrar modal"
-                class="w-9 h-9 rounded-xl bg-white/10 hover:bg-red-500/20 border border-white/10 hover:border-red-400/40 text-slate-200 hover:text-red-400 flex items-center justify-center text-xl leading-none transition-all duration-200">
-          &times;
-        </button>
+        <div class="flex items-baseline gap-2.5">
+          <span class="text-3xl sm:text-4xl font-black tracking-tight text-white tabular-nums">
+            {{ class.horaInicio }}
+          </span>
+          <span *ngIf="class.horaFin" class="text-base font-bold text-slate-400 tabular-nums">
+            → {{ class.horaFin }}
+          </span>
+        </div>
       </div>
+
+      <!-- Título del Curso -->
+      <h3 class="relative text-xl sm:text-2xl font-extrabold text-white tracking-tight leading-snug">
+        {{ class.nombre }}
+      </h3>
     </div>
 
     <!-- ===================================================================
-         SECCIÓN 2: TÍTULO DEL CURSO & CUADRÍCULA DE INFORMACIÓN
+         SECCIÓN 2: CUERPO EDITORIAL DE DATOS & DESCRIPCIÓN
          =================================================================== -->
-    <div class="p-6 space-y-5">
-      <div>
-        <span
-          class="inline-block px-3 py-1 rounded-md text-[11px] font-extrabold uppercase tracking-wider mb-2.5"
-          [ngClass]="{
-            'bg-blue-500/10 text-blue-700 dark:text-blue-300 border border-blue-500/20': class.tipoCurso === 'Fundamental',
-            'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20': class.tipoCurso === 'Complementario',
-            'bg-amber-500/10 text-amber-700 dark:text-amber-300 border border-amber-500/20': class.tipoCurso === 'Nuevo'
-          }"
-        >
-          {{ class.tipoCurso }}
-        </span>
+    <div class="p-6 sm:p-7 space-y-5 vip-body-texture">
 
-        <h4 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight leading-snug">
-          {{ class.nombre }}
-        </h4>
-      </div>
-
-      <!-- Cuadrícula 2x2 de datos clave -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-        <!-- Día y hora -->
-        <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-800 flex items-start gap-3">
-          <div class="w-9 h-9 rounded-lg bg-slate-950 border border-amber-500/30 flex items-center justify-center shrink-0">
-            <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
-            </svg>
-          </div>
-          <div class="min-w-0">
-            <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Día y Hora</p>
-            <p class="text-xs font-bold text-slate-900 dark:text-white mt-0.5">{{ class.dia }} • {{ class.horaInicio }}</p>
-            <p class="text-[11px] text-amber-600 dark:text-amber-400 font-medium mt-0.5" *ngIf="getDurationLabel()">
-              {{ getDurationLabel() }}
-            </p>
-          </div>
-        </div>
-
+      <!-- Fila de Datos Limpia (Sin cajas pesadas) -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pb-5 border-b border-slate-200/80 dark:border-white/10">
         <!-- Instructor -->
-        <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-800 flex items-start gap-3">
-          <div class="w-9 h-9 rounded-lg bg-slate-950 border border-amber-500/30 flex items-center justify-center shrink-0">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-slate-950 border border-amber-500/40 flex items-center justify-center shrink-0">
             <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
             </svg>
           </div>
           <div class="min-w-0">
-            <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Instructor</p>
-            <p class="text-xs font-bold text-slate-900 dark:text-white mt-0.5 truncate">{{ class.instructor }}</p>
-            <a href="#"
-               (click)="contactInstructor($event)"
-               class="inline-flex items-center gap-1 text-[11px] font-bold text-amber-600 dark:text-amber-400 hover:underline mt-0.5">
-              Contactar instructor →
-            </a>
+            <span class="block text-[9px] font-extrabold uppercase tracking-widest text-slate-400">Instructor</span>
+            <p class="text-sm font-extrabold text-slate-900 dark:text-white truncate">{{ class.instructor }}</p>
+            <!-- Enlace reservado para contacto directo:
+            <a href="#" (click)="contactInstructor($event)" class="text-[11px] font-bold text-amber-500 hover:underline">Contactar instructor →</a>
+            -->
           </div>
         </div>
 
-        <!-- Ubicación -->
-        <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-800 flex items-start gap-3">
-          <div class="w-9 h-9 rounded-lg bg-slate-950 border border-amber-500/30 flex items-center justify-center shrink-0">
+        <!-- Sede -->
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-slate-950 border border-amber-500/40 flex items-center justify-center shrink-0">
             <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
             </svg>
           </div>
           <div class="min-w-0">
-            <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Ubicación</p>
-            <p class="text-xs font-bold text-slate-900 dark:text-white mt-0.5">{{ class.ubicacion }}</p>
+            <span class="block text-[9px] font-extrabold uppercase tracking-widest text-slate-400">Sede / Campus</span>
+            <p class="text-sm font-extrabold text-slate-900 dark:text-white leading-snug">{{ class.ubicacion }}</p>
           </div>
         </div>
+      </div>
 
-        <!-- Modalidad -->
-        <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-800 flex items-start gap-3">
-          <div class="w-9 h-9 rounded-lg bg-slate-950 border border-amber-500/30 flex items-center justify-center shrink-0">
-            <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
-            </svg>
-          </div>
-          <div class="min-w-0">
-            <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Modalidad</p>
-            <p class="text-xs font-bold text-slate-900 dark:text-white mt-0.5">{{ class.modalidad }}</p>
-          </div>
-        </div>
+      <!-- Modalidad con Píldora LED Viva -->
+      <div class="flex items-center justify-between gap-3">
+        <span class="text-[10px] font-extrabold uppercase tracking-widest text-slate-400">
+          Modalidad de Asistencia
+        </span>
+
+        <span class="modal-modality-pill inline-flex items-center gap-2 px-3.5 py-1 rounded-full border text-xs font-extrabold tracking-wide"
+              [ngClass]="{
+                'mod-presencial': (class.modalidad || 'Presencial') === 'Presencial',
+                'mod-zoom': class.modalidad === 'Via Zoom' || class.modalidad === 'Vía Zoom',
+                'mod-hibrida': class.modalidad === 'Híbrida' || class.modalidad === 'Hibrida'
+              }">
+          <span class="led-dot w-2 h-2 rounded-full"></span>
+          <span>{{ class.modalidad || 'Presencial' }}</span>
+        </span>
       </div>
 
       <!-- Descripción del curso -->
-      <div *ngIf="class.descripcion" class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/40 border-l-4 border-amber-500">
-        <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">Descripción del Curso</p>
-        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">{{ class.descripcion }}</p>
-      </div>
-
-      <!-- =================================================================
-           SECCIÓN 3: ACCIÓN DE GOOGLE CALENDAR
-           ================================================================= -->
-      <div class="pt-4 border-t border-slate-200/80 dark:border-slate-800">
-        <button (click)="openCalendar()"
-                class="btn-calendar-shimmer w-full px-6 py-3.5 bg-amber-500 hover:bg-amber-400 text-slate-950 rounded-xl transition-all duration-300 shadow-lg shadow-amber-500/20 font-extrabold text-sm flex items-center justify-center gap-2">
-          <svg class="w-5 h-5 text-slate-950" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
-          </svg>
-          Agregar a mi Google Calendar
-        </button>
-
-        <p class="text-[11px] text-center text-slate-400 mt-2.5">
-          Se abrirá Google Calendar con el horario y enlace listos para guardar.
+      <div *ngIf="class.descripcion"
+           class="p-4 rounded-2xl bg-amber-500/[0.07] dark:bg-slate-950/75 border-l-4 border-l-amber-500 border border-amber-500/20 dark:border-white/10">
+        <span class="block text-[10px] font-extrabold uppercase tracking-widest text-amber-700 dark:text-amber-400 mb-1">
+          Enfoque y Descripción
+        </span>
+        <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+          {{ class.descripcion }}
         </p>
       </div>
+
+    </div>
+
+    <!-- ===================================================================
+         SECCIÓN 3: CORTE PERFORADO DE BOLETO VIP (MUESCAS LATERALES)
+         =================================================================== -->
+    <div class="relative flex items-center justify-between px-4 select-none">
+      <div class="w-7 h-7 -ml-7 rounded-full bg-slate-950/85 border-r border-slate-200/90 dark:border-slate-700/80 shrink-0"></div>
+      <div class="flex-1 border-t-2 border-dashed border-slate-200 dark:border-slate-700/80 mx-2"></div>
+      <div class="w-7 h-7 -mr-7 rounded-full bg-slate-950/85 border-l border-slate-200/90 dark:border-slate-700/80 shrink-0"></div>
+    </div>
+
+        <!-- ===================================================================
+         SECCIÓN 4: TALÓN INFERIOR DE INSCRIPCIÓN (GOOGLE CALENDAR)
+         =================================================================== -->
+    <div class="p-6 sm:px-7 pt-4 bg-slate-50/90 dark:bg-slate-950/70 rounded-b-3xl">
+      <button (click)="openCalendar()"
+              class="btn-calendar-shimmer w-full px-6 py-3.5 bg-gradient-to-r from-amber-500 via-amber-400 to-amber-500 text-slate-950 rounded-xl transition-all duration-300 shadow-lg shadow-amber-500/25 font-extrabold text-sm tracking-wide flex items-center justify-center gap-2.5 cursor-pointer">
+        <svg class="w-5 h-5 text-slate-950" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+        </svg>
+        <span>Agregar a mi Google Calendar</span>
+      </button>
+
+      <p class="text-[11px] text-center text-slate-500 dark:text-slate-400 mt-2.5">
+        Pase digital listo para sincronizar con tu agenda personal.
+      </p>
     </div>
 
   </div>

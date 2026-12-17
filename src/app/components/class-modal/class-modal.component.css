@@ -1,47 +1,120 @@
 /* =====================================================================
-   SECCIÓN 1: ANIMACIÓN DE APERTURA DEL MODAL EJECUTIVO
+   SECCIÓN 1: HOST Y ANIMACIÓN DE APERTURA DEL PASE VIP
    ===================================================================== */
+:host {
+  display: block;
+}
+
 @keyframes modalIn {
   from {
     opacity: 0;
-    transform: scale(0.95) translateY(14px);
+    transform: scale(0.94) translateY(16px);
   }
   to {
     opacity: 1;
-    transform: scale(1) translateY(0);
+    transform: none;
   }
 }
 
 .animate-modal-in {
-  animation: modalIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: modalIn 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 /* =====================================================================
-   SECCIÓN 2: CONTENEDOR Y SCROLLBAR PERSONALIZADO
+   SECCIÓN 2: HAZ DORADO ANIMADO & TEXTURA EDITORIAL DEL CUERPO
    ===================================================================== */
-.modal-container::-webkit-scrollbar {
-  width: 6px;
+@keyframes modalBeamSlide {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
 }
 
-.modal-container::-webkit-scrollbar-track {
-  background: transparent;
+.modal-gold-beam {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(251, 191, 36, 0.25) 25%,
+    #fbbf24 50%,
+    rgba(251, 191, 36, 0.25) 75%,
+    transparent 100%
+  );
+  background-size: 200% 100%;
+  animation: modalBeamSlide 3.5s linear infinite;
 }
 
-.modal-container::-webkit-scrollbar-thumb {
-  background: rgba(245, 158, 11, 0.35);
-  border-radius: 9999px;
+:host-context(html:not(.dark)) .vip-body-texture {
+  background-image:
+    linear-gradient(to right, rgba(15, 23, 42, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.03) 1px, transparent 1px);
+  background-size: 20px 20px;
 }
 
-.modal-container::-webkit-scrollbar-thumb:hover {
-  background: rgba(245, 158, 11, 0.65);
+:host-context(html.dark) .vip-body-texture {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 20px 20px;
 }
 
 /* =====================================================================
-   SECCIÓN 3: BOTÓN DE GOOGLE CALENDAR CON DESTELLO (SHIMMER)
+   SECCIÓN 3: PÍLDORA LED LUMINOSA POR MODALIDAD
+   ===================================================================== */
+@keyframes modalPulseDot {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  50% {
+    transform: scale(1.3);
+    opacity: 1;
+  }
+}
+
+.modal-modality-pill .led-dot {
+  animation: modalPulseDot 2s infinite ease-in-out;
+}
+
+.mod-presencial {
+  background: rgba(16, 185, 129, 0.14);
+  border-color: rgba(16, 185, 129, 0.45);
+  color: #10b981;
+}
+.mod-presencial .led-dot {
+  background-color: #10b981;
+  box-shadow: 0 0 10px #10b981;
+}
+
+.mod-zoom {
+  background: rgba(6, 182, 212, 0.14);
+  border-color: rgba(6, 182, 212, 0.45);
+  color: #06b6d4;
+}
+.mod-zoom .led-dot {
+  background-color: #06b6d4;
+  box-shadow: 0 0 10px #06b6d4;
+}
+
+.mod-hibrida {
+  background: rgba(168, 85, 247, 0.14);
+  border-color: rgba(168, 85, 247, 0.45);
+  color: #a855f7;
+}
+.mod-hibrida .led-dot {
+  background-color: #a855f7;
+  box-shadow: 0 0 10px #a855f7;
+}
+
+/* =====================================================================
+   SECCIÓN 4: BOTÓN DE CALENDARIO CON DESTELLO METÁLICO (SHIMMER)
    ===================================================================== */
 .btn-calendar-shimmer {
   position: relative;
   overflow: hidden;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.25s ease;
 }
 
 .btn-calendar-shimmer::after {
@@ -54,7 +127,7 @@
   background: linear-gradient(
     90deg,
     transparent,
-    rgba(255, 255, 255, 0.45),
+    rgba(255, 255, 255, 0.55),
     transparent
   );
   transform: skewX(-22deg);
@@ -66,9 +139,26 @@
 }
 
 .btn-calendar-shimmer:hover {
-  transform: translateY(-1px);
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px -6px rgba(245, 158, 11, 0.45);
 }
 
 .btn-calendar-shimmer:active {
   transform: translateY(0) scale(0.98);
+}
+
+/* =====================================================================
+   SECCIÓN 5: SCROLLBAR INTERNO SUTIL
+   ===================================================================== */
+.vip-pass-modal::-webkit-scrollbar {
+  width: 5px;
+}
+
+.vip-pass-modal::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.vip-pass-modal::-webkit-scrollbar-thumb {
+  background: rgba(245, 158, 11, 0.35);
+  border-radius: 9999px;
 }

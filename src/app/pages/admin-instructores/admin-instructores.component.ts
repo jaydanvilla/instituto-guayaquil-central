@@ -31,6 +31,11 @@ export class AdminInstructoresComponent implements OnInit {
   instructorAEliminar: Instructor | null = null;
   eliminandoInstructor = false;
 
+  // Paginación en cliente
+  paginaActual = 1;
+  itemsPorPagina = 5;
+  opcionesItemsPorPagina = [5, 10];
+
   constructor(
     private readonly adminInstructoresService: AdminInstructoresService,
     private readonly notificationService: NotificationService,
@@ -46,6 +51,7 @@ export class AdminInstructoresComponent implements OnInit {
     this.adminInstructoresService.listar().subscribe({
       next: (data) => {
         this.instructores = data;
+        this.paginaActual = 1;
         this.cdr.detectChanges();
       },
       error: () => {
@@ -65,6 +71,46 @@ export class AdminInstructoresComponent implements OnInit {
       },
     });
   }
+
+  // ======================= PAGINACIÓN =======================
+
+  get totalPaginas(): number {
+    return Math.max(1, Math.ceil(this.instructores.length / this.itemsPorPagina));
+  }
+
+  get instructoresPaginados(): Instructor[] {
+    const inicio = (this.paginaActual - 1) * this.itemsPorPagina;
+    return this.instructores.slice(inicio, inicio + this.itemsPorPagina);
+  }
+
+  get rangoInicio(): number {
+    if (this.instructores.length === 0) return 0;
+    return (this.paginaActual - 1) * this.itemsPorPagina + 1;
+  }
+
+  get rangoFin(): number {
+    return Math.min(this.paginaActual * this.itemsPorPagina, this.instructores.length);
+  }
+
+  get paginasArray(): number[] {
+    return Array.from({ length: this.totalPaginas }, (_, i) => i + 1);
+  }
+
+  cambiarPagina(pagina: number) {
+    if (pagina < 1 || pagina > this.totalPaginas) return;
+    this.paginaActual = pagina;
+    this.cdr.detectChanges();
+  }
+
+  cambiarItemsPorPagina(event: Event) {
+    const valor = Number((event.target as HTMLSelectElement).value);
+    if (!valor || valor === this.itemsPorPagina) return;
+    this.itemsPorPagina = valor;
+    this.paginaActual = 1;
+    this.cdr.detectChanges();
+  }
+
+  // ======================= MODAL CREAR / EDITAR =======================
 
   abrirModal() {
     this.instructorAEditar = null;
@@ -123,13 +169,10 @@ export class AdminInstructoresComponent implements OnInit {
           if (this.archivoSeleccionado) {
             this.adminInstructoresService.actualizarFoto(instructorActualizado.id, this.archivoSeleccionado).subscribe({
               next: () => this.finalizarGuardado(true, true),
-              error: () => {
+              error: (err) => {
                 this.guardando = false;
-                this.notificationService.show(
-                  'No se pudo actualizar la foto. La foto anterior se mantuvo. Intenta de nuevo.',
-                  'error',
-                  'Error al Actualizar Foto',
-                );
+                const mensaje = err?.error?.mensaje || 'No se pudo actualizar la foto. La foto anterior se mantuvo. Intenta de nuevo.';
+                this.notificationService.show(mensaje, 'error', 'Error al Actualizar Foto');
                 // No se cierra el modal para que el usuario pueda reintentar.
               },
             });
@@ -137,9 +180,10 @@ export class AdminInstructoresComponent implements OnInit {
             this.finalizarGuardado(true, true);
           }
         },
-        error: () => {
+        error: (err) => {
           this.guardando = false;
-          this.notificationService.show('No se pudo actualizar el instructor.', 'error', 'Error al Actualizar');
+          const mensaje = err?.error?.mensaje || 'No se pudo actualizar el instructor.';
+          this.notificationService.show(mensaje, 'error', 'Error al Actualizar');
         },
       });
       return;
@@ -163,9 +207,10 @@ export class AdminInstructoresComponent implements OnInit {
           this.finalizarGuardado(true, false);
         }
       },
-      error: () => {
+      error: (err) => {
         this.guardando = false;
-        this.notificationService.show('No se pudo crear el instructor.', 'error', 'Error al Guardar');
+        const mensaje = err?.error?.mensaje || 'No se pudo crear el instructor.';
+        this.notificationService.show(mensaje, 'error', 'Error al Guardar');
       },
     });
   }
@@ -183,9 +228,8 @@ export class AdminInstructoresComponent implements OnInit {
     }
   }
 
-  /**
-   * Abre el modal cristalino de confirmación antes de eliminar.
-   */
+  // ======================= ELIMINACIÓN =======================
+
   eliminarInstructor(id: number) {
     this.instructorAEliminar =
       this.instructores.find((i) => i.id === id) ?? ({ id, nombres: 'este instructor' } as Instructor);
@@ -195,9 +239,6 @@ export class AdminInstructoresComponent implements OnInit {
     this.instructorAEliminar = null;
   }
 
-  /**
-   * Ejecuta la eliminación real tras confirmar en el modal ejecutivo.
-   */
   confirmarEliminacion() {
     if (!this.instructorAEliminar) return;
 
@@ -217,6 +258,8 @@ export class AdminInstructoresComponent implements OnInit {
       },
     });
   }
+
+  // ======================= HELPERS =======================
 
   private crearInstructorVacio(): InstructorRequest {
     return {

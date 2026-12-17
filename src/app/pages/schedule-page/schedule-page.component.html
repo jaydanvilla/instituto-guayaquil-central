@@ -2,35 +2,43 @@
      PÁGINA: HORARIO DE CLASES INSTITUCIONAL (SCHEDULE-PAGE)
      ===================================================================== -->
 <div class="min-h-screen bg-slate-50 dark:bg-slate-950 pt-28 pb-20 px-4 sm:px-6 lg:px-8">
-
   <div class="max-w-7xl mx-auto">
-
     <!-- ===================================================================
          SECCIÓN 1: CABECERA ACADÉMICA DEL PERÍODO
          =================================================================== -->
     <div class="text-center mb-10 animate-fade-in-up">
-      <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-500/10 border border-amber-500/25 text-amber-700 dark:text-amber-400 text-[11px] font-bold tracking-widest uppercase mb-3">
+      <div
+        class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-500/10 border border-amber-500/25 text-amber-700 dark:text-amber-400 text-[11px] font-bold tracking-widest uppercase mb-3"
+      >
         <span class="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse"></span>
         Período #2 • Inicio: 28 de Abril
       </div>
-      <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold text-slate-900 dark:text-white tracking-tight mb-3">
+      <h1
+        class="text-3xl sm:text-4xl md:text-5xl font-extrabold text-slate-900 dark:text-white tracking-tight mb-3"
+      >
         Horario de Clases 2026
       </h1>
-      <div class="w-16 h-1 bg-gradient-to-r from-blue-900 via-amber-500 to-blue-900 mx-auto rounded-full mb-3"></div>
+      <div
+        class="w-16 h-1 bg-gradient-to-r from-blue-900 via-amber-500 to-blue-900 mx-auto rounded-full mb-3"
+      ></div>
       <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400 max-w-2xl mx-auto">
-        Explora nuestra oferta académica de Martes a Sábado en modalidades presencial, híbrida y en línea.
+        Explora nuestra oferta académica de Martes a Sábado en modalidades presencial, híbrida y en
+        línea.
       </p>
     </div>
 
     <!-- ===================================================================
          SECCIÓN 2: PANEL EJECUTIVO DE FILTROS & MODOS DE VISTA
          =================================================================== -->
-    <div class="bg-white dark:bg-slate-900/90 border border-slate-200/90 dark:border-slate-800 rounded-2xl p-5 sm:p-6 shadow-lg shadow-slate-950/5 mb-8">
+    <div
+      class="bg-white dark:bg-slate-900/90 border border-slate-200/90 dark:border-slate-800 rounded-2xl p-5 sm:p-6 shadow-lg shadow-slate-950/5 mb-8"
+    >
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-end">
-
         <!-- Selector de Día (3 columnas) -->
         <div class="lg:col-span-3">
-          <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-1.5">
+          <label
+            class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-1.5"
+          >
             Filtrar por Día
           </label>
           <div class="relative">
@@ -48,7 +56,9 @@
 
         <!-- Buscador (5 columnas) -->
         <div class="lg:col-span-5">
-          <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-1.5">
+          <label
+            class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-1.5"
+          >
             Búsqueda Rápida
           </label>
           <div class="relative">
@@ -59,42 +69,83 @@
               placeholder="Curso, instructor, campus o estaca..."
               class="w-full pl-10 pr-4 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-amber-500/60 focus:border-amber-500 transition"
             />
-            <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+            <svg
+              class="w-4 h-4 text-slate-400 absolute left-3.5 top-3"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
+              ></path>
             </svg>
           </div>
         </div>
 
         <!-- Selector Segmentado de Vista + Imprimir (4 columnas) -->
-        <div class="lg:col-span-4 flex flex-wrap sm:flex-nowrap items-center justify-start lg:justify-end gap-2">
-          <div class="inline-flex p-1 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 w-full sm:w-auto">
+        <div
+          class="lg:col-span-4 flex flex-wrap sm:flex-nowrap items-center justify-start lg:justify-end gap-2"
+        >
+          <div
+            class="inline-flex p-1 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 w-full sm:w-auto"
+          >
             <button
               (click)="changeViewMode('cards')"
-              [ngClass]="viewMode === 'cards' ? 'bg-slate-950 text-amber-400 shadow-sm' : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'"
+              [ngClass]="
+                viewMode === 'cards'
+                  ? 'bg-slate-950 text-amber-400 shadow-sm'
+                  : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
+              "
               class="flex-1 sm:flex-initial px-3.5 py-2 rounded-lg text-xs font-bold transition-all duration-200 flex items-center justify-center gap-1.5"
             >
               <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path>
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"
+                ></path>
               </svg>
               Tarjetas
             </button>
             <button
               (click)="changeViewMode('table')"
-              [ngClass]="viewMode === 'table' ? 'bg-slate-950 text-amber-400 shadow-sm' : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'"
+              [ngClass]="
+                viewMode === 'table'
+                  ? 'bg-slate-950 text-amber-400 shadow-sm'
+                  : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
+              "
               class="flex-1 sm:flex-initial px-3.5 py-2 rounded-lg text-xs font-bold transition-all duration-200 flex items-center justify-center gap-1.5"
             >
               <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 10h16M4 14h16M4 18h16"></path>
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M4 6h16M4 10h16M4 14h16M4 18h16"
+                ></path>
               </svg>
               Tabla
             </button>
             <button
               (click)="changeViewMode('calendar')"
-              [ngClass]="viewMode === 'calendar' ? 'bg-slate-950 text-amber-400 shadow-sm' : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'"
+              [ngClass]="
+                viewMode === 'calendar'
+                  ? 'bg-slate-950 text-amber-400 shadow-sm'
+                  : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
+              "
               class="flex-1 sm:flex-initial px-3.5 py-2 rounded-lg text-xs font-bold transition-all duration-200 flex items-center justify-center gap-1.5"
             >
               <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
+                ></path>
               </svg>
               Calendario
             </button>
@@ -108,23 +159,37 @@
             class="px-3.5 py-2.5 bg-amber-500 hover:bg-amber-400 text-slate-950 rounded-xl transition font-extrabold text-xs flex items-center justify-center gap-1.5 shadow-sm"
           >
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path>
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"
+              ></path>
             </svg>
             <span class="hidden xl:inline">Imprimir</span>
           </button>
         </div>
-
       </div>
 
       <!-- Barra de Estado & Contador de Resultados -->
-      <div class="mt-4 pt-3.5 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs">
+      <div
+        class="mt-4 pt-3.5 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs"
+      >
         <div class="flex items-center gap-2 text-slate-600 dark:text-slate-400">
-          <span class="inline-flex items-center justify-center px-2 py-0.5 rounded-md bg-slate-950 text-amber-400 font-extrabold">
+          <span
+            class="inline-flex items-center justify-center px-2 py-0.5 rounded-md bg-slate-950 text-amber-400 font-extrabold"
+          >
             {{ filteredClasses.length }}
           </span>
-          <span>{{ filteredClasses.length === 1 ? 'clase disponible encontrada' : 'clases disponibles encontradas' }}</span>
+          <span>{{
+            filteredClasses.length === 1
+              ? 'clase disponible encontrada'
+              : 'clases disponibles encontradas'
+          }}</span>
         </div>
-        <span class="text-slate-400 hidden sm:inline">Haz clic en cualquier curso para ver detalles e inscripción</span>
+        <span class="text-slate-400 hidden sm:inline"
+          >Haz clic en cualquier curso para ver detalles e inscripción</span
+        >
       </div>
     </div>
 
@@ -139,126 +204,296 @@
       ></app-class-card>
 
       <!-- Estado Vacío Institucional (Sin carita triste) -->
-      <div *ngIf="filteredClasses.length === 0" class="col-span-full bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 rounded-2xl p-12 text-center shadow-sm">
-        <div class="w-14 h-14 rounded-2xl bg-slate-950 border border-amber-500/30 flex items-center justify-center mx-auto mb-4 shadow-md">
+      <div
+        *ngIf="filteredClasses.length === 0"
+        class="col-span-full bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 rounded-2xl p-12 text-center shadow-sm"
+      >
+        <div
+          class="w-14 h-14 rounded-2xl bg-slate-950 border border-amber-500/30 flex items-center justify-center mx-auto mb-4 shadow-md"
+        >
           <svg class="w-7 h-7 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.8"
+              d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
+            ></path>
           </svg>
         </div>
-        <h3 class="text-lg font-extrabold text-slate-900 dark:text-white mb-1">No encontramos cursos con esos filtros</h3>
+        <h3 class="text-lg font-extrabold text-slate-900 dark:text-white mb-1">
+          No encontramos cursos con esos filtros
+        </h3>
         <p class="text-sm text-slate-500 dark:text-slate-400 max-w-md mx-auto">
-          Intenta seleccionar "Todos los días" o limpia el texto del buscador para ver toda la oferta académica.
+          Intenta seleccionar "Todos los días" o limpia el texto del buscador para ver toda la
+          oferta académica.
         </p>
       </div>
     </div>
 
-        <!-- ===================================================================
-         SECCIÓN 4: VISTA DE TABLA EJECUTIVA
+    <!-- ===================================================================
+         SECCIÓN 4: TABLERO UNIVERSITARIO INTERACTIVO (FLIGHT BOARD ROWS)
          =================================================================== -->
-    <div *ngIf="viewMode === 'table'" class="bg-white dark:bg-slate-900/90 border border-slate-200/90 dark:border-slate-800 rounded-2xl shadow-lg overflow-hidden">
-      <div class="overflow-x-auto">
-        <table class="w-full border-collapse text-left">
-          <thead class="bg-slate-950 text-white border-b border-amber-500/30">
-            <tr>
-              <th class="px-5 py-4 text-xs font-bold uppercase tracking-wider text-amber-400">Día</th>
-              <th class="px-5 py-4 text-xs font-bold uppercase tracking-wider text-slate-300">Horario</th>
-              <th class="px-5 py-4 text-xs font-bold uppercase tracking-wider text-slate-300">Curso</th>
-              <th class="px-5 py-4 text-xs font-bold uppercase tracking-wider text-slate-300">Categoría</th>
-              <th class="px-5 py-4 text-xs font-bold uppercase tracking-wider text-slate-300">Instructor</th>
-              <th class="px-5 py-4 text-xs font-bold uppercase tracking-wider text-slate-300">Ubicación</th>
-            </tr>
-          </thead>
-          <tbody class="divide-y divide-slate-100 dark:divide-slate-800 text-sm">
-            <tr
-              *ngFor="let class of filteredClasses"
-              (click)="openClassModal(class)"
-              class="hover:bg-slate-50 dark:hover:bg-slate-800/60 transition cursor-pointer"
-            >
-              <td class="px-5 py-4 font-bold text-slate-900 dark:text-white whitespace-nowrap">{{ class.dia }}</td>
-              <td class="px-5 py-4 text-slate-600 dark:text-slate-300 whitespace-nowrap font-medium">{{ class.horaInicio }}</td>
-              <td class="px-5 py-4 font-bold text-slate-900 dark:text-white">{{ class.nombre }}</td>
-              <td class="px-5 py-4 whitespace-nowrap">
-                <span
-                  class="px-2.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider"
-                  [ngClass]="{
-                    'bg-blue-500/10 text-blue-700 dark:text-blue-300 border border-blue-500/20': class.tipoCurso === 'Fundamental',
-                    'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20': class.tipoCurso === 'Complementario',
-                    'bg-amber-500/10 text-amber-700 dark:text-amber-300 border border-amber-500/20': class.tipoCurso === 'Nuevo'
-                  }"
-                >
-                  {{ class.tipoCurso }}
-                </span>
-              </td>
-              <td class="px-5 py-4 text-slate-600 dark:text-slate-300">{{ class.instructor }}</td>
-              <td class="px-5 py-4 text-slate-500 dark:text-slate-400">{{ class.ubicacion }}</td>
-            </tr>
-          </tbody>
-        </table>
+    <div *ngIf="viewMode === 'table'" class="space-y-3">
+      <!-- Encabezado Flotante de Columnas (Solo Escritorio) -->
+      <div
+        class="hidden lg:grid lg:grid-cols-12 gap-4 px-6 py-3.5 rounded-2xl bg-slate-950 text-white border border-amber-500/30 shadow-md text-[11px] font-extrabold uppercase tracking-widest"
+      >
+        <div class="col-span-3 text-amber-400">Jornada & Horario</div>
+        <div class="col-span-4 text-slate-300">Asignatura Oficial</div>
+        <div class="col-span-2 text-slate-300">Categoría & Modalidad</div>
+        <div class="col-span-2 text-slate-300">Docente & Sede</div>
+        <div class="col-span-1 text-right text-slate-400">Acceso</div>
       </div>
 
-      <div *ngIf="filteredClasses.length === 0" class="p-10 text-center text-sm text-slate-500 dark:text-slate-400">
+      <!-- Filas Flotantes Individuales (Cada curso es una tarjeta horizontal) -->
+      <div
+        *ngFor="let class of filteredClasses"
+        (click)="openClassModal(class)"
+        class="board-row group relative bg-white dark:bg-slate-900/95 border border-slate-200/90 dark:border-slate-800 hover:border-amber-500/60 dark:hover:border-amber-400/60 rounded-2xl p-4 sm:px-6 sm:py-4 shadow-sm hover:shadow-xl transition-all duration-300 cursor-pointer overflow-hidden"
+      >
+        <!-- Borde lateral izquierdo dorado que se ilumina al pasar el cursor -->
+        <div
+          class="absolute inset-y-0 left-0 w-1 bg-gradient-to-b from-amber-400 via-amber-500 to-blue-900 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+        ></div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+          <!-- Columna 1: Día + Reloj Digital (3 cols) -->
+          <div class="lg:col-span-3 flex items-center gap-3">
+            <div
+              class="px-3 py-2 rounded-xl bg-slate-950 border border-amber-500/35 text-center shrink-0 min-w-[92px] shadow-xs"
+            >
+              <span
+                class="block text-[9px] font-extrabold uppercase tracking-widest text-amber-400"
+              >
+                {{ class.dia }}
+              </span>
+              <span class="block text-sm font-black text-white tabular-nums mt-0.5">
+                {{ class.horaInicio }}
+              </span>
+            </div>
+
+            <div class="min-w-0">
+              <span class="font-mono text-[10px] font-bold tracking-widest text-slate-400 block">
+                #IGC-{{ class.id || '2026' }}
+              </span>
+              <span
+                *ngIf="class.horaFin"
+                class="text-xs font-bold text-slate-500 dark:text-slate-400 tabular-nums"
+              >
+                Cierre: {{ class.horaFin }}
+              </span>
+            </div>
+          </div>
+
+          <!-- Columna 2: Nombre de la Materia (4 cols) -->
+          <div class="lg:col-span-4 min-w-0">
+            <span
+              class="lg:hidden block text-[9px] font-bold uppercase tracking-widest text-slate-400 mb-0.5"
+            >
+              Asignatura
+            </span>
+            <h3
+              class="text-base font-extrabold text-slate-900 dark:text-white tracking-tight truncate group-hover:text-amber-600 dark:group-hover:text-amber-400 transition-colors"
+            >
+              {{ class.nombre }}
+            </h3>
+            <p
+              *ngIf="class.descripcion"
+              class="text-xs text-slate-500 dark:text-slate-400 truncate mt-0.5"
+            >
+              {{ class.descripcion }}
+            </p>
+          </div>
+
+          <!-- Columna 3: Categoría & Modalidad con LED Vivo (2 cols) -->
+          <div class="lg:col-span-2 flex flex-wrap lg:flex-col items-start gap-1.5">
+            <span
+              class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider border bg-slate-950 text-white"
+              [ngClass]="{
+                'border-blue-400/50 text-blue-300': class.tipoCurso === 'Fundamental',
+                'border-emerald-400/50 text-emerald-300': class.tipoCurso === 'Complementario',
+                'border-amber-400/50 text-amber-300': class.tipoCurso === 'Nuevo',
+              }"
+            >
+              <span
+                class="w-1.5 h-1.5 rounded-full"
+                [ngClass]="{
+                  'bg-blue-400': class.tipoCurso === 'Fundamental',
+                  'bg-emerald-400': class.tipoCurso === 'Complementario',
+                  'bg-amber-400': class.tipoCurso === 'Nuevo',
+                }"
+              ></span>
+              {{ class.tipoCurso }}
+            </span>
+
+            <span
+              class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold border"
+              [ngClass]="{
+                'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border-emerald-500/30':
+                  (class.modalidad || 'Presencial') === 'Presencial',
+                'bg-cyan-500/10 text-cyan-700 dark:text-cyan-300 border-cyan-500/30':
+                  class.modalidad === 'Via Zoom' || class.modalidad === 'Vía Zoom',
+                'bg-purple-500/10 text-purple-700 dark:text-purple-300 border-purple-500/30':
+                  class.modalidad === 'Híbrida' || class.modalidad === 'Hibrida',
+              }"
+            >
+              <span
+                class="w-1.5 h-1.5 rounded-full animate-pulse"
+                [ngClass]="{
+                  'bg-emerald-400': (class.modalidad || 'Presencial') === 'Presencial',
+                  'bg-cyan-400': class.modalidad === 'Via Zoom' || class.modalidad === 'Vía Zoom',
+                  'bg-purple-400': class.modalidad === 'Híbrida' || class.modalidad === 'Hibrida',
+                }"
+              ></span>
+              {{ class.modalidad || 'Presencial' }}
+            </span>
+          </div>
+
+          <!-- Columna 4: Instructor & Sede (2 cols) -->
+          <div class="lg:col-span-2 min-w-0 text-xs">
+            <p class="font-bold text-slate-800 dark:text-slate-200 truncate">
+              {{ class.instructor }}
+            </p>
+            <p class="text-slate-500 dark:text-slate-400 truncate mt-0.5 flex items-center gap-1">
+              <svg
+                class="w-3 h-3 text-amber-500 shrink-0"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
+                ></path>
+              </svg>
+              <span class="truncate">{{ class.ubicacion }}</span>
+            </p>
+          </div>
+
+          <!-- Columna 5: Botón Rápido Ver Pase (1 col) -->
+          <div class="lg:col-span-1 flex justify-end">
+            <span
+              class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-950 group-hover:bg-amber-500 text-amber-400 group-hover:text-slate-950 border border-amber-500/35 text-xs font-extrabold transition-all duration-300 shadow-xs"
+            >
+              <span>Pase</span>
+              <svg
+                class="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-0.5"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2.4"
+                  d="M9 5l7 7-7 7"
+                ></path>
+              </svg>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Estado Vacío -->
+      <div
+        *ngIf="filteredClasses.length === 0"
+        class="bg-white dark:bg-slate-900/90 border border-slate-200/90 dark:border-slate-800 rounded-2xl p-12 text-center text-sm text-slate-500 dark:text-slate-400 shadow-sm"
+      >
         No se encontraron clases con los criterios seleccionados.
       </div>
     </div>
 
     <!-- ===================================================================
-         SECCIÓN 5: VISTA DE CALENDARIO SEMANAL
+         SECCIÓN 5: VISTA DE CALENDARIO SEMANAL COMPACTO (MATRIZ DE HORARIOS)
          =================================================================== -->
     <div *ngIf="viewMode === 'calendar'" class="calendar-view">
-      <div class="overflow-x-auto rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xl bg-white dark:bg-slate-900/90">
+      <div
+        class="overflow-x-auto rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xl bg-white dark:bg-slate-900/95"
+      >
         <div class="min-w-[850px]">
-
-          <!-- Cabecera de días -->
-          <div class="grid grid-cols-6 bg-slate-950 text-white border-b border-amber-500/30">
-            <div class="p-3.5 text-xs font-extrabold uppercase tracking-wider text-amber-400">Hora</div>
-            <div class="p-3.5 text-xs font-extrabold uppercase tracking-wider text-slate-200">Martes</div>
-            <div class="p-3.5 text-xs font-extrabold uppercase tracking-wider text-slate-200">Miércoles</div>
-            <div class="p-3.5 text-xs font-extrabold uppercase tracking-wider text-slate-200">Jueves</div>
-            <div class="p-3.5 text-xs font-extrabold uppercase tracking-wider text-slate-200">Viernes</div>
-            <div class="p-3.5 text-xs font-extrabold uppercase tracking-wider text-slate-200">Sábado</div>
+          <!-- Cabecera con columna de hora estrecha (90px) y 5 días amplios -->
+          <div
+            class="calendar-header grid grid-cols-[90px_repeat(5,minmax(0,1fr))] text-white border-b border-amber-500/35"
+          >
+            <div
+              class="p-3 text-[11px] font-extrabold uppercase tracking-wider text-amber-400 text-center border-r border-white/10"
+            >
+              Hora
+            </div>
+            <div
+              *ngFor="let day of getDaysOrder()"
+              class="p-3 text-xs font-extrabold uppercase tracking-wider text-slate-100 text-center border-r border-white/10 last:border-r-0"
+            >
+              {{ day }}
+            </div>
           </div>
 
           <!-- Filas por hora -->
           <div
             *ngFor="let hour of getUniqueHours()"
-            class="grid grid-cols-6 border-b border-slate-100 dark:border-slate-800 hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition"
+            class="grid grid-cols-[90px_repeat(5,minmax(0,1fr))] border-b border-slate-100 dark:border-slate-800/80 last:border-b-0 hover:bg-slate-50/50 dark:hover:bg-slate-800/20 transition"
           >
-            <!-- Columna de hora -->
-            <div class="p-3.5 font-bold text-xs text-slate-700 dark:text-slate-300 border-r border-slate-100 dark:border-slate-800 flex items-center">
-              {{ hour }}
+            <!-- Columna de hora compacta -->
+            <div
+              class="p-2.5 border-r border-slate-100 dark:border-slate-800/80 flex items-center justify-center bg-slate-50/60 dark:bg-slate-950/50"
+            >
+              <span
+                class="px-2.5 py-1 rounded-lg bg-slate-950 border border-amber-500/35 text-amber-400 font-black text-xs tabular-nums"
+              >
+                {{ hour }}
+              </span>
             </div>
 
             <!-- Columnas por día -->
             <div
               *ngFor="let day of getDaysOrder()"
-              class="p-2 min-h-[90px] border-r border-slate-100 dark:border-slate-800 last:border-r-0"
+              class="calendar-cell p-2 min-h-[82px] border-r border-slate-100 dark:border-slate-800/80 last:border-r-0 flex flex-col gap-1.5"
             >
               <div
                 *ngFor="let class of getClassesByDayTime(day, hour)"
                 (click)="openClassModal(class)"
-                class="mb-2 p-2.5 rounded-xl text-xs cursor-pointer border transition-all duration-200 hover:-translate-y-0.5 shadow-sm"
+                class="calendar-event p-2.5 rounded-xl text-xs cursor-pointer border-l-4 border transition-all duration-200 shadow-xs"
                 [ngClass]="{
-                  'bg-blue-50/90 dark:bg-blue-950/70 border-blue-200 dark:border-blue-800/70': class.tipoCurso === 'Fundamental',
-                  'bg-emerald-50/90 dark:bg-emerald-950/70 border-emerald-200 dark:border-emerald-800/70': class.tipoCurso === 'Complementario',
-                  'bg-amber-50/90 dark:bg-amber-950/60 border-amber-200 dark:border-amber-700/70': class.tipoCurso === 'Nuevo'
+                  'event-fundamental bg-blue-50/95 dark:bg-slate-950/90 border-blue-200/80 dark:border-blue-500/30 border-l-blue-600 dark:border-l-blue-400':
+                    class.tipoCurso === 'Fundamental',
+                  'event-complementario bg-emerald-50/95 dark:bg-slate-950/90 border-emerald-200/80 dark:border-emerald-500/30 border-l-emerald-600 dark:border-l-emerald-400':
+                    class.tipoCurso === 'Complementario',
+                  'event-nuevo bg-amber-50/95 dark:bg-slate-950/90 border-amber-200/80 dark:border-amber-500/30 border-l-amber-500 dark:border-l-amber-400':
+                    class.tipoCurso === 'Nuevo',
                 }"
               >
-                <div class="font-bold text-slate-900 dark:text-white truncate">{{ class.nombre }}</div>
-                <div class="text-slate-600 dark:text-slate-300 truncate text-[10px] mt-0.5">{{ class.instructor }}</div>
-                <div class="text-slate-500 dark:text-slate-400 truncate text-[10px]">{{ class.ubicacion }}</div>
+                <div class="font-extrabold text-slate-900 dark:text-white truncate">
+                  {{ class.nombre }}
+                </div>
+                <div
+                  class="text-slate-600 dark:text-slate-300 truncate text-[10px] mt-0.5 font-medium"
+                >
+                  {{ class.instructor }}
+                </div>
+                <div
+                  class="text-slate-500 dark:text-slate-400 truncate text-[10px] flex items-center gap-1 mt-0.5"
+                >
+                  <span class="w-1.5 h-1.5 rounded-full bg-amber-500 shrink-0"></span>
+                  <span class="truncate">{{ class.ubicacion }}</span>
+                </div>
               </div>
             </div>
           </div>
 
           <!-- Mensaje si no hay clases -->
-          <div *ngIf="getUniqueHours().length === 0" class="p-10 text-center text-sm text-slate-500 dark:text-slate-400">
+          <div
+            *ngIf="getUniqueHours().length === 0"
+            class="p-10 text-center text-sm text-slate-500 dark:text-slate-400"
+          >
             No hay clases registradas en este horario.
           </div>
         </div>
       </div>
     </div>
 
-        <!-- ===================================================================
+    <!-- ===================================================================
          SECCIÓN 6: MODAL DE DETALLES DEL CURSO
          =================================================================== -->
     <app-class-modal
@@ -267,6 +502,5 @@
       [isOpen]="showModal"
       (close)="closeModal()"
     ></app-class-modal>
-
   </div>
 </div>

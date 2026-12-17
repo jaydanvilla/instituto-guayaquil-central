@@ -113,8 +113,8 @@ export class SchedulePageComponent implements OnInit {
     return ['Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
   }
 
-  /**
-   * Genera e imprime el calendario en una nueva ventana con formato profesional.
+    /**
+   * Genera e imprime el calendario en 1 hoja con diseño institucional ejecutivo.
    */
   printCalendar() {
     const hours = this.getUniqueHours();
@@ -128,27 +128,177 @@ export class SchedulePageComponent implements OnInit {
       <meta charset="UTF-8">
       <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: 'Segoe UI', Arial, sans-serif; padding: 20px; background: white; }
-        @media print { body { padding: 0; margin: 0; } @page { size: landscape; margin: 1cm; } }
-        .print-header { text-align: center; margin-bottom: 20px; padding-bottom: 10px; border-bottom: 2px solid #0A3D5E; }
-        .print-header h1 { color: #0A3D5E; font-size: 24px; margin-bottom: 5px; }
-        .print-header h2 { color: #333; font-size: 18px; margin-bottom: 10px; }
-        .print-header p { color: #666; font-size: 12px; margin: 2px 0; }
-        .print-calendar-table { width: 100%; border-collapse: collapse; font-size: 9px; }
-        .print-calendar-table th { background-color: #0A3D5E; color: white; padding: 8px; border: 1px solid #ccc; text-align: center; }
-        .print-calendar-table td { border: 1px solid #ccc; padding: 6px; vertical-align: top; height: 60px; }
-        .print-hour { background-color: #f0f0f0; font-weight: bold; text-align: center; width: 50px; }
-        .print-class { margin-bottom: 4px; padding: 2px; }
-        .print-footer { text-align: center; margin-top: 20px; padding-top: 10px; border-top: 1px solid #ccc; font-size: 9px; color: #666; }
+        @page {
+          size: landscape;
+          margin: 0;
+        }
+        body {
+          font-family: 'Segoe UI', Arial, sans-serif;
+          padding: 9mm 11mm;
+          background: white;
+          color: #0f172a;
+          -webkit-print-color-adjust: exact;
+          print-color-adjust: exact;
+        }
+        .print-header {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          margin-bottom: 10px;
+          padding-bottom: 8px;
+          border-bottom: 2.5px solid #0f172a;
+        }
+        .brand-box {
+          display: flex;
+          align-items: center;
+          gap: 10px;
+        }
+        .brand-badge {
+          background: #0f172a;
+          color: #fbbf24;
+          border: 1.5px solid #d97706;
+          font-weight: 900;
+          font-size: 13px;
+          padding: 5px 8px;
+          border-radius: 6px;
+          letter-spacing: 0.06em;
+        }
+        .brand-title h1 {
+          color: #0f172a;
+          font-size: 17px;
+          font-weight: 800;
+          line-height: 1.1;
+        }
+        .brand-title p {
+          color: #64748b;
+          font-size: 9px;
+          font-weight: 600;
+          text-transform: uppercase;
+          letter-spacing: 0.12em;
+          margin-top: 2px;
+        }
+        .header-pill {
+          background: #fef3c7;
+          color: #92400e;
+          border: 1px solid #f59e0b;
+          padding: 4px 12px;
+          border-radius: 999px;
+          font-size: 10px;
+          font-weight: 800;
+          text-transform: uppercase;
+          letter-spacing: 0.08em;
+        }
+        .print-calendar-table {
+          width: 100%;
+          border-collapse: collapse;
+          font-size: 8.5px;
+          table-layout: fixed;
+        }
+        .print-calendar-table th {
+          background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%) !important;
+          color: #ffffff !important;
+          padding: 6px 4px;
+          border: 1px solid #cbd5e1;
+          text-align: center;
+          font-size: 9.5px;
+          font-weight: 800;
+          text-transform: uppercase;
+          letter-spacing: 0.05em;
+        }
+        .print-calendar-table th:first-child {
+          width: 52px;
+          color: #fbbf24 !important;
+        }
+        .print-calendar-table td {
+          border: 1px solid #cbd5e1;
+          padding: 4px 5px;
+          vertical-align: top;
+          break-inside: avoid;
+        }
+        .print-hour {
+          background-color: #f1f5f9 !important;
+          font-weight: 800;
+          text-align: center;
+          vertical-align: middle !important;
+          color: #0f172a;
+          font-size: 9px;
+        }
+        .print-class {
+          margin-bottom: 3px;
+          padding: 3px 5px;
+          border-radius: 4px;
+          border-left: 3px solid #d97706;
+          background-color: #fffbeb !important;
+        }
+        .print-class.cat-fundamental {
+          border-left-color: #2563eb;
+          background-color: #eff6ff !important;
+        }
+        .print-class.cat-complementario {
+          border-left-color: #059669;
+          background-color: #ecfdf5 !important;
+        }
+        .print-class.cat-nuevo {
+          border-left-color: #d97706;
+          background-color: #fffbeb !important;
+        }
+        .print-class:last-child {
+          margin-bottom: 0;
+        }
+        .print-class strong {
+          display: block;
+          font-size: 8.5px;
+          color: #0f172a;
+          line-height: 1.15;
+          margin-bottom: 1px;
+        }
+        .print-class small {
+          display: block;
+          font-size: 7.5px;
+          color: #475569;
+          line-height: 1.15;
+        }
+        .print-footer {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          margin-top: 8px;
+          padding-top: 6px;
+          border-top: 1px solid #e2e8f0;
+          font-size: 8px;
+          color: #64748b;
+        }
+        .legend {
+          display: flex;
+          gap: 12px;
+          font-weight: 700;
+          color: #334155;
+        }
+        .legend span {
+          display: inline-flex;
+          align-items: center;
+          gap: 4px;
+        }
+        .dot {
+          width: 7px;
+          height: 7px;
+          border-radius: 2px;
+          display: inline-block;
+        }
       </style>
     </head>
     <body>
       <div class="print-header">
-        <h1>Instituto Guayaquil Central</h1>
-        <h2>Horario Semanal - Período #2 2026</h2>
-        <p>Inicio de clases: 28 de abril | Martes a Sábado</p>
-        <p>Fecha de impresión: ${new Date().toLocaleDateString()}</p>
+        <div class="brand-box">
+          <div class="brand-badge">IGC</div>
+          <div class="brand-title">
+            <h1>Instituto Guayaquil Central</h1>
+            <p>Oferta Académica • Martes a Sábado</p>
+          </div>
+        </div>
+        <div class="header-pill">Horario Semanal</div>
       </div>
+
       <table class="print-calendar-table">
         <thead>
           <tr><th>Hora</th><th>Martes</th><th>Miércoles</th><th>Jueves</th><th>Viernes</th><th>Sábado</th></tr>
@@ -162,7 +312,13 @@ export class SchedulePageComponent implements OnInit {
         const classes = this.getClassesByDayTime(day, hour);
         let cellContent = '';
         for (const c of classes) {
-          cellContent += `<div class="print-class"><strong>${c.nombre}</strong><br/><small>${c.instructor}</small><br/><small>${c.ubicacion}</small></div>`;
+          const catClass =
+            c.tipoCurso === 'Fundamental'
+              ? 'cat-fundamental'
+              : c.tipoCurso === 'Complementario'
+                ? 'cat-complementario'
+                : 'cat-nuevo';
+          cellContent += `<div class="print-class ${catClass}"><strong>${c.nombre}</strong><small>${c.instructor}</small><small>${c.ubicacion}</small></div>`;
         }
         tableHTML += `<td>${cellContent}</td>`;
       }
@@ -172,8 +328,14 @@ export class SchedulePageComponent implements OnInit {
     tableHTML += `
         </tbody>
       </table>
+
       <div class="print-footer">
-        <p>#IRGuayaquilCentral | Instituto Guayaquil Central - Año Lectivo 2026</p>
+        <div class="legend">
+          <span><i class="dot" style="background:#2563eb;"></i> Fundamental</span>
+          <span><i class="dot" style="background:#059669;"></i> Complementario</span>
+          <span><i class="dot" style="background:#d97706;"></i> Nuevo</span>
+        </div>
+        <div><strong>#IRGuayaquilCentral</strong> • Instituto Guayaquil Central</div>
       </div>
     </body>
     </html>
@@ -186,4 +348,6 @@ export class SchedulePageComponent implements OnInit {
       printWindow.print();
     }
   }
+
+  
 }

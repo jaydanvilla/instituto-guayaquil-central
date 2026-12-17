@@ -22,6 +22,11 @@ export class AdminContactoComponent implements OnInit {
   mensajeAEliminar: SolicitudContacto | null = null;
   eliminandoMensaje = false;
 
+  // Paginación en cliente
+  paginaActual = 1;
+  itemsPorPagina = 5;
+  opcionesItemsPorPagina = [5, 10];
+
   constructor(
     private readonly adminContactoService: AdminContactoService,
     private readonly notificationService: NotificationService,
@@ -39,74 +44,99 @@ export class AdminContactoComponent implements OnInit {
     this.adminContactoService.listar().subscribe({
       next: (data) => {
         this.mensajes = data;
+        this.paginaActual = 1;
         this.cdr.detectChanges();
       },
-      error: () => {
-        this.notificationService.show('No se pudieron cargar los mensajes.', 'error');
+      error: (err) => {
+        const mensaje = err?.error?.mensaje || 'No se pudieron cargar los mensajes.';
+        this.notificationService.show(mensaje, 'error');
       },
     });
   }
 
-  /**
-   * Cuenta los mensajes que están en estado 'Pendiente' para las tarjetas KPI.
-   */
+  // ======================= PAGINACIÓN =======================
+
+  get totalPaginas(): number {
+    return Math.max(1, Math.ceil(this.mensajes.length / this.itemsPorPagina));
+  }
+
+  get mensajesPaginados(): SolicitudContacto[] {
+    const inicio = (this.paginaActual - 1) * this.itemsPorPagina;
+    return this.mensajes.slice(inicio, inicio + this.itemsPorPagina);
+  }
+
+  get rangoInicio(): number {
+    if (this.mensajes.length === 0) return 0;
+    return (this.paginaActual - 1) * this.itemsPorPagina + 1;
+  }
+
+  get rangoFin(): number {
+    return Math.min(this.paginaActual * this.itemsPorPagina, this.mensajes.length);
+  }
+
+  get paginasArray(): number[] {
+    return Array.from({ length: this.totalPaginas }, (_, i) => i + 1);
+  }
+
+  cambiarPagina(pagina: number) {
+    if (pagina < 1 || pagina > this.totalPaginas) return;
+    this.paginaActual = pagina;
+    this.cdr.detectChanges();
+  }
+
+  cambiarItemsPorPagina(event: Event) {
+    const valor = Number((event.target as HTMLSelectElement).value);
+    if (!valor || valor === this.itemsPorPagina) return;
+    this.itemsPorPagina = valor;
+    this.paginaActual = 1;
+    this.cdr.detectChanges();
+  }
+
+  // ======================= KPIs =======================
+
   get pendientesCount(): number {
     return this.mensajes.filter(m => m.estado === 'Pendiente').length;
   }
 
-  /**
-   * Cuenta los mensajes que están en estado 'Contactado' para las tarjetas KPI.
-   */
   get contactadosCount(): number {
     return this.mensajes.filter(m => m.estado === 'Contactado').length;
   }
 
-  /**
-   * Abre el modal con el detalle completo del mensaje seleccionado.
-   */
+  // ======================= MODAL DETALLE =======================
+
   verDetalleMensaje(msg: SolicitudContacto) {
     this.mensajeSeleccionado = msg;
   }
 
-  /**
-   * Cierra el modal de detalle.
-   */
   cerrarDetalleMensaje() {
     this.mensajeSeleccionado = null;
   }
 
-  /**
-   * Cambia el estado de una solicitud de "Pendiente" a "Contactado" (o viceversa).
-   */
+  // ======================= CAMBIO DE ESTADO =======================
+
   cambiarEstado(id: number, nuevoEstado: EstadoSolicitud) {
     this.adminContactoService.cambiarEstado(id, nuevoEstado).subscribe({
       next: () => {
-        this.cargarMensajes(); // Recargamos la tabla para reflejar el cambio
+        this.cargarMensajes();
         this.notificationService.show('Estado actualizado correctamente.', 'success');
       },
-      error: () => {
-        this.notificationService.show('No se pudo actualizar el estado.', 'error');
+      error: (err) => {
+        const mensaje = err?.error?.mensaje || 'No se pudo actualizar el estado.';
+        this.notificationService.show(mensaje, 'error');
       },
     });
   }
 
-  /**
-   * Prepara el mensaje para ser eliminado y abre el modal de confirmación.
-   */
+  // ======================= ELIMINACIÓN =======================
+
   eliminarMensaje(id: number) {
     this.mensajeAEliminar = this.mensajes.find(m => m.id === id) || null;
   }
 
-  /**
-   * Cancela la eliminación y cierra el modal.
-   */
   cancelarEliminacion() {
     this.mensajeAEliminar = null;
   }
 
-  /**
-   * Ejecuta la eliminación real en el backend tras confirmar en el modal.
-   */
   confirmarEliminacion() {
     if (!this.mensajeAEliminar) return;
 
@@ -118,10 +148,11 @@ export class AdminContactoComponent implements OnInit {
         this.cargarMensajes();
         this.notificationService.show('Mensaje eliminado correctamente.', 'success');
       },
-      error: () => {
+      error: (err) => {
         this.eliminandoMensaje = false;
         this.mensajeAEliminar = null;
-        this.notificationService.show('No se pudo eliminar el mensaje.', 'error');
+        const mensaje = err?.error?.mensaje || 'No se pudo eliminar el mensaje.';
+        this.notificationService.show(mensaje, 'error');
       },
     });
   }

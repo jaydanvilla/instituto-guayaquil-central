@@ -39,7 +39,6 @@
   transform: rotateY(180deg);
 }
 
-/* Evita que los clics en la cara oculta interfieran */
 .flip-card.is-flipped .flip-front {
   pointer-events: none;
 }
@@ -49,62 +48,162 @@
 }
 
 /* =====================================================================
-   SECCIÓN 3: ÓRBITA GIRATORIA & DESTELLO METÁLICO DEL BOTÓN
+/* =====================================================================
+   SECCIÓN 3: FONDO ARQUITECTÓNICO AZUL REAL PARA AVATAR SIN FOTO & HEADER
    ===================================================================== */
+.avatar-blueprint,
+.back-header-blueprint {
+  background-color: #0f172a !important;
+  background-image:
+    radial-gradient(circle at top right, rgba(251, 191, 36, 0.18), transparent 55%),
+    linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(145deg, #0f172a 0%, #172554 55%, #0f172a 100%) !important;
+  background-size: 100% 100%, 20px 20px, 20px 20px, 100% 100% !important;
+}
+
+.back-header-blueprint h4 {
+  color: #ffffff !important;
+}
+
 @keyframes instructorOrbitSpin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
 }
 
 .instructor-orbit {
   animation: instructorOrbitSpin 16s linear infinite;
 }
 
+
+/* =====================================================================
+   SECCIÓN 4: TEXTURAS ADAPTATIVAS (MODO CLARO & MODO OSCURO)
+   ===================================================================== */
+:host-context(html:not(.dark)) .flip-front {
+  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+  box-shadow: 0 12px 28px -6px rgba(15, 23, 42, 0.08),
+              0 4px 10px -2px rgba(15, 23, 42, 0.04);
+}
+
+:host-context(html:not(.dark)) .flip-front:hover {
+  box-shadow: 0 22px 42px -10px rgba(15, 23, 42, 0.16),
+              0 0 0 1.5px rgba(245, 158, 11, 0.5);
+}
+
+:host-context(html:not(.dark)) .front-body-texture {
+  background-image:
+    linear-gradient(to right, rgba(15, 23, 42, 0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.025) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+:host-context(html.dark) .front-body-texture {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+/* =====================================================================
+   SECCIÓN 5: PÍLDORAS LED LUMINOSAS POR MODALIDAD
+   ===================================================================== */
+@keyframes instPulseDot {
+  0%, 100% { transform: scale(1); opacity: 0.9; }
+  50% { transform: scale(1.3); opacity: 1; }
+}
+
+.inst-modality-pill .led-dot {
+  animation: instPulseDot 2s infinite ease-in-out;
+}
+
+.inst-mod-presencial {
+  background: rgba(16, 185, 129, 0.12);
+  border-color: rgba(16, 185, 129, 0.45);
+  color: #059669;
+}
+:host-context(html.dark) .inst-mod-presencial {
+  color: #6ee7b7;
+}
+.inst-mod-presencial .led-dot {
+  background-color: #10b981;
+  box-shadow: 0 0 8px #10b981;
+}
+
+.inst-mod-zoom {
+  background: rgba(6, 182, 212, 0.12);
+  border-color: rgba(6, 182, 212, 0.45);
+  color: #0891b2;
+}
+:host-context(html.dark) .inst-mod-zoom {
+  color: #67e8f9;
+}
+.inst-mod-zoom .led-dot {
+  background-color: #06b6d4;
+  box-shadow: 0 0 8px #06b6d4;
+}
+
+.inst-mod-hibrida {
+  background: rgba(168, 85, 247, 0.12);
+  border-color: rgba(168, 85, 247, 0.45);
+  color: #9333ea;
+}
+:host-context(html.dark) .inst-mod-hibrida {
+  color: #d8b4fe;
+}
+.inst-mod-hibrida .led-dot {
+  background-color: #a855f7;
+  box-shadow: 0 0 8px #a855f7;
+}
+
+/* =====================================================================
+   SECCIÓN 6: BOTONES CON DEGRADADO AZUL REAL Y DESTELLO METÁLICO (SHIMMER)
+   ===================================================================== */
+@keyframes buttonSweep {
+  0% { left: -110%; }
+  45%, 100% { left: 170%; }
+}
+
 .btn-flip-action {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #172554 0%, #0f172a 60%, #1e3a8a 100%);
+  border: 1px solid rgba(251, 191, 36, 0.45);
+  transition: all 0.3s ease;
+}
+
+.btn-flip-action:hover {
+  background: linear-gradient(135deg, #f59e0b 0%, #fbbf24 50%, #f59e0b 100%);
+  color: #020617;
+  border-color: #fde68a;
+  box-shadow: 0 10px 24px -6px rgba(245, 158, 11, 0.5);
+}
+
+.btn-flip-action:hover svg {
+  color: #020617;
+}
+
+.btn-flip-action::after,
+.btn-return-action::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -110%;
+  width: 55%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+  transform: skewX(-22deg);
+  animation: buttonSweep 4s infinite ease-in-out;
+  pointer-events: none;
+}
+
+.btn-return-action {
   position: relative;
   overflow: hidden;
 }
 
-.btn-flip-action::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: -120%;
-  width: 60%;
-  height: 100%;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(255, 255, 255, 0.4),
-    transparent
-  );
-  transform: skewX(-22deg);
-  transition: left 0.65s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.btn-flip-action:hover::after {
-  left: 160%;
-}
-
 /* =====================================================================
-   SECCIÓN 4: BARRA DE DESPLAZAMIENTO INTERNA EN CARA TRASERA
+   SECCIÓN 7: HAZ DORADO EN CARA TRASERA & SCROLLBAR
    ===================================================================== */
-.flip-back ::-webkit-scrollbar {
-  width: 5px;
-}
-
-.flip-back ::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-.flip-back ::-webkit-scrollbar-thumb {
-  background: rgba(245, 158, 11, 0.4);
-  border-radius: 9999px;
-}
 @keyframes backBeamSlide {
   0% { background-position: -200% 0; }
   100% { background-position: 200% 0; }
@@ -121,4 +220,17 @@
   );
   background-size: 200% 100%;
   animation: backBeamSlide 3.5s linear infinite;
+}
+
+.flip-back ::-webkit-scrollbar {
+  width: 5px;
+}
+
+.flip-back ::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.flip-back ::-webkit-scrollbar-thumb {
+  background: rgba(245, 158, 11, 0.4);
+  border-radius: 9999px;
 }

@@ -39,6 +39,11 @@ export class AdminCursosComponent implements OnInit {
   horarios: HorarioItem[] = [];
   instructores: InstructorResumen[] = [];
 
+  // Paginación en cliente
+  paginaActual = 1;
+  itemsPorPagina = 5;
+  opcionesItemsPorPagina = [5, 10];
+
   constructor(
     private readonly adminCursosService: AdminCursosService,
     private readonly notificationService: NotificationService,
@@ -54,6 +59,7 @@ export class AdminCursosComponent implements OnInit {
     this.adminCursosService.listar().subscribe({
       next: (data) => {
         this.cursos = data;
+        this.paginaActual = 1;
         this.cdr.detectChanges();
       },
       error: () => {
@@ -78,8 +84,8 @@ export class AdminCursosComponent implements OnInit {
         this.dias = data;
         this.cdr.detectChanges();
       },
-            error: (err) => {
-        const mensaje = err?.error?.mensaje || 'No se pudieron cargar los d?as.';
+      error: (err) => {
+        const mensaje = err?.error?.mensaje || 'No se pudieron cargar los días.';
         this.notificationService.show(mensaje, 'error');
       },
     });
@@ -114,6 +120,46 @@ export class AdminCursosComponent implements OnInit {
       },
     });
   }
+
+  // ======================= PAGINACIÓN =======================
+
+  get totalPaginas(): number {
+    return Math.max(1, Math.ceil(this.cursos.length / this.itemsPorPagina));
+  }
+
+  get cursosPaginados(): Curso[] {
+    const inicio = (this.paginaActual - 1) * this.itemsPorPagina;
+    return this.cursos.slice(inicio, inicio + this.itemsPorPagina);
+  }
+
+  get rangoInicio(): number {
+    if (this.cursos.length === 0) return 0;
+    return (this.paginaActual - 1) * this.itemsPorPagina + 1;
+  }
+
+  get rangoFin(): number {
+    return Math.min(this.paginaActual * this.itemsPorPagina, this.cursos.length);
+  }
+
+  get paginasArray(): number[] {
+    return Array.from({ length: this.totalPaginas }, (_, i) => i + 1);
+  }
+
+  cambiarPagina(pagina: number) {
+    if (pagina < 1 || pagina > this.totalPaginas) return;
+    this.paginaActual = pagina;
+    this.cdr.detectChanges();
+  }
+
+  cambiarItemsPorPagina(event: Event) {
+    const valor = Number((event.target as HTMLSelectElement).value);
+    if (!valor || valor === this.itemsPorPagina) return;
+    this.itemsPorPagina = valor;
+    this.paginaActual = 1;
+    this.cdr.detectChanges();
+  }
+
+  // ======================= MODAL CREAR / EDITAR =======================
 
   abrirModal() {
     this.cursoAEditar = null;
@@ -173,9 +219,8 @@ export class AdminCursosComponent implements OnInit {
     });
   }
 
-  /**
-   * Abre el modal cristalino de confirmación antes de eliminar.
-   */
+  // ======================= ELIMINACIÓN =======================
+
   eliminarCurso(id: number) {
     this.cursoAEliminar = this.cursos.find((c) => c.id === id) ?? ({ id, nombre: 'este curso' } as Curso);
   }
@@ -184,9 +229,6 @@ export class AdminCursosComponent implements OnInit {
     this.cursoAEliminar = null;
   }
 
-  /**
-   * Ejecuta la eliminación real tras confirmar en el modal ejecutivo.
-   */
   confirmarEliminacion() {
     if (!this.cursoAEliminar) return;
 
@@ -209,6 +251,8 @@ export class AdminCursosComponent implements OnInit {
       },
     });
   }
+
+  // ======================= HELPERS =======================
 
   private crearCursoVacio(): CursoRequest {
     return {

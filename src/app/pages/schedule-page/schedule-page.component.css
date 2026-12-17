@@ -12,7 +12,7 @@
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: none;
   }
 }
 
@@ -27,41 +27,290 @@ select,
 input[type="text"] {
   transition: border-color 0.25s ease,
               box-shadow 0.25s ease,
-              background-color 0.25s ease;
+              background-color 0.25s ease,
+              transform 0.2s ease;
 }
 
 select:focus,
 input[type="text"]:focus {
-  box-shadow: 0 6px 18px -4px rgba(245, 158, 11, 0.18);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px -4px rgba(245, 158, 11, 0.22);
 }
 
 /* =====================================================================
-   SECCIÓN 3: VISTA DE TABLA Y MATRIZ DE CALENDARIO SEMANAL
+   SECCIÓN 3: FILAS INTERACTIVAS DEL TABLERO UNIVERSITARIO (FLIGHT BOARD)
    ===================================================================== */
-tbody tr {
-  transition: background-color 0.2s ease, transform 0.2s ease;
+.board-row {
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.25s ease,
+              background-color 0.25s ease;
 }
 
-.calendar-view::-webkit-scrollbar {
+.board-row:hover {
+  transform: translateX(4px);
+}
+
+:host-context(html:not(.dark)) .board-row {
+  background-image:
+    radial-gradient(circle at top right, rgba(245, 158, 11, 0.08), transparent 55%),
+    linear-gradient(to right, rgba(15, 23, 42, 0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.025) 1px, transparent 1px);
+  background-size: 100% 100%, 20px 20px, 20px 20px;
+  box-shadow: 0 4px 14px -4px rgba(15, 23, 42, 0.06);
+}
+
+:host-context(html:not(.dark)) .board-row:hover {
+  box-shadow: 0 16px 32px -8px rgba(15, 23, 42, 0.14),
+              0 0 0 1px rgba(245, 158, 11, 0.5);
+}
+
+:host-context(html.dark) .board-row {
+  background-image:
+    radial-gradient(circle at top right, rgba(245, 158, 11, 0.09), transparent 55%),
+    linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 100% 100%, 20px 20px, 20px 20px;
+  box-shadow: 0 8px 20px -6px rgba(0, 0, 0, 0.55);
+}
+
+:host-context(html.dark) .board-row:hover {
+  box-shadow: 0 18px 36px -8px rgba(0, 0, 0, 0.8),
+              0 0 0 1px rgba(251, 191, 36, 0.5);
+}
+
+/* =====================================================================
+   SECCIÓN 4: RELOJ DIGITAL AZUL REAL, PÍLDORAS LED & BOTÓN PASE VIVO
+   ===================================================================== */
+.board-row .lg\:col-span-3 > div:first-child {
+  background: linear-gradient(145deg, #172554 0%, #0f172a 65%, #1e3a8a 100%) !important;
+  border-color: rgba(251, 191, 36, 0.45) !important;
+  box-shadow: 0 6px 16px -4px rgba(23, 37, 84, 0.45),
+              inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.board-row:hover .lg\:col-span-3 > div:first-child {
+  transform: scale(1.03);
+  box-shadow: 0 8px 20px -4px rgba(245, 158, 11, 0.35),
+              inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+
+@keyframes rowPillSweep {
+  0% { left: -100%; }
+  45%, 100% { left: 180%; }
+}
+
+.board-row .lg\:col-span-2 > span {
+  position: relative;
+  overflow: hidden;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 3px 10px -2px rgba(15, 23, 42, 0.15);
+}
+
+.board-row .lg\:col-span-2 > span:first-child {
+  background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%) !important;
+}
+
+.board-row .lg\:col-span-2 > span::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+  transform: skewX(-20deg);
+  animation: rowPillSweep 4.5s infinite ease-in-out;
+  pointer-events: none;
+}
+
+.board-row .lg\:col-span-1 > span {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #172554 0%, #0f172a 100%) !important;
+  border-color: rgba(251, 191, 36, 0.5) !important;
+  box-shadow: 0 6px 16px -4px rgba(15, 23, 42, 0.3),
+              inset 0 1px 0 rgba(255, 255, 255, 0.15);
+}
+
+.board-row:hover .lg\:col-span-1 > span {
+  background: linear-gradient(135deg, #f59e0b 0%, #fbbf24 50%, #f59e0b 100%) !important;
+  color: #020617 !important;
+  box-shadow: 0 8px 22px -4px rgba(245, 158, 11, 0.5);
+}
+
+.board-row .lg\:col-span-1 > span::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 55%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+  transform: skewX(-22deg);
+  animation: rowPillSweep 3.8s infinite ease-in-out;
+  pointer-events: none;
+}
+
+/* =====================================================================
+   SECCIÓN 5: MATRIZ DE CALENDARIO SEMANAL COMPACTA Y ALINEADA AL PÍXEL
+   ===================================================================== */
+/* Garantiza idéntica geometría entre cabecera y filas para que no se descuadren líneas */
+.calendar-view .calendar-header,
+.calendar-view .calendar-row,
+.calendar-view .grid-cols-6 {
+  display: grid !important;
+  grid-template-columns: 92px repeat(5, minmax(0, 1fr)) !important;
+}
+
+.calendar-header > div,
+.calendar-row > div {
+  box-sizing: border-box !important;
+}
+
+.calendar-header {
+  background: linear-gradient(135deg, #0f172a 0%, #172554 55%, #0f172a 100%);
+  background-image:
+    linear-gradient(135deg, rgba(15, 23, 42, 0.96) 0%, rgba(23, 37, 84, 0.94) 50%, rgba(15, 23, 42, 0.96) 100%),
+    linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 100% 100%, 18px 18px, 18px 18px;
+}
+
+.calendar-time-pill {
+  background: linear-gradient(145deg, #172554 0%, #0f172a 70%, #1e3a8a 100%);
+  border: 1px solid rgba(251, 191, 36, 0.5);
+  box-shadow: 0 4px 12px -3px rgba(15, 23, 42, 0.35),
+              inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  padding: 0.4rem 0.65rem !important;
+}
+
+/* Relieve, textura arquitectónica y contraste mejorado para Modo Claro */
+:host-context(html:not(.dark)) .calendar-view > div {
+  background: linear-gradient(180deg, #f8fafc 0%, #eef2f6 100%) !important;
+  border-color: rgba(15, 23, 42, 0.16) !important;
+  box-shadow: 0 16px 36px -10px rgba(15, 23, 42, 0.12) !important;
+}
+
+:host-context(html:not(.dark)) .calendar-cell {
+  background-color: rgba(255, 255, 255, 0.72);
+  background-image:
+    linear-gradient(to right, rgba(15, 23, 42, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.035) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+:host-context(html:not(.dark)) .event-fundamental {
+  background: linear-gradient(145deg, #ffffff 0%, #dbeafe 100%) !important;
+  border-color: rgba(59, 130, 246, 0.35) !important;
+  box-shadow: 0 4px 12px -3px rgba(37, 99, 235, 0.16) !important;
+}
+
+:host-context(html:not(.dark)) .event-complementario {
+  background: linear-gradient(145deg, #ffffff 0%, #d1fae5 100%) !important;
+  border-color: rgba(16, 185, 129, 0.35) !important;
+  box-shadow: 0 4px 12px -3px rgba(5, 150, 105, 0.16) !important;
+}
+
+:host-context(html:not(.dark)) .event-nuevo {
+  background: linear-gradient(145deg, #ffffff 0%, #fef3c7 100%) !important;
+  border-color: rgba(245, 158, 11, 0.35) !important;
+  box-shadow: 0 4px 12px -3px rgba(217, 119, 6, 0.16) !important;
+}
+
+/* Textura arquitectónica y contraste nocturno para Modo Oscuro */
+:host-context(html.dark) .calendar-cell {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+:host-context(html.dark) .event-fundamental {
+  background: linear-gradient(145deg, rgba(15, 23, 42, 0.96) 0%, rgba(23, 37, 84, 0.9) 100%) !important;
+  border-color: rgba(59, 130, 246, 0.35) !important;
+  border-left-color: #60a5fa !important;
+}
+
+:host-context(html.dark) .event-complementario {
+  background: linear-gradient(145deg, rgba(15, 23, 42, 0.96) 0%, rgba(6, 78, 59, 0.75) 100%) !important;
+  border-color: rgba(16, 185, 129, 0.35) !important;
+  border-left-color: #34d399 !important;
+}
+
+:host-context(html.dark) .event-nuevo {
+  background: linear-gradient(145deg, rgba(15, 23, 42, 0.96) 0%, rgba(120, 53, 15, 0.75) 100%) !important;
+  border-color: rgba(245, 158, 11, 0.35) !important;
+  border-left-color: #fbbf24 !important;
+}
+
+/* Elevación y resplandor al pasar el cursor en cada bloque de clase */
+.calendar-event {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.25s ease,
+              border-color 0.25s ease;
+}
+
+.calendar-event:hover {
+  transform: translateY(-2px) scale(1.015);
+}
+
+.event-fundamental:hover {
+  box-shadow: 0 10px 22px -6px rgba(59, 130, 246, 0.35) !important;
+}
+
+.event-complementario:hover {
+  box-shadow: 0 10px 22px -6px rgba(16, 185, 129, 0.35) !important;
+}
+
+.event-nuevo:hover {
+  box-shadow: 0 10px 22px -6px rgba(245, 158, 11, 0.35) !important;
+}
+
+/* Scrollbar horizontal del calendario */
+.calendar-view::-webkit-scrollbar,
+.calendar-view > div::-webkit-scrollbar {
   height: 8px;
 }
 
-.calendar-view::-webkit-scrollbar-track {
-  background: rgba(15, 23, 42, 0.05);
+.calendar-view::-webkit-scrollbar-track,
+.calendar-view > div::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.06);
   border-radius: 9999px;
 }
 
-.calendar-view::-webkit-scrollbar-thumb {
-  background: rgba(245, 158, 11, 0.45);
+.calendar-view::-webkit-scrollbar-thumb,
+.calendar-view > div::-webkit-scrollbar-thumb {
+  background: rgba(245, 158, 11, 0.5);
   border-radius: 9999px;
 }
 
-.calendar-view::-webkit-scrollbar-thumb:hover {
-  background: rgba(245, 158, 11, 0.75);
+.calendar-view::-webkit-scrollbar-thumb:hover,
+.calendar-view > div::-webkit-scrollbar-thumb:hover {
+  background: rgba(245, 158, 11, 0.8);
 }
 
 /* =====================================================================
-   SECCIÓN 4: ESTILOS DE IMPRESIÓN DEL CALENDARIO (@MEDIA PRINT)
+   SECCIÓN 6: AJUSTES RESPONSIVE PARA DISPOSITIVOS MÓVILES
+   ===================================================================== */
+@media (max-width: 1024px) {
+  .board-row:hover {
+    transform: translateY(-2px);
+  }
+}
+
+@media (max-width: 640px) {
+  select:focus,
+  input[type="text"]:focus {
+    transform: none;
+  }
+}
+
+/* =====================================================================
+   SECCIÓN 7: ESTILOS DE IMPRESIÓN DEL CALENDARIO (@MEDIA PRINT)
    ===================================================================== */
 @media print {
   header,
